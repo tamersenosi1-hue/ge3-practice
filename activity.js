@@ -38,7 +38,8 @@
     var qs = prepQs(act);
     A = { o: o, act: act, qs: qs, blk: null, plays: {}, i: 0, pts: 0, ok: 0, streak: 0, b: '', t0: Date.now(), done: false, locked: false };
     var d = document.createElement('div'); d.className = 'actplay'; d.id = 'actplay'; document.body.appendChild(d); document.body.style.overflow = 'hidden';
-    d.innerHTML = '<div class="ap-top"><span>' + act.icon + ' ' + E(act.title.slice(0, 40)) + '</span><span id="apq"></span><span class="pill" id="apw"' + (o.endAt ? '' : ' style="display:none"') + '></span><span class="pill" id="aps">0</span></div><div class="ap-body" id="apb"></div>';
+    d.innerHTML = '<div class="ap-top"><span>' + act.icon + ' ' + E(act.title.slice(0, 40)) + '</span><span id="apq"></span><span class="pill" id="apw"' + (o.endAt ? '' : ' style="display:none"') + '></span><span class="pill" id="aps">0</span><button class="btn small" id="apx" style="background:#fff;color:#0d0f14">✕ Exit</button></div><div class="ap-body" id="apb"></div>';
+    $('#apx', d).onclick = function () { askExit(d); };
     d.addEventListener('keydown', function (e) { var k = +e.key; if (k >= 1 && k <= 4 && !A.locked && A.qs[A.i] && k <= A.qs[A.i].o.length) { pick(k - 1); } });
     A.win = setInterval(function () { if (!A || A.done) { return; } var w1 = $('#apw'); if (o.endAt) { var rem = o.endAt - Date.now(); if (w1) { w1.textContent = '⏱ ' + G.mmss(rem / 1000); } if (rem <= 0) { end(true); } } else if (w1) { w1.style.display = 'none'; } }, 500);
     ask();
@@ -86,7 +87,7 @@
     var rp = q.blk && A.plays[q.blk.id] == null ? '' : '';
     $('#apb').innerHTML = '<div class="ap-timer"><i id="aptm"></i></div>' + ctxHTML(q) + '<div class="ap-q">' + E(q.q) + '</div><div class="ap-grid">' + q.o.map(function (x, i) { return '<button class="ap-opt c' + (i % 4) + '" data-i="' + i + '"><span class="sh">' + SHAPES[i % 4] + '</span><span>' + E(x) + '</span></button>'; }).join('') + '</div>';
     $$('.ap-opt').forEach(function (b) { b.onclick = function () { pick(+b.getAttribute('data-i')); }; });
-    clearInterval(tm); tm = setInterval(function () { var el = (Date.now() - A.qt) / 1000, f = Math.max(0, 1 - el / A.T), bar = $('#aptm'); if (bar) { bar.style.width = f * 100 + '%'; } SX.watch(A.sx || (A.sx = {}), A.T - el); if (el >= A.T) { SX.timeup(); pick(-1); } }, 100);
+    clearInterval(tm); tm = setInterval(function () { var nw = Date.now(); if (A.paused) { A.qt += nw - (A.pl || nw); A.pl = nw; return; } A.pl = nw; var el = (Date.now() - A.qt) / 1000, f = Math.max(0, 1 - el / A.T), bar = $('#aptm'); if (bar) { bar.style.width = f * 100 + '%'; } SX.watch(A.sx || (A.sx = {}), A.T - el); if (el >= A.T) { SX.timeup(); pick(-1); } }, 100);
   }
   function pick(i) {
     if (A.locked) { return; } A.locked = true; clearInterval(tm);
@@ -99,6 +100,24 @@
     fb.innerHTML = (ok ? '✔ Correct! +' + gain : (i < 0 ? '⏱ Time is up' : '✖ Not quite')) + '<small>' + (ok ? (A.streak > 1 ? '🔥 ' + A.streak + ' in a row' : 'Faster answers earn more points') : 'Correct answer: ' + E(q.o[q.a])) + '</small><button class="btn gold" id="apn" style="margin-top:12px">' + (A.i + 1 < A.qs.length ? 'Next question' : 'See my score') + '</button>';
     $('#apb').appendChild(fb); $('#apn').onclick = next; $('#apn').focus();
     A.auto = setTimeout(next, 4500);
+  }
+  function quitTo(hash) {
+    if (!A) { return; }
+    A.paused = false; A.done = true; clearInterval(tm); clearInterval(A.win); clearTimeout(A.auto); stopAudio();
+    var d = $('#actplay'); if (d) { d.remove(); } document.body.style.overflow = '';
+    if (!hash) { return; } if (location.hash === hash) { if (G.route) { G.route(); } } else { location.hash = hash; }
+  }
+  function askExit(d) {
+    if (!A || A.done || $('#apexit')) { return; }
+    var m = document.createElement('div'); m.id = 'apexit'; m.style.cssText = 'position:absolute;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:5;padding:16px';
+    var solo = A.o && A.o.mode === 'solo';
+    m.innerHTML = '<div style="background:#fff;color:#0d0f14;border-radius:16px;padding:22px;max-width:380px;width:100%;text-align:center"><h3 style="margin:0 0 6px">Leave this activity?</h3><p class="muted" style="margin:0 0 16px">' + (solo ? 'Your score so far will not be saved.' : 'Your score for this activity will not be sent to your teacher.') + '</p><div style="display:grid;gap:8px"><button class="btn primary" id="apk">▶ Keep playing</button><button class="btn" id="apr">↻ Restart this activity</button><button class="btn" id="apm">🎮 Back to all activities</button><button class="btn" id="aph">🏠 Exit to home page</button></div></div>';
+    d.appendChild(m);
+    A.paused = true; var hadAuto = !!A.auto && A.locked; clearTimeout(A.auto); stopAudio();
+    $('#apk').onclick = function () { A.paused = false; if (A.locked && $('#apn')) { A.auto = setTimeout(next, 3500); } m.remove(); };
+    $('#apr').onclick = function () { var o = A.o; quitTo(null); G.startActivity(o); };
+    $('#apm').onclick = function () { quitTo('#act'); };
+    $('#aph').onclick = function () { quitTo('#home'); };
   }
   function next() { clearTimeout(A.auto); stopAudio(); if (A.i + 1 < A.qs.length) { A.i++; ask(); } else { end(false); } }
   function end(auto) {

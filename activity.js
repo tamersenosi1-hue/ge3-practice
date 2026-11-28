@@ -1,0 +1,142 @@
+/* GE3 class activities: Kahoot-style quiz player, results, podium */
+(function (w) {
+  'use strict';
+  var G = w.GE3, U = G.ui, E = G.esc, $ = U.$, $$ = U.$$;
+  G.ACTS = w.ACTS || [];
+  G.act = function (n) { return G.ACTS.filter(function (a) { return a.n === n; })[0]; };
+  var SHAPES = ['▲', '◆', '●', '■'], T = 20;
+  var A = null, tm = null;
+
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* ---------- hub page ---------- */
+  G.pages = G.pages || {};
+  var grp = 'rw';
+  G.pages.act = function (app) {
+    var cats = { rw: ['Reading quizzes', 'Writing quizzes'], ls: ['Listening quizzes', 'Speaking quizzes'] };
+    var h = '<div class="acts-page"><div class="page-head"><div class="wrap"><span class="eyebrow">Class activities</span><h1>🎮 Quick games for the classroom</h1><p>Kahoot-style quizzes: faster correct answers earn more points. Play alone to practise, or your teacher runs one with a QR code and shows the winners on the podium.</p></div></div><div class="wrap"><div class="tabs" id="gtabs"><button data-g="rw" class="' + (grp === 'rw' ? 'on' : '') + '">📖 Reading &amp; Writing</button><button data-g="ls" class="' + (grp === 'ls' ? 'on' : '') + '">🎧 Listening &amp; Speaking</button></div>';
+    cats[grp].forEach(function (cat) {
+      var list = G.ACTS.filter(function (a) { return a.group === grp && a.cat === cat; });
+      h += '<h2 style="font-family:var(--display);font-size:24px;margin:20px 0 0">' + cat + '</h2><div class="act-cards">' + list.map(function (a) { return '<div class="acard"><div class="ai">' + a.icon + '</div><h3>' + E(a.title) + '</h3><p class="muted" style="margin:0">' + E(a.blurb) + '</p><div class="meta" style="display:flex;gap:6px"><span class="chip">' + a.qs.length + ' questions</span>' + (a.listen ? '<span class="chip gold">audio</span>' : '') + '</div><button class="btn primary" data-play="' + a.n + '" style="margin-top:auto">Play solo</button></div>'; }).join('') + '</div>';
+    });
+    app.innerHTML = h + '</div></div>';
+    $$('#gtabs button').forEach(function (b) { b.onclick = function () { grp = b.getAttribute('data-g'); G.pages.act(app); }; });
+    $$('[data-play]').forEach(function (b) { b.onclick = function () { var u = G.store.get('who', { nm: '' }); G.startActivity({ act: +b.getAttribute('data-play'), mode: 'solo', who: { nm: u.nm || 'Player' } }); }; });
+  };
+
+  /* ---------- player ---------- */
+  G.startActivity = function (o) {
+    var act = G.act(o.act);
+    var base = act.ordered ? act.qs : shuffle(act.qs);
+    var qs = base.map(function (q) { if (Array.isArray(q)) { var opts = shuffle([q[1], q[2], q[3], q[4]]); return { q: q[0], o: opts, a: opts.indexOf(q[1]), T: act.T }; } if (q.fixed) { return Object.assign({}, q); } var ans = q.o[q.a], sh2 = shuffle(q.o); return Object.assign({}, q, { o: sh2, a: sh2.indexOf(ans) }); });
+    A = { o: o, act: act, qs: qs, blk: null, plays: {}, i: 0, pts: 0, ok: 0, streak: 0, b: '', t0: Date.now(), done: false, locked: false };
+    var d = document.createElement('div'); d.className = 'actplay'; d.id = 'actplay'; document.body.appendChild(d); document.body.style.overflow = 'hidden';
+    d.innerHTML = '<div class="ap-top"><span>' + act.icon + ' ' + E(act.title.slice(0, 40)) + '</span><span id="apq"></span><span class="pill" id="apw"' + (o.endAt ? '' : ' style="display:none"') + '></span><span class="pill" id="aps">0</span></div><div class="ap-body" id="apb"></div>';
+    d.addEventListener('keydown', function (e) { var k = +e.key; if (k >= 1 && k <= 4 && !A.locked && A.qs[A.i] && k <= A.qs[A.i].o.length) { pick(k - 1); } });
+    A.win = setInterval(function () { if (!A || A.done) { return; } var w1 = $('#apw'); if (o.endAt) { var rem = o.endAt - Date.now(); if (w1) { w1.textContent = '⏱ ' + G.mmss(rem / 1000); } if (rem <= 0) { end(true); } } else if (w1) { w1.style.display = 'none'; } }, 500);
+    ask();
+  };
+  var speakTok = 0;
+  function stopAudio() { speakTok++; try { if (w.speechSynthesis) { w.speechSynthesis.cancel(); } } catch (e) { /* ignore */ } }
+  function pickVoice(i) { var v = (w.speechSynthesis.getVoices() || []).filter(function (x) { return /^en/i.test(x.lang); }); if (!v.length) { return null; } var gb = v.filter(function (x) { return /en[-_]GB/i.test(x.lang); }), pool = gb.length ? gb : v; return pool[i % pool.length]; }
+  function speak(blk, onEnd) {
+    if (!w.speechSynthesis) { onEnd(false); return; }
+    stopAudio(); var tok = ++speakTok, sp = {}, ns = 0, lines = (blk.intro ? [{ w: '', t: blk.intro, narr: true }] : []).concat(blk.script), i = 0;
+    (function next() {
+      if (tok !== speakTok) { return; } if (i >= lines.length) { onEnd(true); return; }
+      var ln = lines[i++], u = new SpeechSynthesisUtterance(ln.t); u.lang = 'en-GB'; u.rate = blk.script.length === 2 && blk.script[0].t === blk.script[1].t ? 0.8 : 0.92;
+      if (ln.narr) { u.voice = pickVoice(0); } else { if (!(ln.w in sp)) { sp[ln.w] = ns++; } var k = sp[ln.w]; u.voice = pickVoice(k + 1); u.pitch = k % 2 ? 1.2 : 0.9; }
+      u.onend = function () { setTimeout(next, ln.narr ? 1200 : 500); }; u.onerror = function () { setTimeout(next, 100); };
+      w.speechSynthesis.speak(u);
+    })();
+  }
+  function ctxHTML(q) {
+    var h = '';
+    if (A.act.passage) { h += '<div class="ap-pass">' + A.act.passage + '</div>'; }
+    if (q.chart) { h += '<div class="ap-pass" style="padding:6px;max-height:none;max-width:560px;width:100%;margin:0 auto">' + U.svgChart(q.chart, 560, 250) + '</div>'; }
+    return h;
+  }
+  function ask() {
+    var q = A.qs[A.i];
+    if (q.blk && A.blk !== q.blk.id) { A.blk = q.blk.id; listenScreen(q); return; }
+    showQ(q);
+  }
+  function listenScreen(q) {
+    var left = 2, blk = q.blk; A.locked = true;
+    $('#apq').textContent = 'Question ' + (A.i + 1) + ' of ' + A.qs.length;
+    $('#apb').innerHTML = '<div class="ap-q" style="min-height:160px"><div><div style="font-size:54px">🎧</div><div id="lscap">Listen carefully…</div></div></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn gold" id="lplay">▶ Play</button><button class="btn" id="lgo" style="display:none">Show the questions</button></div><p style="text-align:center;opacity:.85;margin:0" id="lnote">You can listen up to two times.</p>';
+    function play() {
+      if (left <= 0) { return; } left--; $('#lplay').disabled = true; $('#lscap').textContent = 'Playing…'; if (!w.speechSynthesis) { $('#lscap').textContent = 'Audio is not supported on this device. Ask your teacher to read it aloud.'; $('#lgo').style.display = ''; return; }
+      speak(blk, function () { var p = $('#lplay'); if (!p) { return; } $('#lscap').textContent = 'Finished'; $('#lgo').style.display = ''; $('#lplay').disabled = left <= 0; $('#lplay').textContent = left > 0 ? '▶ Play again (' + left + ' left)' : 'No plays left'; });
+    }
+    $('#lplay').onclick = play; $('#lgo').onclick = function () { stopAudio(); A.lastBlk = blk; showQ(q); };
+    play();
+  }
+  function showQ(q) {
+    A.locked = false; A.qt = Date.now(); A.T = q.T || A.act.T || 20;
+    $('#apq').textContent = 'Question ' + (A.i + 1) + ' of ' + A.qs.length;
+    var rp = q.blk && A.plays[q.blk.id] == null ? '' : '';
+    $('#apb').innerHTML = '<div class="ap-timer"><i id="aptm"></i></div>' + ctxHTML(q) + '<div class="ap-q">' + E(q.q) + '</div><div class="ap-grid">' + q.o.map(function (x, i) { return '<button class="ap-opt c' + (i % 4) + '" data-i="' + i + '"><span class="sh">' + SHAPES[i % 4] + '</span><span>' + E(x) + '</span></button>'; }).join('') + '</div>';
+    $$('.ap-opt').forEach(function (b) { b.onclick = function () { pick(+b.getAttribute('data-i')); }; });
+    clearInterval(tm); tm = setInterval(function () { var el = (Date.now() - A.qt) / 1000, f = Math.max(0, 1 - el / A.T), bar = $('#aptm'); if (bar) { bar.style.width = f * 100 + '%'; } if (el >= A.T) { pick(-1); } }, 100);
+  }
+  function pick(i) {
+    if (A.locked) { return; } A.locked = true; clearInterval(tm);
+    var q = A.qs[A.i], TT = A.T || T, el = Math.min(TT, (Date.now() - A.qt) / 1000), ok = i === q.a, gain = 0;
+    if (ok) { A.streak++; gain = Math.round(1000 * (1 - el / TT / 2)) + Math.min(A.streak - 1, 5) * 50; A.pts += gain; A.ok++; } else { A.streak = 0; }
+    A.b += ok ? '1' : '0';
+    $$('.ap-opt').forEach(function (b, k) { b.disabled = true; if (k === q.a) { b.classList.add('right'); } else { b.classList.add('dim'); } });
+    $('#aps').textContent = A.pts;
+    var fb = document.createElement('div'); fb.className = 'ap-fb ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = (ok ? '✔ Correct! +' + gain : (i < 0 ? '⏱ Time is up' : '✖ Not quite')) + '<small>' + (ok ? (A.streak > 1 ? '🔥 ' + A.streak + ' in a row' : 'Faster answers earn more points') : 'Correct answer: ' + E(q.o[q.a])) + '</small><button class="btn gold" id="apn" style="margin-top:12px">' + (A.i + 1 < A.qs.length ? 'Next question' : 'See my score') + '</button>';
+    $('#apb').appendChild(fb); $('#apn').onclick = next; $('#apn').focus();
+    A.auto = setTimeout(next, 4500);
+  }
+  function next() { clearTimeout(A.auto); stopAudio(); if (A.i + 1 < A.qs.length) { A.i++; ask(); } else { end(false); } }
+  function end(auto) {
+    if (A.done) { return; } A.done = true; clearInterval(tm); clearInterval(A.win); clearTimeout(A.auto);
+    while (A.b.length < A.qs.length) { A.b += '0'; }
+    var u = A.o.who, r = { v: 1, sk: 'ac', ex: A.act.n, nm: u.nm || 'Player', id: '', cl: '', cd: A.o.session ? A.o.session.code : '', sn: 0, t0: A.t0, t1: Date.now(), u: Math.round((Date.now() - A.t0) / 1000), pts: A.pts, ok: A.ok, n: A.qs.length, b: A.b };
+    stopAudio(); var d = $('#actplay'); if (d) { d.remove(); } document.body.style.overflow = '';
+    var code = G.packResult(r); G.lastAct = { r: r, code: code, mode: A.o.mode, act: A.act, auto: auto };
+    if (A.o.session) { var sub = G.store.get('sub', {}); sub[A.o.session.code + '|' + G.norm(r.nm)] = code; G.store.set('sub', sub); }
+    location.hash = 'actresult'; if (G.route) { G.route(); }
+  }
+
+  /* ---------- student result ---------- */
+  G.pages.actresult = function (app) {
+    var R = G.lastAct; if (!R) { app.innerHTML = '<div class="wrap"><div class="panel" style="margin-top:30px"><h3>No result to show</h3><a class="btn primary" href="#act">Class activities</a></div></div>'; return; }
+    var r = R.r, p = U.pct(r.ok, r.n), msg = p >= 90 ? 'Outstanding! 🌟' : p >= 70 ? 'Great work! 👏' : p >= 50 ? 'Good effort – keep practising 💪' : 'Keep going – you will improve 📚';
+    app.innerHTML = '<div style="background:linear-gradient(160deg,#2b1a6b,#46178f);color:#fff;padding:30px 0"><div class="wrap ap-end"><div style="font-size:42px">' + R.act.icon + '</div><h2 style="font-family:var(--display);margin:6px 0">' + E(R.act.title) + '</h2><div class="score">' + r.pts + '</div><div style="font-size:18px;margin:6px 0 4px">points · ' + r.ok + ' of ' + r.n + ' correct · ' + G.mmss(r.u) + '</div><div style="font-size:22px;font-weight:700">' + msg + (R.auto ? '<br><small>Time ran out, your answers were submitted.</small>' : '') + '</div></div></div>' +
+      '<div class="wrap narrow" style="padding:22px 0">' + (R.mode === 'class' ? '<div class="panel" style="border:2px solid var(--brand)"><h3>📤 Send this code to your teacher</h3><p>Copy the code and send it in your class chat so your score appears on the podium.</p><textarea class="codeout" readonly id="acode" style="min-height:70px">' + E(R.code) + '</textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" id="cpa">Copy code</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(R.code) + '">Send via WhatsApp</a></div></div>' : '') +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="again">Play again</button><a class="btn" href="#act">More activities</a><a class="btn" href="#home">Home</a></div></div>';
+    var c = $('#cpa'); if (c) { c.onclick = function () { U.copy(R.code, 'Code copied'); }; }
+    $('#again').onclick = function () { G.startActivity({ act: r.ex, mode: 'solo', who: { nm: r.nm } }); };
+  };
+
+  /* ---------- podium (teacher) ---------- */
+  G.leaderboard = function (list) { // list of ac result records -> ranked best attempt per student
+    var best = {};
+    list.forEach(function (r) { var k = G.norm(r.nm); var b = best[k]; if (!b || r.pts > b.pts || (r.pts === b.pts && r.u < b.u)) { best[k] = r; } });
+    return Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.pts - a.pts || a.u - b.u; });
+  };
+  function confetti() {
+    var cols = ['#ffd02e', '#e21b3c', '#1368ce', '#26890c', '#ff7ac6', '#ffffff'];
+    for (var i = 0; i < 110; i++) { (function (i) { setTimeout(function () { var c = document.createElement('div'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length]; c.style.animationDuration = (2.5 + Math.random() * 2.5) + 's'; c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)'; document.body.appendChild(c); setTimeout(function () { c.remove(); }, 5600); }, Math.random() * 1500); })(i); }
+  }
+  function fanfare() {
+    try { var C = w.AudioContext || w.webkitAudioContext, ctx = new C(), t = ctx.currentTime; [523, 659, 784, 1047, 784, 1047].forEach(function (f, i) { var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + i * 0.16); g.gain.exponentialRampToValueAtTime(0.25, t + i * 0.16 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.16 + 0.28); o.connect(g); g.connect(ctx.destination); o.start(t + i * 0.16); o.stop(t + i * 0.16 + 0.3); }); } catch (e) { /* ignore */ }
+  }
+  G.showPodium = function (act, rank, total) {
+    var d = document.createElement('div'); d.className = 'podium';
+    var top = rank.slice(0, 3), order = [2, 1, 3];
+    d.innerHTML = '<button class="btn" id="pdx" style="position:absolute;right:14px;top:14px">✕ Close</button><div style="font-size:52px">🏆</div><h2>' + E(act.title) + '</h2><p style="opacity:.85;margin:0">' + rank.length + ' player' + (rank.length === 1 ? '' : 's') + ' · ' + total + ' questions</p>' +
+      '<div class="pod-row">' + order.map(function (pos) { var r = top[pos - 1]; if (!r) { return '<div class="pod" style="visibility:hidden"></div>'; } return '<div class="pod p' + pos + '" data-pos="' + pos + '">' + (pos === 1 ? '<span class="crown">👑</span>' : '') + '<div class="nm">' + E(r.nm) + '</div><div class="pt">' + r.pts + ' pts · ' + r.ok + '/' + r.n + '</div><div class="blk">' + pos + '</div></div>'; }).join('') + '</div>' +
+      '<div class="board" id="brd" style="opacity:0;transition:opacity .8s">' + rank.slice(3, 10).map(function (r, i) { return '<div><b>' + (i + 4) + '</b><span>' + E(r.nm) + '</span><span>' + r.pts + '</span></div>'; }).join('') + '</div>';
+    document.body.appendChild(d);
+    $('#pdx').onclick = function () { d.remove(); };
+    var seq = [3, 2, 1]; seq.forEach(function (pos, i) { setTimeout(function () { var el = $('.pod[data-pos="' + pos + '"]', d); if (el) { el.classList.add('show'); } if (pos === 1) { confetti(); fanfare(); } }, 600 + i * 1700); });
+    setTimeout(function () { var b = $('#brd', d); if (b) { b.style.opacity = 1; } }, 600 + 3 * 1700);
+    if (!top.length) { d.insertAdjacentHTML('beforeend', '<p>No scores yet.</p>'); }
+  };
+})(window);

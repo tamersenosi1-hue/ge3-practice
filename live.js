@@ -207,7 +207,7 @@
     var u = G.store.get('who', { nm: '' }), tok = G.store.get('livetok', ''); if (!tok) { tok = 't' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); G.store.set('livetok', tok); }
     P = { pin: pin, tok: tok, nm: u.nm || '', step: 'name', pts: 0, answered: false };
     P.d = overlay('livejoin'); P.d.classList.add('lvp');
-    nameScreen();
+    if (P.nm) { connect(); } else { nameScreen(); }
   };
   function pbody(html) { var b = $('#lpb', P.d); if (!b) { P.d.innerHTML = '<div class="ap-top"><span id="lpt">🎮 Live game</span><span id="lpq"></span><span class="pill" id="lps">0</span><button class="btn small" id="lpx">Leave</button></div><div class="ap-body lv-body" id="lpb"></div>'; $('#lpx', P.d).onclick = leave; b = $('#lpb', P.d); } b.innerHTML = html; return b; }
   function leave() { if (!P) { return; } clearInterval(P.tm); try { P.peer.destroy(); } catch (e) { /* ignore */ } P.d.remove(); document.body.style.overflow = ''; P = null; if (/^#live-/.test(location.hash)) { location.hash = 'home'; } }
@@ -249,7 +249,8 @@
   function setTop(i, n) { var q = $('#lpq', P.d); if (q) { q.textContent = 'Question ' + (i + 1) + ' of ' + n; } }
   function setPts(v) { P.pts = v; var s = $('#lps', P.d); if (s) { s.textContent = v; } }
   function waiting() {
-    pbody('<div class="lv-card"><div style="font-size:54px">✅</div><h2>You are in, ' + E(P.nm) + '!</h2><p>Look at the board. The game starts when your teacher presses Start.</p><div class="lv-wait"><i></i><i></i><i></i></div></div>');
+    pbody('<div class="lv-card"><div style="font-size:54px">✅</div><h2>You are in, ' + E(P.nm) + '!</h2><p>Look at the board. The game starts when your teacher presses Start.</p><div class="lv-wait"><i></i><i></i><i></i></div><button class="btn small" id="lpchg">Not you? Change name</button></div>');
+    $('#lpchg', P.d).onclick = function () { try { P.peer.destroy(); } catch (e) { /* ignore */ } P.nm = ''; nameScreen(); };
   }
   function question(m) {
     P.answered = false; P.qi = m.i; P.qo = m.o; clearInterval(P.tm); setTop(m.i, m.n); setPts(m.pts || P.pts);

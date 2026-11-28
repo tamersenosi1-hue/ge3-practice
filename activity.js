@@ -17,7 +17,7 @@
   G.pages = G.pages || {};
   var grp = 'rw';
   G.pages.act = function (app) {
-    var cats = { rw: ['Reading quizzes', 'Writing quizzes'], ls: ['Listening quizzes', 'Speaking quizzes'] };
+    var cats = { rw: ['Vocabulary by unit', 'Reading quizzes', 'Writing quizzes'], ls: ['Vocabulary by unit', 'Listening quizzes', 'Speaking quizzes'] };
     var h = '<div class="acts-page"><div class="page-head"><div class="wrap"><span class="eyebrow">Class activities</span><h1>🎮 Quick games for the classroom</h1><p>Kahoot-style quizzes: faster correct answers earn more points. Play alone to practise, or press <b>📡 Live game</b> to run it on the board like Kahoot: students join with a PIN or QR code and you choose the time for each question.</p></div></div><div class="wrap"><div class="tabs" id="gtabs"><button data-g="rw" class="' + (grp === 'rw' ? 'on' : '') + '">📖 Reading &amp; Writing</button><button data-g="ls" class="' + (grp === 'ls' ? 'on' : '') + '">🎧 Listening &amp; Speaking</button></div>';
     cats[grp].forEach(function (cat) {
       var list = G.ACTS.filter(function (a) { return a.group === grp && a.cat === cat; });
@@ -81,12 +81,12 @@
     play();
   }
   function showQ(q) {
-    A.locked = false; A.qt = Date.now(); A.T = (A.o.session && A.o.session.tsec) || A.o.tsec || q.T || A.act.T || 20;
+    A.locked = false; A.sx = {}; A.qt = Date.now(); A.T = (A.o.session && A.o.session.tsec) || A.o.tsec || q.T || A.act.T || 20;
     $('#apq').textContent = 'Question ' + (A.i + 1) + ' of ' + A.qs.length;
     var rp = q.blk && A.plays[q.blk.id] == null ? '' : '';
     $('#apb').innerHTML = '<div class="ap-timer"><i id="aptm"></i></div>' + ctxHTML(q) + '<div class="ap-q">' + E(q.q) + '</div><div class="ap-grid">' + q.o.map(function (x, i) { return '<button class="ap-opt c' + (i % 4) + '" data-i="' + i + '"><span class="sh">' + SHAPES[i % 4] + '</span><span>' + E(x) + '</span></button>'; }).join('') + '</div>';
     $$('.ap-opt').forEach(function (b) { b.onclick = function () { pick(+b.getAttribute('data-i')); }; });
-    clearInterval(tm); tm = setInterval(function () { var el = (Date.now() - A.qt) / 1000, f = Math.max(0, 1 - el / A.T), bar = $('#aptm'); if (bar) { bar.style.width = f * 100 + '%'; } if (el >= A.T) { pick(-1); } }, 100);
+    clearInterval(tm); tm = setInterval(function () { var el = (Date.now() - A.qt) / 1000, f = Math.max(0, 1 - el / A.T), bar = $('#aptm'); if (bar) { bar.style.width = f * 100 + '%'; } SX.watch(A.sx || (A.sx = {}), A.T - el); if (el >= A.T) { SX.timeup(); pick(-1); } }, 100);
   }
   function pick(i) {
     if (A.locked) { return; } A.locked = true; clearInterval(tm);
@@ -128,13 +128,25 @@
     list.forEach(function (r) { var k = G.norm(r.nm); var b = best[k]; if (!b || r.pts > b.pts || (r.pts === b.pts && r.u < b.u)) { best[k] = r; } });
     return Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.pts - a.pts || a.u - b.u; });
   };
+  var SX = G.sfx = { ctx: null, on: function () { try { return localStorage.getItem('ge3.mute') !== '1'; } catch (e) { return true; } } };
+  SX.c = function () { try { if (!SX.ctx) { var C = w.AudioContext || w.webkitAudioContext; SX.ctx = new C(); } if (SX.ctx.state === 'suspended') { SX.ctx.resume(); } return SX.ctx; } catch (e) { return null; } };
+  SX.tone = function (f, at, d, type, vol) { var c = SX.c(); if (!c || !SX.on()) { return; } var t = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.22, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.02); };
+  SX.noise = function (at, d, vol) { var c = SX.c(); if (!c || !SX.on()) { return; } var t = c.currentTime + (at || 0), n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), a = b.getChannelData(0); for (var i = 0; i < n; i++) { a[i] = (Math.random() * 2 - 1) * (1 - i / n); } var s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = vol || 0.2; s.connect(g); g.connect(c.destination); s.start(t); };
+  // one tick per second for the last 5 seconds; rem = whole seconds left (5..1)
+  SX.tick = function (rem) { SX.tone(rem <= 2 ? 1320 : 880, 0, 0.12, 'square', rem <= 2 ? 0.2 : 0.14); if (rem === 1) { SX.tone(1320, 0.15, 0.12, 'square', 0.2); } };
+  SX.timeup = function () { SX.tone(220, 0, 0.35, 'sawtooth', 0.22); SX.tone(165, 0.18, 0.5, 'sawtooth', 0.22); };
+  SX.drum = function (secs) { var n = Math.round((secs || 1.8) / 0.09); for (var i = 0; i < n; i++) { SX.noise(i * 0.09, 0.06, 0.12 + 0.14 * i / n); } SX.tone(110, 0, secs || 1.8, 'triangle', 0.12); };
+  SX.win = function () { SX.drum(1.6); var m = [523, 659, 784, 1047, 784, 1047, 1319, 1568]; m.forEach(function (f, i) { SX.tone(f, 1.7 + i * 0.16, 0.34, 'triangle', 0.26); SX.tone(f / 2, 1.7 + i * 0.16, 0.34, 'sine', 0.12); }); [1047, 1319, 1568].forEach(function (f) { SX.tone(f, 1.7 + m.length * 0.16, 0.9, 'triangle', 0.22); }); SX.noise(1.7, 0.4, 0.12); };
+  SX.right = function () { SX.tone(660, 0, 0.12, 'triangle', 0.22); SX.tone(990, 0.1, 0.22, 'triangle', 0.22); };
+  SX.wrong = function () { SX.tone(200, 0, 0.3, 'sawtooth', 0.18); };
+  // tick helper: call from a timer with seconds left (float); fires once per whole second at 5..1
+  SX.watch = function (st, left) { var r = Math.ceil(left - 0.001); if (r >= 1 && r <= 5 && st.r !== r) { st.r = r; SX.tick(r); } };
+  document.addEventListener('click', function () { SX.c(); }, { once: true });
   function confetti() {
     var cols = ['#ffc107', '#c8102e', '#0a3a9c', '#0a3a9c', '#c8102e', '#ffffff'];
     for (var i = 0; i < 110; i++) { (function (i) { setTimeout(function () { var c = document.createElement('div'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length]; c.style.animationDuration = (2.5 + Math.random() * 2.5) + 's'; c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)'; document.body.appendChild(c); setTimeout(function () { c.remove(); }, 5600); }, Math.random() * 1500); })(i); }
   }
-  function fanfare() {
-    try { var C = w.AudioContext || w.webkitAudioContext, ctx = new C(), t = ctx.currentTime; [523, 659, 784, 1047, 784, 1047].forEach(function (f, i) { var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + i * 0.16); g.gain.exponentialRampToValueAtTime(0.25, t + i * 0.16 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.16 + 0.28); o.connect(g); g.connect(ctx.destination); o.start(t + i * 0.16); o.stop(t + i * 0.16 + 0.3); }); } catch (e) { /* ignore */ }
-  }
+  function fanfare() { var m = [523, 659, 784, 1047, 784, 1047, 1319, 1568]; m.forEach(function (f, i) { SX.tone(f, i * 0.16, 0.34, 'triangle', 0.26); SX.tone(f / 2, i * 0.16, 0.34, 'sine', 0.12); }); [1047, 1319, 1568].forEach(function (f) { SX.tone(f, m.length * 0.16, 0.9, 'triangle', 0.22); }); SX.noise(0, 0.4, 0.12); }
   G.showPodium = function (act, rank, total) {
     var d = document.createElement('div'); d.className = 'podium';
     var top = rank.slice(0, 3), order = [2, 1, 3];
@@ -143,7 +155,8 @@
       '<div class="board" id="brd" style="opacity:0;transition:opacity .8s">' + rank.slice(3, 10).map(function (r, i) { return '<div><b>' + (i + 4) + '</b><span>' + E(r.nm) + '</span><span>' + r.pts + '</span></div>'; }).join('') + '</div>';
     document.body.appendChild(d);
     $('#pdx').onclick = function () { d.remove(); };
-    var seq = [3, 2, 1]; seq.forEach(function (pos, i) { setTimeout(function () { var el = $('.pod[data-pos="' + pos + '"]', d); if (el) { el.classList.add('show'); } if (pos === 1) { confetti(); fanfare(); } }, 600 + i * 1700); });
+    var seq = [3, 2, 1]; seq.forEach(function (pos, i) { setTimeout(function () { var el = $('.pod[data-pos="' + pos + '"]', d); if (el) { el.classList.add('show'); } if (pos !== 1) { SX.right(); } if (pos === 1) { confetti(); fanfare(); } }, 600 + i * 1700); });
+    setTimeout(function () { SX.drum(1.3); }, 2700);
     setTimeout(function () { var b = $('#brd', d); if (b) { b.style.opacity = 1; } }, 600 + 3 * 1700);
     if (!top.length) { d.insertAdjacentHTML('beforeend', '<p>No scores yet.</p>'); }
   };

@@ -145,7 +145,7 @@
     $('#lplay', H.d).onclick = play; $('#lgo', H.d).onclick = function () { AP().stop(); showQuestion(); }; play();
   }
   function showQuestion() {
-    var q = H.qs[H.i], b = $('#lhb', H.d), T = curT(), act = H.act; H.phase = 'q'; H.qStart = Date.now();
+    var q = H.qs[H.i], b = $('#lhb', H.d), T = curT(), act = H.act; H.phase = 'q'; H.sx = {}; H.qStart = Date.now();
     Object.keys(H.players).forEach(function (k) { H.players[k].ans = null; H.players[k].gain = 0; });
     $('#lhq', H.d).textContent = 'Question ' + (H.i + 1) + ' of ' + H.qs.length;
     var ctx = '';
@@ -157,7 +157,8 @@
     clearInterval(H.tm); H.tm = setInterval(function () {
       var el = (Date.now() - H.qStart) / 1000, f = Math.max(0, 1 - el / T), bar = $('#lhtm', H.d), s = $('#lhsec', H.d);
       if (bar) { bar.style.width = f * 100 + '%'; } if (s) { s.textContent = Math.max(0, Math.ceil(T - el)); }
-      if (el >= T) { reveal(); }
+      if (G.sfx) { G.sfx.watch(H.sx || (H.sx = {}), T - el); }
+      if (el >= T) { if (G.sfx) { G.sfx.timeup(); } reveal(); }
     }, 100);
     liveUpdate();
   }

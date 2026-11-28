@@ -18,16 +18,19 @@
     var h = (location.hash || '#home').slice(1).toLowerCase(), m;
     var page = 'home';
     window.scrollTo(0, 0);
+    if (G.pass && G.pass.blocked(h)) { G.pages.login(app, h); if (G.pass.decorate) { G.pass.decorate(); } $$('.nav a').forEach(function (x) { x.classList.remove('on'); }); return; }
     if ((m = /^s-([a-z0-9]{4})-?([a-z0-9]{4})(?:-?([a-z0-9]{4}))?$/.exec(h))) { page = 'join'; pageJoin(m[1] + '-' + m[2] + (m[3] ? '-' + m[3] : '')); }
     else if ((m = /^live-(\d{5})$/.exec(h))) { page = 'join'; pageHome(); if (G.live && G.live.join) { G.live.join(m[1]); } }
     else if (h === 'rw' || h === 'ls') { page = h; pageHub(h); }
     else if (h === 'join') { pageJoin(''); }
+    else if (h === 'login') { G.pages.login(app, ''); }
     else if (h === 'progress') { pageProgress(); }
     else if (h === 'act') { pageAct(); }
     else if (h === 'actresult') { G.pages.actresult(app); }
     else if (h === 'teacher') { G.pages.teacher(app); }
     else if (h === 'result') { G.pages.result(app); }
     else { pageHome(); }
+    if (G.pass && G.pass.decorate) { G.pass.decorate(); }
     $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + (page === 'join' ? 'join' : h === 'result' ? 'home' : h === 'actresult' ? 'act' : h || 'home')); });
   }
   G.route = route; w.addEventListener('hashchange', route);
@@ -36,7 +39,7 @@
   function pageHome() {
     app.innerHTML =
       '<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">GE3 exam practice · 10 complete exams</span><h1>Practise like it is <em>exam day</em>.</h1><p>Full-length General English 3 exams with a real exam screen: split-view reading, timed writing, listening with audio and a speaking recorder. Your teacher can open a timed test with a code or QR.</p>' +
-      '<form class="join-box" id="jf"><input id="jc" maxlength="14" placeholder="CODE or PIN" autocomplete="off" aria-label="Class code"><button class="btn gold" type="submit">Join test</button></form><div class="join-note">Your teacher gives you an 8-character code, a 5-digit game PIN, or a QR code in class.</div></div>' +
+      '<form class="join-box" id="jf"><input id="jc" maxlength="14" placeholder="CODE or PIN" autocomplete="off" aria-label="Class code"><button class="btn gold" type="submit">Join test</button></form><div class="join-note">Your teacher gives you an 8-character code, a 5-digit game PIN, or a QR code in class. &nbsp;<a href="#login" style="color:#ffc400;font-weight:700">🔑 Student login for home practice</a></div></div>' +
       '<div class="tutor"><img class="pic" src="tamer.jpg" alt="Dr. Tamer"><div><b>Tamer Mohamed Elsenousy</b><span>English with Dr. Tamer</span><span>GE3 &amp; IELTS lecturer · CELTA · TEFL · MA (Keele)</span></div></div></div></section>' +
       '<div class="wrap"><div class="tiles">' + ['rw', 'ls'].map(function (k) { return '<a class="tile-big ' + k + '" href="#' + k + '"><div class="ico">' + SK[k].icon + '</div><div><h2>' + SK[k].name + '</h2><p>' + SK[k].blurb + '</p></div><span class="go">›</span></a>'; }).join('') + '<a class="tile-big ac tile-wide" href="#act"><div class="ico">🎮</div><div><h2>Class Activities</h2><p>Quick Kahoot-style games for grammar, vocabulary and writing. Join with a QR code and see who tops the podium.</p></div><span class="go">›</span></a></div>' +
       '<div class="sec"><h2 class="t">How a class test works</h2><p class="lead">Built for the classroom: your teacher decides when the test opens and closes.</p><div class="steps">' +
@@ -103,7 +106,7 @@
 
   function pageJoinAct(c) {
     var a = G.act(c.act), u = who();
-    app.innerHTML = '<div class="wrap narrow" style="padding:30px 0"><div class="panel" style="border:2px solid #c8102e"><span class="eyebrow">Class activity · ' + c.code + '</span><h3 style="font-family:var(--display);font-size:28px;margin:4px 0">' + a.icon + ' ' + E(a.title) + '</h3><p style="margin:0 0 10px">' + E(a.blurb) + ' 12 questions · 20 seconds each.</p>' +
+    app.innerHTML = '<div class="wrap narrow" style="padding:30px 0"><div class="panel" style="border:2px solid #c8102e"><span class="eyebrow">Class activity · ' + c.code + '</span><h3 style="font-family:var(--display);font-size:28px;margin:4px 0">' + a.icon + ' ' + E(a.title) + '</h3><p style="margin:0 0 10px">' + E(a.blurb) + ' ' + a.qs.length + ' questions' + (c.tsec ? ' · ' + c.tsec + ' seconds each' : '') + '.</p>' +
       '<div class="notice"><b>Opens:</b> ' + G.fmtDT(c.startMs) + ' &nbsp; <b>Closes:</b> ' + G.fmtTime(c.endMs) + '<div class="sess-status" style="margin-top:6px"><span class="chip" id="jst"></span><span class="big-timer" id="jtm"></span></div></div>' +
       '<div class="row"><label>Your name *</label><input id="jn" value="' + E(u.nm) + '" maxlength="30" autocomplete="name" placeholder="The name shown on the podium"></div><button class="btn primary" id="jgo" disabled>Start</button><p class="muted" style="font-size:13px;margin-bottom:0">Faster correct answers earn more points. When you finish, send your code to your teacher.</p></div></div>';
     function upd() { var n = Date.now(), st = $('#jst'), tm = $('#jtm'), go = $('#jgo'); if (!st) { return; } var s = n < c.startMs ? 'before' : n <= c.endMs - 30000 ? 'open' : 'closed';

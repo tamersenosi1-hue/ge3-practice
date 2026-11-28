@@ -18,14 +18,18 @@
   var grp = 'rw';
   G.pages.act = function (app) {
     var cats = { rw: ['Reading quizzes', 'Writing quizzes'], ls: ['Listening quizzes', 'Speaking quizzes'] };
-    var h = '<div class="acts-page"><div class="page-head"><div class="wrap"><span class="eyebrow">Class activities</span><h1>🎮 Quick games for the classroom</h1><p>Kahoot-style quizzes: faster correct answers earn more points. Play alone to practise, or your teacher runs one with a QR code and shows the winners on the podium.</p></div></div><div class="wrap"><div class="tabs" id="gtabs"><button data-g="rw" class="' + (grp === 'rw' ? 'on' : '') + '">📖 Reading &amp; Writing</button><button data-g="ls" class="' + (grp === 'ls' ? 'on' : '') + '">🎧 Listening &amp; Speaking</button></div>';
+    var h = '<div class="acts-page"><div class="page-head"><div class="wrap"><span class="eyebrow">Class activities</span><h1>🎮 Quick games for the classroom</h1><p>Kahoot-style quizzes: faster correct answers earn more points. Play alone to practise, or press <b>📡 Live game</b> to run it on the board like Kahoot: students join with a PIN or QR code and you choose the time for each question.</p></div></div><div class="wrap"><div class="tabs" id="gtabs"><button data-g="rw" class="' + (grp === 'rw' ? 'on' : '') + '">📖 Reading &amp; Writing</button><button data-g="ls" class="' + (grp === 'ls' ? 'on' : '') + '">🎧 Listening &amp; Speaking</button></div>';
     cats[grp].forEach(function (cat) {
       var list = G.ACTS.filter(function (a) { return a.group === grp && a.cat === cat; });
-      h += '<h2 style="font-family:var(--display);font-size:24px;margin:20px 0 0">' + cat + '</h2><div class="act-cards">' + list.map(function (a) { return '<div class="acard"><div class="ai">' + a.icon + '</div><h3>' + E(a.title) + '</h3><p class="muted" style="margin:0">' + E(a.blurb) + '</p><div class="meta" style="display:flex;gap:6px"><span class="chip">' + a.qs.length + ' questions</span>' + (a.listen ? '<span class="chip gold">audio</span>' : '') + '</div><button class="btn primary" data-play="' + a.n + '" style="margin-top:auto">Play solo</button></div>'; }).join('') + '</div>';
+      h += '<h2 style="font-family:var(--display);font-size:24px;margin:20px 0 0">' + cat + '</h2><div class="act-cards">' + list.map(function (a) { return '<div class="acard"><div class="ai">' + a.icon + '</div><h3>' + E(a.title) + '</h3><p class="muted" style="margin:0">' + E(a.blurb) + '</p><div class="meta" style="display:flex;gap:6px"><span class="chip">' + a.qs.length + ' questions</span>' + (a.listen ? '<span class="chip gold">audio</span>' : '') + '</div><div style="display:flex;gap:8px;margin-top:auto"><button class="btn primary" data-play="' + a.n + '" style="flex:1">Play solo</button><button class="btn gold" data-live="' + a.n + '" style="flex:1">📡 Live game</button></div></div>'; }).join('') + '</div>';
     });
+    var st = +G.store.get('solot', 0);
+    h = h.replace('<div class="wrap"><div class="tabs" id="gtabs">', '<div class="wrap"><div class="notice" style="margin:16px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>Time for each question:</b> <select id="solot" style="padding:6px 10px;border-radius:8px">' + [[0, 'Automatic'], [10, '10 seconds'], [15, '15 seconds'], [20, '20 seconds'], [30, '30 seconds'], [45, '45 seconds'], [60, '60 seconds'], [90, '90 seconds']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === st ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div><div class="tabs" id="gtabs">');
     app.innerHTML = h + '</div></div>';
+    $('#solot').onchange = function () { G.store.set('solot', +this.value); };
     $$('#gtabs button').forEach(function (b) { b.onclick = function () { grp = b.getAttribute('data-g'); G.pages.act(app); }; });
-    $$('[data-play]').forEach(function (b) { b.onclick = function () { var u = G.store.get('who', { nm: '' }); G.startActivity({ act: +b.getAttribute('data-play'), mode: 'solo', who: { nm: u.nm || 'Player' } }); }; });
+    $$('[data-live]').forEach(function (b) { b.onclick = function () { if (G.live && G.live.host) { G.live.host(+b.getAttribute('data-live'), { T: +(($('#solot') || {}).value || 0) }); } }; });
+    $$('[data-play]').forEach(function (b) { b.onclick = function () { var u = G.store.get('who', { nm: '' }); G.startActivity({ act: +b.getAttribute('data-play'), mode: 'solo', tsec: +G.store.get('solot', 0), who: { nm: u.nm || 'Player' } }); }; });
   };
 
   /* ---------- player ---------- */
@@ -77,7 +81,7 @@
     play();
   }
   function showQ(q) {
-    A.locked = false; A.qt = Date.now(); A.T = q.T || A.act.T || 20;
+    A.locked = false; A.qt = Date.now(); A.T = (A.o.session && A.o.session.tsec) || A.o.tsec || q.T || A.act.T || 20;
     $('#apq').textContent = 'Question ' + (A.i + 1) + ' of ' + A.qs.length;
     var rp = q.blk && A.plays[q.blk.id] == null ? '' : '';
     $('#apb').innerHTML = '<div class="ap-timer"><i id="aptm"></i></div>' + ctxHTML(q) + '<div class="ap-q">' + E(q.q) + '</div><div class="ap-grid">' + q.o.map(function (x, i) { return '<button class="ap-opt c' + (i % 4) + '" data-i="' + i + '"><span class="sh">' + SHAPES[i % 4] + '</span><span>' + E(x) + '</span></button>'; }).join('') + '</div>';
@@ -115,7 +119,7 @@
       '<div class="wrap narrow" style="padding:22px 0">' + (R.mode === 'class' ? '<div class="panel" style="border:2px solid var(--brand)"><h3>📤 Send this code to your teacher</h3><p>Copy the code and send it in your class chat so your score appears on the podium.</p><textarea class="codeout" readonly id="acode" style="min-height:70px">' + E(R.code) + '</textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" id="cpa">Copy code</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(R.code) + '">Send via WhatsApp</a></div></div>' : '') +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="again">Play again</button><a class="btn" href="#act">More activities</a><a class="btn" href="#home">Home</a></div></div>';
     var c = $('#cpa'); if (c) { c.onclick = function () { U.copy(R.code, 'Code copied'); }; }
-    $('#again').onclick = function () { G.startActivity({ act: r.ex, mode: 'solo', who: { nm: r.nm } }); };
+    $('#again').onclick = function () { G.startActivity({ act: r.ex, mode: 'solo', tsec: +G.store.get('solot', 0), who: { nm: r.nm } }); };
   };
 
   /* ---------- podium (teacher) ---------- */

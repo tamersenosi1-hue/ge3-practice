@@ -106,8 +106,9 @@
     var startMs = EPOCH + day * 86400000 + slot * 300000;
     if (parts === 0) { // class activity: id is spread over the exam, showAns, ind and skill bits
       var aid = (skill === 'ls' ? 64 : 0) + (ind ? 32 : 0) + (showAns ? 16 : 0) + exam;
+      var tIdx = dur >> 4; dur = dur & 15;
       if (dur < 1 || slot > 287 || !(w.ACTS && w.ACTS.some(function (x) { return x.n === aid; }))) { return null; }
-      return { code: s.slice(0, 4) + '-' + s.slice(4), skill: 'rw', exam: 0, parts: 0, showAns: true, ind: false, act: aid, startMs: startMs, endMs: startMs + dur * 300000, durMin: dur * 5 };
+      return { code: s.slice(0, 4) + '-' + s.slice(4), skill: 'rw', exam: 0, parts: 0, showAns: true, ind: false, act: aid, startMs: startMs, endMs: startMs + dur * 300000, durMin: dur * 5, tsec: [0, 15, 30, 60][tIdx] };
     }
     if (exam < 1 || exam > 10 || parts > 3 || dur < 1 || slot > 287) { return null; }
     return { code: s.slice(0, 4) + '-' + s.slice(4), skill: skill, exam: exam, parts: parts, showAns: !!showAns, ind: !!ind, act: 0, startMs: startMs, endMs: startMs + dur * 300000, durMin: dur * 5 };
@@ -129,8 +130,8 @@
     var seat = v >> 10; if (seat < 1 || s.slice(8) !== seatPart(s.slice(0, 8), seat)) { return null; }
     return { c: c2, seat: seat };
   };
-  G.makeActCode = function (id, startMs, durMin) {
-    var k = id - 1; return G.makeCode({ skill: (k >> 6) & 1 ? 'ls' : 'rw', exam: (k & 15) + 1, parts: 0, showAns: !!(k & 16), ind: !!(k & 32), startMs: startMs, durMin: durMin });
+  G.makeActCode = function (id, startMs, durMin, tIdx) {
+    var k = id - 1, d = Math.round(durMin / 5); if (d < 1 || d > 15) { return null; } return G.makeCode({ skill: (k >> 6) & 1 ? 'ls' : 'rw', exam: (k & 15) + 1, parts: 0, showAns: !!(k & 16), ind: !!(k & 32), startMs: startMs, durMin: (d + 16 * (tIdx || 0)) * 5 });
   };
   G.partNames = function (skill, parts) {
     var a = skill === 'rw' ? ['Reading', 'Writing'] : ['Listening', 'Speaking'];

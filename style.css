@@ -389,3 +389,6 @@ mark.hl{background:var(--e-hl);color:var(--e-hl-ink);cursor:pointer;padding:0}
 .actplay.lvp .ap-opt{min-height:78px}
 .actplay.lv .ap-top{flex-wrap:nowrap;gap:8px}
 .actplay.lvp .ap-top>span:first-child{white-space:nowrap}
+
+.passchip{display:inline-block;margin-right:10px;background:#1a1c22;color:#ffc400;border:1px solid #ffc400;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.passchip:hover{background:#ffc400;color:#0a0a0c}

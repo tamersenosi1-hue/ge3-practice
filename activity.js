@@ -9,6 +9,10 @@
 
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
+  function prepQs(act) {
+    var base = act.ordered ? act.qs : shuffle(act.qs);
+    return base.map(function (q) { if (Array.isArray(q)) { var opts = shuffle([q[1], q[2], q[3], q[4]]); return { q: q[0], o: opts, a: opts.indexOf(q[1]), T: act.T }; } if (q.fixed) { return Object.assign({}, q); } var ans = q.o[q.a], sh2 = shuffle(q.o); return Object.assign({}, q, { o: sh2, a: sh2.indexOf(ans) }); });
+  }
   /* ---------- hub page ---------- */
   G.pages = G.pages || {};
   var grp = 'rw';
@@ -27,8 +31,7 @@
   /* ---------- player ---------- */
   G.startActivity = function (o) {
     var act = G.act(o.act);
-    var base = act.ordered ? act.qs : shuffle(act.qs);
-    var qs = base.map(function (q) { if (Array.isArray(q)) { var opts = shuffle([q[1], q[2], q[3], q[4]]); return { q: q[0], o: opts, a: opts.indexOf(q[1]), T: act.T }; } if (q.fixed) { return Object.assign({}, q); } var ans = q.o[q.a], sh2 = shuffle(q.o); return Object.assign({}, q, { o: sh2, a: sh2.indexOf(ans) }); });
+    var qs = prepQs(act);
     A = { o: o, act: act, qs: qs, blk: null, plays: {}, i: 0, pts: 0, ok: 0, streak: 0, b: '', t0: Date.now(), done: false, locked: false };
     var d = document.createElement('div'); d.className = 'actplay'; d.id = 'actplay'; document.body.appendChild(d); document.body.style.overflow = 'hidden';
     d.innerHTML = '<div class="ap-top"><span>' + act.icon + ' ' + E(act.title.slice(0, 40)) + '</span><span id="apq"></span><span class="pill" id="apw"' + (o.endAt ? '' : ' style="display:none"') + '></span><span class="pill" id="aps">0</span></div><div class="ap-body" id="apb"></div>';
@@ -50,6 +53,7 @@
       w.speechSynthesis.speak(u);
     })();
   }
+  G._ap = { shuffle: shuffle, speak: speak, stop: stopAudio, SHAPES: SHAPES, prep: prepQs };
   function ctxHTML(q) {
     var h = '';
     if (A.act.passage) { h += '<div class="ap-pass">' + A.act.passage + '</div>'; }
@@ -107,7 +111,7 @@
   G.pages.actresult = function (app) {
     var R = G.lastAct; if (!R) { app.innerHTML = '<div class="wrap"><div class="panel" style="margin-top:30px"><h3>No result to show</h3><a class="btn primary" href="#act">Class activities</a></div></div>'; return; }
     var r = R.r, p = U.pct(r.ok, r.n), msg = p >= 90 ? 'Outstanding! 🌟' : p >= 70 ? 'Great work! 👏' : p >= 50 ? 'Good effort – keep practising 💪' : 'Keep going – you will improve 📚';
-    app.innerHTML = '<div style="background:linear-gradient(160deg,#2b1a6b,#46178f);color:#fff;padding:30px 0"><div class="wrap ap-end"><div style="font-size:42px">' + R.act.icon + '</div><h2 style="font-family:var(--display);margin:6px 0">' + E(R.act.title) + '</h2><div class="score">' + r.pts + '</div><div style="font-size:18px;margin:6px 0 4px">points · ' + r.ok + ' of ' + r.n + ' correct · ' + G.mmss(r.u) + '</div><div style="font-size:22px;font-weight:700">' + msg + (R.auto ? '<br><small>Time ran out, your answers were submitted.</small>' : '') + '</div></div></div>' +
+    app.innerHTML = '<div style="background:linear-gradient(160deg,#0d0f14,#0a3a9c);color:#fff;padding:30px 0"><div class="wrap ap-end"><div style="font-size:42px">' + R.act.icon + '</div><h2 style="font-family:var(--display);margin:6px 0">' + E(R.act.title) + '</h2><div class="score">' + r.pts + '</div><div style="font-size:18px;margin:6px 0 4px">points · ' + r.ok + ' of ' + r.n + ' correct · ' + G.mmss(r.u) + '</div><div style="font-size:22px;font-weight:700">' + msg + (R.auto ? '<br><small>Time ran out, your answers were submitted.</small>' : '') + '</div></div></div>' +
       '<div class="wrap narrow" style="padding:22px 0">' + (R.mode === 'class' ? '<div class="panel" style="border:2px solid var(--brand)"><h3>📤 Send this code to your teacher</h3><p>Copy the code and send it in your class chat so your score appears on the podium.</p><textarea class="codeout" readonly id="acode" style="min-height:70px">' + E(R.code) + '</textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" id="cpa">Copy code</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(R.code) + '">Send via WhatsApp</a></div></div>' : '') +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="again">Play again</button><a class="btn" href="#act">More activities</a><a class="btn" href="#home">Home</a></div></div>';
     var c = $('#cpa'); if (c) { c.onclick = function () { U.copy(R.code, 'Code copied'); }; }
@@ -121,7 +125,7 @@
     return Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.pts - a.pts || a.u - b.u; });
   };
   function confetti() {
-    var cols = ['#ffd02e', '#e21b3c', '#1368ce', '#26890c', '#ff7ac6', '#ffffff'];
+    var cols = ['#ffc107', '#c8102e', '#0a3a9c', '#0a3a9c', '#c8102e', '#ffffff'];
     for (var i = 0; i < 110; i++) { (function (i) { setTimeout(function () { var c = document.createElement('div'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length]; c.style.animationDuration = (2.5 + Math.random() * 2.5) + 's'; c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)'; document.body.appendChild(c); setTimeout(function () { c.remove(); }, 5600); }, Math.random() * 1500); })(i); }
   }
   function fanfare() {

@@ -19,7 +19,7 @@
 
   function buildShell() {
     var d = document.createElement('div'); d.className = 'exam'; d.id = 'exam'; d.setAttribute('data-contrast', 'bow'); d.setAttribute('data-size', 'm');
-    d.innerHTML = '<div class="ex-top"><div class="ex-cand"><img src="img/english-with-dr-tamer.svg" alt=""><div><b>' + E(S.who.nm || 'Practice candidate') + '</b><span>Exam ' + S.ex.n + ' · ' + E(S.ex.title) + (S.o.mode === 'class' ? ' · Class test' : '') + '</span></div></div>' +
+    d.innerHTML = '<div class="ex-top"><div class="ex-cand"><img src="english-with-dr-tamer.svg" alt=""><div><b>' + E(S.who.nm || 'Practice candidate') + '</b><span>Exam ' + S.ex.n + ' · ' + E(S.ex.title) + (S.o.mode === 'class' ? ' · Class test' : '') + '</span></div></div>' +
       '<div class="ex-timer" id="exTimer">--:--</div>' +
       '<div class="ex-tools"><button class="ex-btn" id="bSize" title="Text size" aria-label="Text size">A+</button><button class="ex-btn" id="bCon" title="Contrast" aria-label="Contrast">Contrast</button><button class="ex-btn" id="bExit" title="Exit">✕</button></div></div>' +
       '<div class="ex-part" id="exPart"></div><div class="ex-main" id="exMain"></div><div class="ex-nav" id="exNav"></div>';

@@ -19,6 +19,7 @@
     var page = 'home';
     window.scrollTo(0, 0);
     if ((m = /^s-([a-z0-9]{4})-?([a-z0-9]{4})(?:-?([a-z0-9]{4}))?$/.exec(h))) { page = 'join'; pageJoin(m[1] + '-' + m[2] + (m[3] ? '-' + m[3] : '')); }
+    else if ((m = /^live-(\d{5})$/.exec(h))) { page = 'join'; pageHome(); if (G.live && G.live.join) { G.live.join(m[1]); } }
     else if (h === 'rw' || h === 'ls') { page = h; pageHub(h); }
     else if (h === 'join') { pageJoin(''); }
     else if (h === 'progress') { pageProgress(); }
@@ -35,7 +36,7 @@
   function pageHome() {
     app.innerHTML =
       '<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">GE3 exam practice · 10 complete exams</span><h1>Practise like it is <em>exam day</em>.</h1><p>Full-length General English 3 exams with a real exam screen: split-view reading, timed writing, listening with audio and a speaking recorder. Your teacher can open a timed test with a code or QR.</p>' +
-      '<form class="join-box" id="jf"><input id="jc" maxlength="14" placeholder="YOUR CODE" autocomplete="off" aria-label="Class code"><button class="btn gold" type="submit">Join test</button></form><div class="join-note">Your teacher gives you an 8-character code or a QR code in class.</div></div>' +
+      '<form class="join-box" id="jf"><input id="jc" maxlength="14" placeholder="CODE or PIN" autocomplete="off" aria-label="Class code"><button class="btn gold" type="submit">Join test</button></form><div class="join-note">Your teacher gives you an 8-character code, a 5-digit game PIN, or a QR code in class.</div></div>' +
       '<div class="tutor"><img class="pic" src="tamer.jpg" alt="Dr. Tamer"><div><b>Tamer Mohamed Elsenousy</b><span>English with Dr. Tamer</span><span>GE3 &amp; IELTS lecturer · CELTA · TEFL · MA (Keele)</span></div></div></div></section>' +
       '<div class="wrap"><div class="tiles">' + ['rw', 'ls'].map(function (k) { return '<a class="tile-big ' + k + '" href="#' + k + '"><div class="ico">' + SK[k].icon + '</div><div><h2>' + SK[k].name + '</h2><p>' + SK[k].blurb + '</p></div><span class="go">›</span></a>'; }).join('') + '<a class="tile-big ac tile-wide" href="#act"><div class="ico">🎮</div><div><h2>Class Activities</h2><p>Quick Kahoot-style games for grammar, vocabulary and writing. Join with a QR code and see who tops the podium.</p></div><span class="go">›</span></a></div>' +
       '<div class="sec"><h2 class="t">How a class test works</h2><p class="lead">Built for the classroom: your teacher decides when the test opens and closes.</p><div class="steps">' +
@@ -44,7 +45,7 @@
       '<div class="step"><div class="n">3</div><h3>Results and progress</h3><p>Students send a result code. The teacher sees marks, writing and progress for every student.</p></div></div></div>' +
       '<div class="sec"><h2 class="t">Everything you need to prepare</h2><p class="lead">Ideas taken from the best exam-practice sites: a realistic exam screen, instant feedback and a clear progress record.</p><div class="feats">' +
       [['🖥️', 'Real exam screen', 'Split passage and questions, highlighter, question navigator, flags and a countdown timer.'], ['✅', 'Instant marking', 'Scores, level and results by question type: matching headings, True/False/Not Given and more.'], ['🎧', 'Listening with audio', 'Two recordings, each played twice, with questions in the same order as the exam.'], ['🎙️', 'Speaking recorder', 'Preparation and talking timers, and a recorder to listen back to your own answers.'], ['✍️', 'Writing with word count', 'Graph description and essay tasks, with a model answer to study after you submit.'], ['📈', 'Progress tracking', 'See every attempt, your best scores and the question types to practise next.']].map(function (f) { return '<div class="feat"><div class="i">' + f[0] + '</div><h3>' + f[1] + '</h3><p>' + f[2] + '</p></div>'; }).join('') + '</div></div></div>';
-    $('#jf').onsubmit = function (e) { e.preventDefault(); var v = $('#jc').value.replace(/[^a-z0-9]/gi, ''); if (v.length === 8 || v.length === 12) { location.hash = 's-' + v.match(/.{4}/g).join('-'); } else { U.toast('The code has 8 or 12 letters and numbers'); } };
+    $('#jf').onsubmit = function (e) { e.preventDefault(); var v = $('#jc').value.replace(/[^a-z0-9]/gi, ''); if (/^\d{5}$/.test(v)) { location.hash = 'live-' + v; return; } if (v.length === 8 || v.length === 12) { location.hash = 's-' + v.match(/.{4}/g).join('-'); } else { U.toast('The code has 8 or 12 letters and numbers'); } };
   }
 
   function pageAct() { G.pages.act(app); }
@@ -72,7 +73,7 @@
     if (c && c.ind && !sn) { pf = null; c = null; code = code + ' needs your personal 12-character code'; }
     if (!code || !c) {
       app.innerHTML = '<div class="wrap narrow" style="padding:36px 0"><div class="panel"><h3>Join a class test</h3>' + (code ? '<div class="notice bad">' + (/needs/.test(code) ? 'This test needs your <b>personal code</b> (12 characters, like XXXX-XXXX-XXXX). Ask your teacher for yours.' : 'That code is not valid. Check it and try again.') + '</div>' : '<p>Enter the 8-character code your teacher gave you, or scan the QR code on the board.</p>') + '<form id="jf2" style="display:flex;gap:8px"><input class="field" id="jc2" maxlength="14" placeholder="XXXX-XXXX-XXXX" style="font-size:22px;letter-spacing:.14em;font-weight:700;text-transform:uppercase" autocomplete="off"><button class="btn primary" type="submit">Continue</button></form></div></div>';
-      $('#jf2').onsubmit = function (e) { e.preventDefault(); var v = $('#jc2').value.replace(/[^a-z0-9]/gi, ''); if (v.length === 8 || v.length === 12) { location.hash = 's-' + v.match(/.{4}/g).join('-'); } else { U.toast('The code has 8 or 12 letters and numbers'); } };
+      $('#jf2').onsubmit = function (e) { e.preventDefault(); var v = $('#jc2').value.replace(/[^a-z0-9]/gi, ''); if (/^\d{5}$/.test(v)) { location.hash = 'live-' + v; return; } if (v.length === 8 || v.length === 12) { location.hash = 's-' + v.match(/.{4}/g).join('-'); } else { U.toast('The code has 8 or 12 letters and numbers'); } };
       return;
     }
     var u = who(), ex = G.exam(c.exam), sk = SK[c.skill];
@@ -102,7 +103,7 @@
 
   function pageJoinAct(c) {
     var a = G.act(c.act), u = who();
-    app.innerHTML = '<div class="wrap narrow" style="padding:30px 0"><div class="panel" style="border:2px solid #7b3fe4"><span class="eyebrow">Class activity · ' + c.code + '</span><h3 style="font-family:var(--display);font-size:28px;margin:4px 0">' + a.icon + ' ' + E(a.title) + '</h3><p style="margin:0 0 10px">' + E(a.blurb) + ' 12 questions · 20 seconds each.</p>' +
+    app.innerHTML = '<div class="wrap narrow" style="padding:30px 0"><div class="panel" style="border:2px solid #c8102e"><span class="eyebrow">Class activity · ' + c.code + '</span><h3 style="font-family:var(--display);font-size:28px;margin:4px 0">' + a.icon + ' ' + E(a.title) + '</h3><p style="margin:0 0 10px">' + E(a.blurb) + ' 12 questions · 20 seconds each.</p>' +
       '<div class="notice"><b>Opens:</b> ' + G.fmtDT(c.startMs) + ' &nbsp; <b>Closes:</b> ' + G.fmtTime(c.endMs) + '<div class="sess-status" style="margin-top:6px"><span class="chip" id="jst"></span><span class="big-timer" id="jtm"></span></div></div>' +
       '<div class="row"><label>Your name *</label><input id="jn" value="' + E(u.nm) + '" maxlength="30" autocomplete="name" placeholder="The name shown on the podium"></div><button class="btn primary" id="jgo" disabled>Start</button><p class="muted" style="font-size:13px;margin-bottom:0">Faster correct answers earn more points. When you finish, send your code to your teacher.</p></div></div>';
     function upd() { var n = Date.now(), st = $('#jst'), tm = $('#jtm'), go = $('#jgo'); if (!st) { return; } var s = n < c.startMs ? 'before' : n <= c.endMs - 30000 ? 'open' : 'closed';

@@ -70,16 +70,39 @@
     if (q.blk && A.blk !== q.blk.id) { A.blk = q.blk.id; listenScreen(q); return; }
     showQ(q);
   }
+  function previewHTML(blk) {
+    var list = A.qs.slice(A.i).filter(function (x) { return x.blk && x.blk.id === blk.id; });
+    if (!list.length) { return ''; }
+    return '<div style="display:grid;gap:10px;max-width:760px;width:100%;margin:6px auto 0;text-align:left">' + list.map(function (x, n) {
+      return '<div style="background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px"><div style="font-weight:700;margin-bottom:6px">' + (A.i + n + 1) + '. ' + E(x.q) + '</div><div style="display:grid;gap:3px;opacity:.95">' + x.o.map(function (o, k) { return '<div><b>' + 'ABCD'.charAt(k) + '.</b> ' + E(o) + '</div>'; }).join('') + '</div></div>';
+    }).join('') + '</div>';
+  }
   function listenScreen(q) {
-    var left = 2, blk = q.blk; A.locked = true;
-    $('#apq').textContent = 'Question ' + (A.i + 1) + ' of ' + A.qs.length;
-    $('#apb').innerHTML = '<div class="ap-q" style="min-height:160px"><div><div style="font-size:54px">🎧</div><div id="lscap">Listen carefully…</div></div></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn gold" id="lplay">▶ Play</button><button class="btn" id="lgo" style="display:none">Show the questions</button></div><p style="text-align:center;opacity:.85;margin:0" id="lnote">You can listen up to two times.</p>';
+    var left = 2, blk = q.blk, L = [], k0 = A.i; A.locked = true;
+    for (var z = A.i; z < A.qs.length && A.qs[z].blk && A.qs[z].blk.id === blk.id; z++) { L.push(A.qs[z]); }
+    var sel = L.map(function () { return -1; });
+    $('#apq').textContent = 'Questions ' + (k0 + 1) + '–' + (k0 + L.length) + ' of ' + A.qs.length;
+    var qh = L.map(function (x, n) {
+      return '<div style="background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px"><div style="font-weight:700;margin-bottom:8px">' + (k0 + n + 1) + '. ' + E(x.q) + '</div><div style="display:grid;gap:6px">' + x.o.map(function (o, k) { return '<button class="lq-o" data-n="' + n + '" data-k="' + k + '" style="text-align:left;padding:10px 12px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font:inherit;cursor:pointer"><b>' + 'ABCD'.charAt(k) + '.</b> ' + E(o) + '</button>'; }).join('') + '</div></div>';
+    }).join('');
+    $('#apb').innerHTML = '<div class="ap-q" style="min-height:130px"><div><div style="font-size:48px">🎧</div><div id="lscap">Listen carefully…</div></div></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn gold" id="lplay">▶ Play</button></div><p style="text-align:center;opacity:.9;margin:0" id="lnote">Answer the questions <b>while you listen</b>. You can listen up to two times. Tap an answer; you can change it until you press Submit.</p><div style="display:grid;gap:10px;max-width:760px;width:100%;margin:6px auto 0;text-align:left">' + qh + '</div><div style="text-align:center;margin:12px 0 24px"><button class="btn primary big" id="lsub">Submit my answers</button></div>';
     function play() {
-      if (left <= 0) { return; } left--; $('#lplay').disabled = true; $('#lscap').textContent = 'Playing…'; if (!w.speechSynthesis) { $('#lscap').textContent = 'Audio is not supported on this device. Ask your teacher to read it aloud.'; $('#lgo').style.display = ''; return; }
-      speak(blk, function () { var p = $('#lplay'); if (!p) { return; } $('#lscap').textContent = 'Finished'; $('#lgo').style.display = ''; $('#lplay').disabled = left <= 0; $('#lplay').textContent = left > 0 ? '▶ Play again (' + left + ' left)' : 'No plays left'; });
+      if (left <= 0) { return; } left--; $('#lplay').disabled = true; $('#lscap').textContent = 'Playing…'; if (!w.speechSynthesis) { $('#lscap').textContent = 'Audio is not supported on this device. Ask your teacher to read it aloud.'; return; }
+      speak(blk, function () { var p = $('#lplay'); if (!p) { return; } $('#lscap').textContent = 'Finished'; $('#lplay').disabled = left <= 0; $('#lplay').textContent = left > 0 ? '▶ Play again (' + left + ' left)' : 'No plays left'; });
     }
-    $('#lplay').onclick = play; $('#lgo').onclick = function () { stopAudio(); A.lastBlk = blk; showQ(q); };
-    play();
+    $('#lplay').onclick = play;
+    $$('.lq-o').forEach(function (bt) { bt.onclick = function () { var n = +bt.getAttribute('data-n'), k = +bt.getAttribute('data-k'); sel[n] = k; $$('.lq-o').forEach(function (x) { if (+x.getAttribute('data-n') === n) { var on = +x.getAttribute('data-k') === k; x.style.background = on ? '#ffc107' : 'rgba(255,255,255,.08)'; x.style.color = on ? '#0d0f14' : ''; x.style.borderColor = on ? '#ffc107' : 'rgba(255,255,255,.25)'; } }); }; });
+    $('#lsub').onclick = function () {
+      stopAudio(); A.lastBlk = blk; var rows = '', got = 0, p0 = A.pts;
+      L.forEach(function (x, n) {
+        var ok = sel[n] === x.a; if (ok) { A.streak++; A.pts += 700 + Math.min(A.streak - 1, 5) * 50; A.ok++; got++; } else { A.streak = 0; } A.b += ok ? '1' : '0';
+        rows += '<div style="background:rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;text-align:left"><b>' + (k0 + n + 1) + '. ' + (ok ? '✔' : '✖') + '</b> ' + E(x.q) + '<div style="opacity:.9;margin-top:4px">' + (ok ? 'Your answer: ' : 'Correct answer: ') + '<b>' + E(x.o[x.a]) + '</b>' + (ok || sel[n] < 0 ? '' : ' <span style="opacity:.8">(you chose ' + E(x.o[sel[n]]) + ')</span>') + '</div></div>';
+      });
+      $('#aps').textContent = A.pts; A.i = k0 + L.length - 1;
+      var last = A.i + 1 >= A.qs.length;
+      $('#apb').innerHTML = '<div class="ap-fb ' + (got === L.length ? 'ok' : 'bad') + '" style="position:static">' + got + ' of ' + L.length + ' correct<small>Points added: ' + (A.pts - p0) + '</small></div><div style="display:grid;gap:8px;max-width:760px;width:100%;margin:8px auto">' + rows + '</div><div style="text-align:center;margin:10px 0 24px"><button class="btn gold big" id="apn">' + (last ? 'See my score' : 'Next') + '</button></div>';
+      $('#apn').onclick = next;
+    };
   }
   function showQ(q) {
     A.locked = false; A.sx = {}; A.qt = Date.now(); A.T = (A.o.session && A.o.session.tsec) || A.o.tsec || q.T || A.act.T || 20;

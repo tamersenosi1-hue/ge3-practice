@@ -16,6 +16,11 @@
       ] }
     }, o);
   }
+  // Fallback when a direct (WebRTC) link is blocked: messages travel through the signalling server over the same secure websocket.
+  function RelayConn(peer, id) { this.peer = id; this.open = true; this.relay = true; this.last = Date.now(); this._p = peer; this._h = {}; }
+  RelayConn.prototype.send = function (m) { try { this._p.socket.send({ type: 'CANDIDATE', dst: this.peer, payload: { ge3: 1, m: m } }); } catch (e) { /* ignore */ } };
+  RelayConn.prototype.on = function (ev, fn) { this._h[ev] = fn; return this; };
+  RelayConn.prototype.close = function () { this.open = false; };
   function mkPeer(id) { return id ? new w.Peer(id, peerOpts()) : new w.Peer(peerOpts()); }
   function overlay(id) { var old = document.getElementById(id); if (old) { old.remove(); } var d = document.createElement('div'); d.className = 'actplay lv'; d.id = id; document.body.appendChild(d); document.body.style.overflow = 'hidden'; return d; }
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
@@ -43,7 +48,7 @@
   }
   function shut() {
     if (!H) { return; }
-    clearInterval(H.tm); AP().stop(); document.removeEventListener('keydown', H.key);
+    clearInterval(H.tm); clearInterval(H.rt); AP().stop(); document.removeEventListener('keydown', H.key);
     try { Object.keys(H.players).forEach(function (k) { var p = H.players[k]; if (p.conn && p.conn.open) { p.conn.send({ t: 'closed' }); } }); H.peer.destroy(); } catch (e) { /* ignore */ }
     H.d.remove(); document.body.style.overflow = ''; H = null;
   }
@@ -56,6 +61,9 @@
       if (err && err.type === 'unavailable-id' && H.tries++ < 6) { try { peer.destroy(); } catch (e) { /* ignore */ } boot(); return; }
       if (H && H.phase === 'lobby' && !H.opened) { fail('Could not reach the live server (' + (err && err.type || 'error') + '). Check the internet and try again.'); }
     });
+    H.relays = {};
+    try { peer.socket.on('message', function (e) { if (!H || !e || !e.payload || !e.payload.ge3 || !e.src) { return; } var rc = H.relays[e.src], m = e.payload.m; if (!rc) { rc = H.relays[e.src] = new RelayConn(peer, e.src); } rc.last = Date.now(); rc.open = true; if (!m) { return; } if (m.t === 'ping') { rc.send({ t: 'pong' }); return; } onMsg(rc, m); }); } catch (e1) { /* ignore */ }
+    H.rt = setInterval(function () { if (!H) { return; } Object.keys(H.relays).forEach(function (id) { var rc = H.relays[id]; if (rc.open && Date.now() - rc.last > 30000) { rc.open = false; dropConn(rc); } }); }, 10000);
     peer.on('connection', function (conn) { conn.on('data', function (m) { onMsg(conn, m); }); conn.on('close', function () { dropConn(conn); }); conn.on('error', function () { dropConn(conn); }); });
     peer.on('disconnected', function () { try { peer.reconnect(); } catch (e) { /* ignore */ } });
     H.opened = false; peer.on('open', function () { H.opened = true; });
@@ -219,16 +227,26 @@
     $('#lpgo', P.d).onclick = go; inp.onkeydown = function (e) { if (e.key === 'Enter') { go(); } };
   }
   function connect() {
+    P.relay = false; P.over = false;
     var msg = function (t, retry) { var b = $('#lperr', P.d); if (b) { b.innerHTML = '<div class="notice bad" style="margin-top:12px">' + E(t) + '</div>'; } };
     pbody('<div class="lv-card"><h2>Connecting…</h2><p>Joining game ' + E(P.pin) + '</p></div>');
     if (!w.Peer) { nameScreen(); msg('Live mode could not load. Check your internet connection.'); return; }
     var peer; try { peer = mkPeer(); } catch (e) { nameScreen(); msg('Live mode is not available on this browser.'); return; }
-    P.peer = peer; var opened = false, timer = setTimeout(function () { if (!opened && P) { nameScreen(); msg('Could not connect. Check the PIN and that you are online, then try again.'); try { peer.destroy(); } catch (e) { /* ignore */ } } }, 15000);
-    peer.on('error', function (err) { clearTimeout(timer); if (!P) { return; } if (!opened) { nameScreen(); msg(err && err.type === 'peer-unavailable' ? 'Game not found. Check the PIN with your teacher.' : 'Connection problem (' + (err && err.type || 'error') + '). Try again.'); } else { lost(); } });
+    P.peer = peer; var opened = false, hostId = PFX + P.pin, fb = null, timer = setTimeout(function () { if (!opened && P) { nameScreen(); msg('Could not connect. Check the PIN and that the teacher\'s game is still open, then try again.'); try { peer.destroy(); } catch (e) { /* ignore */ } } }, 20000);
+    function got() { if (!opened) { opened = true; clearTimeout(timer); } }
+    peer.on('error', function (err) { if (!P) { return; } if (!opened) { if (err && err.type === 'peer-unavailable') { clearTimeout(timer); clearTimeout(fb); nameScreen(); msg('Game not found. Check the PIN with your teacher.'); } else if (err && err.type === 'webrtc') { /* the relay fallback will take over */ } else { clearTimeout(timer); clearTimeout(fb); nameScreen(); msg('Connection problem (' + (err && err.type || 'error') + '). Try again.'); } } else if (!P.relay) { lost(); } });
     peer.on('open', function () {
-      var conn = peer.connect(PFX + P.pin, { reliable: true }); P.conn = conn;
-      conn.on('open', function () { opened = true; clearTimeout(timer); conn.send({ t: 'join', tok: P.tok, nm: P.nm }); });
-      conn.on('data', onHost); conn.on('close', function () { if (P) { lost(); } }); conn.on('error', function () { if (P) { lost(); } });
+      var conn = peer.connect(hostId, { reliable: true }); P.conn = conn;
+      conn.on('open', function () { if (P.relay) { return; } got(); conn.send({ t: 'join', tok: P.tok, nm: P.nm }); });
+      conn.on('data', onHost); conn.on('close', function () { if (P && P.conn === conn) { lost(); } }); conn.on('error', function () { if (P && P.conn === conn && !P.relay) { lost(); } });
+      // direct link did not open quickly (school networks often block it): use the relay through the server
+      fb = setTimeout(function () {
+        if (!P || P.peer !== peer || opened) { return; }
+        var rc = new RelayConn(peer, hostId); P.relay = true; P.conn = rc; P.lastRx = Date.now();
+        try { peer.socket.on('message', function (e) { if (!P || P.peer !== peer || !e || !e.payload || !e.payload.ge3 || e.src !== hostId) { return; } P.lastRx = Date.now(); got(); if (e.payload.m) { onHost(e.payload.m); } }); } catch (e2) { /* ignore */ }
+        rc.send({ t: 'join', tok: P.tok, nm: P.nm });
+        var jt = setInterval(function () { if (!P || P.peer !== peer || P.over) { clearInterval(jt); return; } if (!opened) { rc.send({ t: 'join', tok: P.tok, nm: P.nm }); return; } rc.send({ t: 'ping' }); if (Date.now() - P.lastRx > 30000) { clearInterval(jt); lost(); } }, 6000);
+      }, 4500);
     });
   }
   function lost() {
@@ -243,6 +261,7 @@
     else if (m.t === 'listen') { P.started = true; clearInterval(P.tm); setTop(m.i, m.n); pbody('<div class="lv-card"><div style="font-size:64px">🎧</div><h2>Listen to the board</h2><p>The questions will appear in a moment.</p></div>'); }
     else if (m.t === 'q') { P.started = true; question(m); }
     else if (m.t === 'got') { /* acknowledged */ }
+    else if (m.t === 'pong') { /* keep-alive */ }
     else if (m.t === 'rev') { pReveal(m); }
     else if (m.t === 'end') { endScreen(m); }
     else if (m.t === 'closed') { P.over = true; pbody('<div class="lv-card"><h2>The game has ended</h2><p>Thanks for playing!</p><a class="btn gold big" href="#home" id="lphome">Back to the website</a></div>'); $('#lphome', P.d).onclick = function () { leave(); }; }

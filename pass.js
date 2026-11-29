@@ -79,14 +79,32 @@
 
   /* ---- teacher tab ---- */
   function seatNext(n) { var c = +G.store.get('passseat', 0); var out = []; for (var i = 0; i < n; i++) { c = c % 1023 + 1; out.push(c); } G.store.set('passseat', c); return out; }
+  function siteQrPanel() {
+    var url = U.siteUrl();
+    return '<div class="panel" style="border:2px solid var(--brand)"><h3>📱 Website QR for students</h3><p class="muted" style="margin-top:0">Students scan this with their phone camera. It opens the website. Then they type their <b>personal code</b> (Student login) or the <b>class code / PIN</b> (home page).</p>' +
+      '<div style="display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center"><div style="width:200px;max-width:100%">' + G.qrSvg(url, 6) + '</div><div><p style="margin:0 0 8px;word-break:break-all"><b>' + E(url) + '</b></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="sqp">📽 Show on the board</button><button class="btn" id="sqc">Copy link</button><button class="btn" id="sqw">WhatsApp message</button></div></div></div></div>';
+  }
+  function wireSiteQr(b) {
+    var url = U.siteUrl();
+    $('#sqc', b).onclick = function () { U.copy(url, 'Link copied'); };
+    $('#sqw', b).onclick = function () { U.copy('English with Dr. Tamer – GE3 Practice\n' + url + '\nTo study at home: tap Student login and type the personal code I gave you.\nFor class games: tap the box on the home page and type the code or PIN from the board.', 'Message copied'); };
+    $('#sqp', b).onclick = function () {
+      var d = document.createElement('div'); d.className = 'proj';
+      d.innerHTML = '<button class="btn x" id="px">✕ Close</button><div class="card"><img class="l" src="english-with-dr-tamer.svg" alt=""><p style="margin:10px 0 0;font-size:24px"><b>Scan to open the website</b></p><div style="width:min(60vh,420px);margin:14px auto">' + G.qrSvg(url, 8) + '</div><p class="muted" style="margin:0;word-break:break-all;font-size:18px">' + E(url) + '</p><p style="margin:10px 0 0">Then type your <b>personal code</b> or the <b>class code</b></p></div>';
+      document.body.appendChild(d);
+      function close() { d.remove(); document.removeEventListener('keydown', k); } function k(e) { if (e.key === 'Escape') { close(); } }
+      document.addEventListener('keydown', k); $('#px', d).onclick = close;
+    };
+  }
   G.pass.teacherTab = function (b) {
     var now = G.omanNowParts(), batches = G.store.get('passes', []);
-    b.innerHTML = '<div class="panel"><h3>🔑 Study passes (home access for a limited time)</h3><p class="muted" style="margin-top:0">Give each student a personal code. With it they log in on the website and can practise at home on any device until the code ends. After that day the code stops working.</p>' +
+    b.innerHTML = siteQrPanel() + '<div class="panel"><h3>🔑 Study passes (home access for a limited time)</h3><p class="muted" style="margin-top:0">Give each student a personal code. With it they log in on the website and can practise at home on any device until the code ends. After that day the code stops working.</p>' +
       '<div class="row"><label>Class / group (optional)</label><input id="pgl" placeholder="e.g. GE3 – Group B"></div>' +
       '<div class="row"><label>First day</label><input type="date" id="pgs" value="' + now.d + '"></div>' +
       '<div class="row"><label>Valid for (days)</label><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="number" id="pgd" min="1" max="365" value="7" style="width:110px"><button class="btn small" data-d="3">3</button><button class="btn small" data-d="7">1 week</button><button class="btn small" data-d="14">2 weeks</button><button class="btn small" data-d="30">1 month</button><button class="btn small" data-d="90">3 months</button></span></div>' +
       '<div class="row"><label>Student names</label><textarea id="pgn" class="field" rows="7" placeholder="One student per line&#10;Fatma Al Balushi&#10;Salim Al Mashani"></textarea></div>' +
       '<button class="btn primary" id="pgmk">Create study passes</button><div id="pgerr"></div></div><div id="pgout"></div><div id="pgrev"></div><div id="pghist"></div>';
+    wireSiteQr(b);
     $$('[data-d]', b).forEach(function (x) { x.onclick = function () { $('#pgd').value = x.getAttribute('data-d'); }; });
     $('#pgmk').onclick = function () {
       var names = $('#pgn').value.split(/\r?\n/).map(function (l) { return l.replace(/[,;\t].*$/, '').trim(); }).filter(Boolean).slice(0, 300), days = Math.round(+$('#pgd').value), ds = $('#pgs').value, er = $('#pgerr');

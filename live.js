@@ -118,7 +118,7 @@
     b.innerHTML = '<div class="lv-lobby"><div class="lv-join"><div class="lv-lbl">Join at</div><div class="lv-site">' + E(url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</div><div class="lv-lbl">Game PIN</div><div class="lv-pin">' + H.pin + '</div></div><div class="lv-qr">' + G.qrSvg(link, 6) + '</div></div>' +
       '<div class="lv-set"><label>Seconds per question <select id="lhT"><option value="0">Automatic (each quiz)</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="45">45</option><option value="60">60</option><option value="90">90</option></select></label><label><input type="checkbox" id="lhshow"' + (H.show ? ' checked' : '') + '> Show live answers on the board</label></div>' +
       '<div class="lv-chips" id="lhchips"></div><div style="text-align:center"><button class="btn gold big" id="lhstart" disabled>▶ Start the game</button></div>' +
-      ((U.isLocal() || !G.store.get('site', '')) ? '<div class="notice warn" style="max-width:640px;margin:14px auto 0">Students on phones need the public website address. Set it once in <b>Teacher → Settings &amp; backup → Site address</b>, or tell them to open the website and type the PIN.</div>' : '');
+      (U.isLocal() ? '<div class="notice warn" style="max-width:640px;margin:14px auto 0">Students on phones need the public website address. Set it once in <b>Teacher → Settings &amp; backup → Site address</b>, or tell them to open the website and type the PIN.</div>' : '');
     $('#lhT', H.d).value = String(H.T); $('#lhT', H.d).onchange = function () { H.T = +this.value; };
     $('#lhshow', H.d).onchange = function () { H.show = this.checked; };
     $('#lhstart', H.d).onclick = startGame;

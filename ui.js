@@ -56,11 +56,12 @@
   };
   U.wc = function (t) { t = String(t || '').trim(); return t ? t.split(/\s+/).length : 0; };
   U.pct = function (s, n) { return n ? Math.round(s / n * 100) : 0; };
-  U.siteUrl = function () { var s = G.store.get('site', ''); if (s) { return s.replace(/#.*$/, ''); } return location.href.split('#')[0]; };
+  U.DEFAULT_SITE = 'https://tamersenosi1-hue.github.io/ge3-practice/';
+  U.siteUrl = function () { var s = G.store.get('site', ''); if (s) { return s.replace(/#.*$/, ''); } var h = location.href.split('#')[0].split('?')[0]; if (/^(file:|about:|blob:)/.test(h) || /localhost|127\.0\.0\.1|^http:\/\/192\.168\.|^http:\/\/10\./.test(h)) { return U.DEFAULT_SITE; } return h; };
   U.isLocal = function () { return /^(file:|about:|blob:)/.test(U.siteUrl()) || /localhost|127\.0\.0\.1/.test(U.siteUrl()); };
 
   /* ---- SVG chart: line or bar, multi-series ---- */
-  var COLORS = ['#26388c', '#e0a100', '#0b7a63', '#b3261e', '#7b4bb3'];
+  var COLORS = ['#0a3a9c', '#ffc107', '#c8102e', '#c8102e', '#5b84d6'];
   function niceTop(max) {
     var raw = Math.max(max, 1) * 1.05 / 5, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), n = raw / mag;
     var nice = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10; return { step: nice * mag, top: nice * mag * 5 };

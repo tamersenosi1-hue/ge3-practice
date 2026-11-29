@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connection test</title>
+<style>body{font:18px system-ui;padding:16px;background:#0f1b3d;color:#fff}li{margin:10px 0}.ok{color:#7CFC9A}.bad{color:#ff8a8a}.w{color:#ffd166}</style></head><body>
+<h2>Connection test</h2><p>Wait about 15 seconds, then send a screenshot of this page.</p><ul id="r"></ul>
+<script>
+var r=document.getElementById('r');
+function add(t,c){var li=document.createElement('li');li.className=c;li.textContent=t;r.appendChild(li);return li;}
+add('Browser: '+navigator.userAgent.slice(0,90),'w');
+add('WebRTC: '+(window.RTCPeerConnection?'available':'NOT available'),window.RTCPeerConnection?'ok':'bad');
+add('Online: '+navigator.onLine,'w');
+var a=add('Game server page (https)… testing','w');
+fetch('https://0.peerjs.com/',{cache:'no-store'}).then(function(x){a.className='ok';a.textContent='Game server page (https): reached, status '+x.status;}).catch(function(e){a.className='bad';a.textContent='Game server page (https): FAILED';});
+var b=add('Game server socket (wss)… testing','w');
+try{var ws=new WebSocket('wss://0.peerjs.com/peerjs?key=peerjs&id=diag'+Math.floor(Math.random()*1e9)+'&token=t'+Math.random().toString(36).slice(2));
+var t=setTimeout(function(){b.className='bad';b.textContent='Game server socket (wss): TIMEOUT, no answer in 10 s';},10000);
+ws.onopen=function(){b.className='ok';b.textContent='Game server socket (wss): CONNECTED';};
+ws.onmessage=function(m){clearTimeout(t);b.className='ok';b.textContent='Game server socket (wss): CONNECTED and answered';};
+ws.onerror=function(){clearTimeout(t);b.className='bad';b.textContent='Game server socket (wss): FAILED (blocked)';};
+ws.onclose=function(e){if(b.className!=='ok'){b.className='bad';b.textContent='Game server socket (wss): CLOSED code '+e.code;}};
+}catch(e){b.className='bad';b.textContent='WebSocket error: '+e.message;}
+var c=add('GitHub site (this page) reached','ok');
+</script></body></html>

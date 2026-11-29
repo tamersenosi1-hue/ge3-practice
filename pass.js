@@ -64,8 +64,8 @@
       '<p class="muted" style="font-size:13px;margin-bottom:0">Joining a class test or a live game? You do not need to log in. Use the code or PIN on the home page.</p></div></div>';
     var go = function () {
       var nm = $('#lgn').value.trim(), q = G.pass.parse($('#lgc').value), er = $('#lger');
-      if (!nm) { er.innerHTML = '<div class="notice bad" style="margin-top:12px">Please type your name.</div>'; return; }
-      if (!q) { er.innerHTML = '<div class="notice bad" style="margin-top:12px">This code is not correct. Check it and try again.</div>'; return; }
+      if (!nm && q) { er.innerHTML = '<div class="notice bad" style="margin-top:12px">Please type your name.</div>'; return; }
+      if (!q) { var raw = $('#lgc').value.replace(/[^a-z0-9]/gi, ''); if (/^\d{5}$/.test(raw)) { location.hash = 'live-' + raw; return; } if ((raw.length === 8 || raw.length === 12) && G.parseStudent && G.parseStudent(raw)) { U.toast('That is a class code. Opening the class page…'); location.hash = 's-' + raw.toUpperCase().match(/.{4}/g).join('-'); return; } er.innerHTML = '<div class="notice bad" style="margin-top:12px">This code is not correct. Check it and try again.</div>'; return; }
       var s2 = G.pass.status(q);
       if (s2 === 'expired') { er.innerHTML = '<div class="notice bad" style="margin-top:12px">This code ended on <b>' + fmtD(q.endMs) + '</b>. Ask your teacher for a new one.</div>'; return; }
       if (s2 === 'revoked') { er.innerHTML = '<div class="notice bad" style="margin-top:12px">This code has been cancelled by your teacher.</div>'; return; }

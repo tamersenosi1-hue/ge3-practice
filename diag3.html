@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Route test</title>
+<style>body{font:17px system-ui;padding:16px;background:#0f1b3d;color:#fff}li{margin:9px 0}.ok{color:#7CFC9A}.bad{color:#ff8a8a}.w{color:#ffd166}</style></head><body>
+<h2>Route test</h2><p>Wait 15 seconds, then send a screenshot of this page.</p><ul id="r"></ul>
+<script>
+var r=document.getElementById('r');
+function add(t,c){var li=document.createElement('li');li.className=c;li.textContent=t;r.appendChild(li);return li;}
+add('Browser: '+navigator.userAgent.slice(0,80),'w');
+add('Connection: '+((navigator.connection&&navigator.connection.effectiveType)||'?'),'w');
+function ws(name,url){var li=add(name+': testing…','w'),done=false;
+ try{var w=new WebSocket(url);var t=setTimeout(function(){if(!done){done=true;li.className='bad';li.textContent=name+': NO ANSWER (blocked?)';try{w.close();}catch(e){}}},10000);
+ w.onopen=function(){if(!done){done=true;clearTimeout(t);li.className='ok';li.textContent=name+': OK';try{w.close();}catch(e){}}};
+ w.onerror=function(){if(!done){done=true;clearTimeout(t);li.className='bad';li.textContent=name+': FAILED';}};
+ }catch(e){li.className='bad';li.textContent=name+': error '+e.message;}}
+function ht(name,url){var li=add(name+': testing…','w');var c=new AbortController();var t=setTimeout(function(){c.abort();},10000);
+ fetch(url,{mode:'no-cors',cache:'no-store',signal:c.signal}).then(function(){clearTimeout(t);li.className='ok';li.textContent=name+': OK';}).catch(function(){clearTimeout(t);li.className='bad';li.textContent=name+': FAILED';});}
+ws('A  PeerJS server (current)','wss://0.peerjs.com/peerjs?key=peerjs&id=d'+Math.floor(Math.random()*1e9)+'&token=t1');
+ws('B  EMQX broker','wss://broker.emqx.io:8084/mqtt');
+ws('C  HiveMQ broker','wss://broker.hivemq.com:8884/mqtt');
+ws('D  Mosquitto broker','wss://test.mosquitto.org:8081/');
+ws('E  Echo server','wss://ws.postman-echo.com/raw');
+ht('F  ntfy.sh','https://ntfy.sh/');
+ht('G  GitHub','https://github.com/');
+</script></body></html>

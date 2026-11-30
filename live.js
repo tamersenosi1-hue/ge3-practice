@@ -21,6 +21,39 @@
   RelayConn.prototype.send = function (m) { try { this._p.socket.send({ type: 'CANDIDATE', dst: this.peer, payload: { ge3: 1, m: m } }); } catch (e) { /* ignore */ } };
   RelayConn.prototype.on = function (ev, fn) { this._h[ev] = fn; return this; };
   RelayConn.prototype.close = function () { this.open = false; };
+  // Second route: public MQTT brokers over secure websockets (works on networks where the first route fails).
+  var MQB = 'ge3dr/v1/', BROKERS = w.GE3_BROKERS || ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+  function MQ(url, h) {
+    var ws, buf = new Uint8Array(0), self = { ok: false }, ping = null, closed = false, te = new TextEncoder(), td = new TextDecoder();
+    function str(x) { var b = te.encode(x); return [b.length >> 8, b.length & 255].concat(Array.prototype.slice.call(b)); }
+    function rl(n) { var o = []; do { var d = n % 128; n = Math.floor(n / 128); if (n > 0) { d |= 128; } o.push(d); } while (n > 0); return o; }
+    function pkt(first, body) { return new Uint8Array([first].concat(rl(body.length), body)); }
+    function tx(u8) { try { if (ws && ws.readyState === 1) { ws.send(u8); } } catch (e) { /* ignore */ } }
+    self.pub = function (topic, text) { tx(pkt(0x30, str(topic).concat(Array.prototype.slice.call(te.encode(text))))); };
+    self.sub = function (topic) { tx(pkt(0x82, [0, 1].concat(str(topic), [0]))); };
+    self.close = function () { closed = true; self.ok = false; clearInterval(ping); try { ws.close(); } catch (e) { /* ignore */ } };
+    function gone() { if (self.dead) { return; } self.dead = true; self.ok = false; clearInterval(ping); if (!closed && h.close) { h.close(); } }
+    function parse() {
+      while (buf.length >= 2) {
+        var i = 1, mult = 1, len = 0, b;
+        do { if (i >= buf.length) { return; } b = buf[i++]; len += (b & 127) * mult; mult *= 128; } while (b & 128);
+        if (buf.length < i + len) { return; }
+        var type = buf[0] >> 4, body = buf.subarray(i, i + len); buf = buf.slice(i + len);
+        if (type === 2) { self.ok = true; ping = setInterval(function () { tx(new Uint8Array([0xC0, 0])); }, 20000); if (h.open) { h.open(); } }
+        else if (type === 3) { var tl = (body[0] << 8) | body[1]; if (h.msg) { h.msg(td.decode(body.subarray(2, 2 + tl)), td.decode(body.subarray(2 + tl))); } }
+      }
+    }
+    try { ws = new WebSocket(url, 'mqtt'); } catch (e) { setTimeout(gone, 0); return self; }
+    ws.binaryType = 'arraybuffer';
+    ws.onopen = function () { tx(pkt(0x10, [0, 4, 77, 81, 84, 84, 4, 2, 0, 30].concat(str('ge3-' + Math.random().toString(36).slice(2, 12))))); };
+    ws.onmessage = function (e) { var d = new Uint8Array(e.data), n = new Uint8Array(buf.length + d.length); n.set(buf); n.set(d, buf.length); buf = n; parse(); };
+    ws.onclose = gone; ws.onerror = gone;
+    return self;
+  }
+  function MqConn(base, id) { this.id = id; this.base = base; this.mq = null; this.open = true; this.relay = true; this.last = Date.now(); }
+  MqConn.prototype.send = function (m) { try { if (this.mq && this.mq.ok) { this.mq.pub(this.base + '/d/' + this.id, JSON.stringify(m)); } } catch (e) { /* ignore */ } };
+  MqConn.prototype.on = function () { return this; };
+  MqConn.prototype.close = function () { this.open = false; };
   function mkPeer(id) { return id ? new w.Peer(id, peerOpts()) : new w.Peer(peerOpts()); }
   function overlay(id) { var old = document.getElementById(id); if (old) { old.remove(); } var d = document.createElement('div'); d.className = 'actplay lv'; d.id = id; document.body.appendChild(d); document.body.style.overflow = 'hidden'; return d; }
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
@@ -48,7 +81,7 @@
   }
   function shut() {
     if (!H) { return; }
-    clearInterval(H.tm); clearInterval(H.rt); AP().stop(); document.removeEventListener('keydown', H.key);
+    clearInterval(H.tm); clearInterval(H.rt); H.mqGen = -1; (H.mqs || []).forEach(function (r) { try { if (r.mq) { r.mq.close(); } } catch (e) { /* ignore */ } }); AP().stop(); document.removeEventListener('keydown', H.key);
     try { Object.keys(H.players).forEach(function (k) { var p = H.players[k]; if (p.conn && p.conn.open) { p.conn.send({ t: 'closed' }); } }); H.peer.destroy(); } catch (e) { /* ignore */ }
     H.d.remove(); document.body.style.overflow = ''; H = null;
   }
@@ -62,6 +95,26 @@
       if (H && H.phase === 'lobby' && !H.opened) { fail('Could not reach the live server (' + (err && err.type || 'error') + '). Check the internet and try again.'); }
     });
     H.relays = {};
+    if (H.mqPin !== pin) {
+      (H.mqs || []).forEach(function (r) { try { if (r.mq) { r.mq.close(); } } catch (e) { /* ignore */ } });
+      H.mqs = []; H.mqPin = pin; var mqBase = MQB + pin, gen = H.mqGen = (H.mqGen || 0) + 1;
+      BROKERS.forEach(function (url) {
+        var rec = { mq: null }; H.mqs.push(rec); var me = H;
+        (function link() {
+          if (H !== me || me.mqGen !== gen) { return; }
+          rec.mq = MQ(url, {
+            open: function () { if (rec.mq) { rec.mq.sub(mqBase + '/u'); } },
+            msg: function (topic, txt) {
+              if (H !== me) { return; } var o; try { o = JSON.parse(txt); } catch (e) { return; } if (!o || !o.i || !o.m) { return; }
+              var key = 'mq:' + o.i, rc = H.relays[key]; if (!rc) { rc = H.relays[key] = new MqConn(mqBase, o.i); }
+              rc.mq = rec.mq; rc.last = Date.now(); rc.open = true;
+              if (o.m.t === 'ping') { rc.send({ t: 'pong' }); return; } onMsg(rc, o.m);
+            },
+            close: function () { setTimeout(link, 3000); }
+          });
+        })();
+      });
+    }
     try { peer.socket.on('message', function (e) { if (!H || !e || !e.payload || !e.payload.ge3 || !e.src) { return; } var rc = H.relays[e.src], m = e.payload.m; if (!rc) { rc = H.relays[e.src] = new RelayConn(peer, e.src); } rc.last = Date.now(); rc.open = true; if (!m) { return; } if (m.t === 'ping') { rc.send({ t: 'pong' }); return; } onMsg(rc, m); }); } catch (e1) { /* ignore */ }
     H.rt = setInterval(function () { if (!H) { return; } Object.keys(H.relays).forEach(function (id) { var rc = H.relays[id]; if (rc.open && Date.now() - rc.last > 30000) { rc.open = false; dropConn(rc); } }); }, 10000);
     peer.on('connection', function (conn) { conn.on('data', function (m) { onMsg(conn, m); }); conn.on('close', function () { dropConn(conn); }); conn.on('error', function () { dropConn(conn); }); });
@@ -219,7 +272,7 @@
     if (P.nm) { connect(); } else { nameScreen(); }
   };
   function pbody(html) { var b = $('#lpb', P.d); if (!b) { P.d.innerHTML = '<div class="ap-top"><span id="lpt">🎮 Live game</span><span id="lpq"></span><span class="pill" id="lps">0</span><button class="btn small" id="lpx">Leave</button></div><div class="ap-body lv-body" id="lpb"></div>'; $('#lpx', P.d).onclick = leave; b = $('#lpb', P.d); } b.innerHTML = html; return b; }
-  function leave() { if (!P) { return; } clearInterval(P.tm); try { P.peer.destroy(); } catch (e) { /* ignore */ } P.d.remove(); document.body.style.overflow = ''; P = null; if (/^#live-/.test(location.hash)) { location.hash = 'home'; } }
+  function leave() { if (!P) { return; } clearInterval(P.tm); clearInterval(P.mqj); P.mqOff = true; try { if (P.mqc) { P.mqc.close(); } } catch (e) { /* ignore */ } try { P.peer.destroy(); } catch (e) { /* ignore */ } P.d.remove(); document.body.style.overflow = ''; P = null; if (/^#live-/.test(location.hash)) { location.hash = 'home'; } }
   function nameScreen() {
     P.d.innerHTML = '<div class="ap-top"><span>🎮 Live game</span><span>PIN ' + E(P.pin) + '</span><button class="btn small" id="lpx">✕</button></div><div class="ap-body lv-body"><div class="lv-card"><h2>Join the game</h2><p>Type the name you want on the leaderboard.</p><input id="lpn" maxlength="20" placeholder="Your name" value="' + E(P.nm) + '" autocomplete="name"><button class="btn gold big" id="lpgo">Join</button><div id="lperr"></div></div></div>';
     $('#lpx', P.d).onclick = leave; var inp = $('#lpn', P.d); inp.focus();
@@ -227,14 +280,43 @@
     $('#lpgo', P.d).onclick = go; inp.onkeydown = function (e) { if (e.key === 'Enter') { go(); } };
   }
   function connect() {
+    try { if (P.mqc) { P.mqc.close(); } } catch (e0) { /* ignore */ } clearInterval(P.mqj); P.mqOn = false; P.mqOff = false; P.mqUp = false; P.mqc = null;
     P.relay = false; P.over = false;
     var msg = function (t, retry) { var b = $('#lperr', P.d); if (b) { b.innerHTML = '<div class="notice bad" style="margin-top:12px">' + E(t) + '</div>'; } };
     pbody('<div class="lv-card"><h2>Connecting…</h2><p>Joining game ' + E(P.pin) + '</p></div>');
     if (!w.Peer) { nameScreen(); msg('Live mode could not load. Check your internet connection.'); return; }
     var peer; try { peer = mkPeer(); } catch (e) { nameScreen(); msg('Live mode is not available on this browser.'); return; }
-    P.peer = peer; var opened = false, sig = false, hostId = PFX + P.pin, fb = null, timer = setTimeout(function () { if (!opened && P) { nameScreen(); msg(sig ? 'The game server was reached but the teacher\'s screen did not answer [code B]. Check the PIN, and that the teacher\'s game is still open, then try again.' : 'Your phone could not reach the game server [code A]. Try Wi-Fi or mobile data, or another browser, then try again.'); try { peer.destroy(); } catch (e) { /* ignore */ } } }, 20000);
+    P.peer = peer; var opened = false, sig = false, na = false, hostId = PFX + P.pin, fb = null, timer = setTimeout(function () { if (!opened && P) { nameScreen(); P.mqOff = true; try { if (P.mqc) { P.mqc.close(); } } catch (e3) { /* ignore */ } msg(na ? 'Game not found. Check the PIN with your teacher, and that the teacher\'s game is still open.' : (sig || P.mqUp) ? 'The game server was reached but the teacher\'s screen did not answer [code B]. Check the PIN, and that the teacher\'s game is still open, then try again.' : 'Your phone could not reach the game server [code A]. Try Wi-Fi or mobile data, or another browser, then try again.'); try { peer.destroy(); } catch (e) { /* ignore */ } } }, 25000);
     function got() { if (!opened) { opened = true; clearTimeout(timer); } }
-    peer.on('error', function (err) { if (!P) { return; } if (!opened) { if (err && err.type === 'peer-unavailable') { clearTimeout(timer); clearTimeout(fb); nameScreen(); msg('Game not found. Check the PIN with your teacher.'); } else if (err && err.type === 'webrtc') { /* the relay fallback will take over */ } else if (err && (err.type === 'network' || err.type === 'server-error' || err.type === 'socket-error' || err.type === 'socket-closed') && (P.tries = (P.tries || 0) + 1) <= 3) { clearTimeout(timer); clearTimeout(fb); try { peer.destroy(); } catch (e) { /* ignore */ } var keep = P.tries; setTimeout(function () { if (P && !P.over) { connect(); P.tries = keep; } }, 1200 * keep); } else { clearTimeout(timer); clearTimeout(fb); nameScreen(); msg('Connection problem (' + (err && err.type || 'error') + '). Try again.'); } } else if (!P.relay) { lost(); } });
+    var mqt = null;
+    function startMq() {
+      if (!P || P.mqOn || opened) { return; } P.mqOn = true; clearTimeout(mqt);
+      var me = P, base = MQB + me.pin, myId = me.mid = 's' + Math.random().toString(36).slice(2, 10), bi = 0, cur = null;
+      var rc = { open: true, relay: true, send: function (m) { if (cur && cur.ok) { cur.pub(base + '/u', JSON.stringify({ i: myId, m: m })); } }, on: function () { return rc; }, close: function () { } };
+      function join() { rc.send({ t: 'join', tok: me.tok, nm: me.nm }); }
+      var alive = 0;
+      function go() {
+        if (P !== me || me.over || me.mqOff) { return; }
+        BROKERS.forEach(function (url) {
+          alive++; var ended = false;
+          function end() { if (ended) { return; } ended = true; alive--; if (!cur && alive <= 0 && !me.redial) { me.redial = setTimeout(function () { me.redial = null; go(); }, 2500); } }
+          var mq = MQ(url, {
+            open: function () { if (cur && cur.ok) { mq.close(); end(); return; } mq.sub(base + '/d/' + myId); cur = mq; me.mqc = mq; me.mqUp = true; me.relay = true; me.conn = rc; me.lastRx = Date.now(); join(); },
+            msg: function (topic, txt) { if (P !== me || cur !== mq) { return; } var m; try { m = JSON.parse(txt); } catch (e) { return; } me.lastRx = Date.now(); got(); onHost(m); },
+            close: function () { if (cur === mq) { cur = null; } end(); }
+          });
+          setTimeout(function () { if (!mq.ok) { mq.close(); end(); } }, 15000);
+        });
+      }
+      go();
+      me.mqj = setInterval(function () {
+        if (P !== me || me.over || me.mqOff) { clearInterval(me.mqj); return; }
+        if (!opened) { join(); return; } rc.send({ t: 'ping' });
+        if (Date.now() - me.lastRx > 40000 && cur) { var dead = cur; cur = null; dead.close(); go(); }
+      }, 4000);
+    }
+    mqt = setTimeout(startMq, 6000);
+    peer.on('error', function (err) { if (!P) { return; } if (!opened) { if (err && err.type === 'peer-unavailable') { na = true; } if (err && err.type === 'webrtc') { /* the relay fallback will take over */ } else { clearTimeout(fb); startMq(); } } else if (!P.relay) { lost(); } });
     peer.on('open', function () {
       sig = true;
       var conn = peer.connect(hostId, { reliable: true }); P.conn = conn;

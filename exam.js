@@ -96,15 +96,23 @@
   function renderPart() {
     var p = S.part, main = $('#exMain'), part = $('#exPart'), ex = S.ex, h = '';
     if (p === 'r') {
-      part.innerHTML = '<b>Part 1 · Reading</b><span>You should spend about 60 minutes on Questions 1–25. Read the passage and answer the questions.</span>';
-      var left = S.pass || ('<div class="passage"><h1>' + E(ex.reading.title) + '</h1>' + ex.reading.paras.map(function (t, i) { return '<p><span class="pl">' + String.fromCharCode(65 + i) + '</span>' + E(t) + '</p>'; }).join('') + '</div>');
-      var right = groupsFor('r').map(function (o) {
+      part.innerHTML = '<b>Part 1 · Reading</b><span>You should spend about 60 minutes on Questions 1–25. Read the two passages and answer the questions.</span>';
+      var rs = S.rsec || 0, rd = ex.reading, ps = rd.passages || [{ title: rd.title, paras: rd.paras, lettered: true, headings: rd.headings }], pp = ps[rs] || ps[0], firstN = 1, lastN = 0, lo = {};
+      groupsFor('r').forEach(function (o) { if ((o.g.p || 0) === rs) { if (!lo.f) { lo.f = o.from; } lo.t = o.to; } });
+      var tabs = '';
+      if (ps.length > 1) {
+        tabs = '<div class="rtabs">' + ps.map(function (x, i) { var f = 99, t = 0; groupsFor('r').forEach(function (o) { if ((o.g.p || 0) === i) { f = Math.min(f, o.from); t = o.to; } }); return '<button class="rtab' + (i === rs ? ' on' : '') + '" data-rs="' + i + '">Section ' + (i + 1) + ' · Q' + f + '–' + t + '</button>'; }).join('') + '</div>';
+      }
+      var left = S.pass || ('<div class="passage"><h1>' + E(pp.title) + '</h1>' + pp.paras.map(function (t, i) { return '<p>' + (pp.lettered ? '<span class="pl">' + String.fromCharCode(65 + i) + '</span>' : '') + E(t) + '</p>'; }).join('') + '</div>');
+      var right = tabs + groupsFor('r').filter(function (o) { return (o.g.p || 0) === rs; }).map(function (o) {
         var s = '<div class="qgroup">' + groupHead(o.g, o.from, o.to);
-        if (o.g.type === 'mh') { s += '<div class="hbox"><b>List of headings</b><ol>' + ex.reading.headings.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ol></div>'; }
-        o.g.items.forEach(function (it, i) { s += itemHTML(o.g.type, it, 'r' + (o.from + i), o.from + i, o.g, ex.reading.headings); });
+        if (o.g.type === 'mh') { s += '<div class="hbox"><b>List of headings</b><ol>' + pp.headings.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ol>' + (o.g.example ? '<p class="ex"><b>Example:</b> ' + E(o.g.example.label.replace('Paragraph ', '')) + ' = ' + o.g.example.a + '</p>' : '') + '</div>'; }
+        if (o.g.box) { s += '<div class="hbox wbox"><b>Words</b><div class="wb">' + o.g.box.map(function (x) { return '<span>' + E(x) + '</span>'; }).join('') + '</div></div>'; }
+        o.g.items.forEach(function (it, i) { s += itemHTML(o.g.type, it, 'r' + (o.from + i), o.from + i, o.g, pp.headings); });
         return s + '</div>';
-      }).join('');
+      }).join('') + (ps.length > 1 ? '<div class="rnav">' + (rs > 0 ? '<button class="btn" data-rs="' + (rs - 1) + '">← Reading Section ' + rs + '</button>' : '') + (rs < ps.length - 1 ? '<button class="btn primary" data-rs="' + (rs + 1) + '">Reading Section ' + (rs + 2) + ' →</button>' : '') + '</div>' : '');
       main.innerHTML = '<div class="split" id="split"><div class="pane" id="pLeft">' + left + '</div><div class="divider" id="div"></div><div class="pane" id="pRight">' + right + '</div></div>';
+      $$('[data-rs]').forEach(function (bt) { bt.onclick = function () { S.rsec = +bt.getAttribute('data-rs'); renderPart(); }; });
       dividerInit(); hlInit();
     } else if (p === 'w') {
       var t = S.task, T = t === 1 ? ex.writing.task1 : ex.writing.task2, min = t === 1 ? 150 : 250;
@@ -198,6 +206,7 @@
     var cn = $('.qbtn.cur', nav); if (cn && cn.scrollIntoView) { try { cn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* ignore */ } }
   }
   function goQ(i) {
+    if (S.part === 'r') { var qq = G.qlist(S.ex, 'r')[i - 1]; if (qq && (qq.sec || 0) !== (S.rsec || 0)) { S.rsec = qq.sec || 0; S.cur = i; renderPart(); } }
     S.cur = i; renderNav();
     var q = document.getElementById('q-' + S.part + i); if (q) { q.scrollIntoView({ behavior: 'smooth', block: 'center' }); var inp = $('input,select', q); if (inp && inp.type !== 'radio') { inp.focus({ preventScroll: true }); } }
     $$('.q.cur').forEach(function (x) { x.classList.remove('cur'); }); if (q) { q.classList.add('cur'); }

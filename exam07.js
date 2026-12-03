@@ -1,43 +1,262 @@
 (window.EXAMS = window.EXAMS || []).push({
 n: 7, title: 'Sport and Society',
 reading: {
-  title: 'Sport and Society: More Than a Game',
-  paras: [
-    'Sport is played and watched by millions of people around the world. From football in the streets to the Olympic Games, it brings people together across languages and borders. Governments invest in sport because it is seen as a way to build national pride and improve the health of the population.',
-    'The health benefits are clear. Regular exercise strengthens the heart, helps control weight and reduces stress. Doctors recommend at least thirty minutes of moderate activity on most days. Yet many people, especially teenagers, are less active than they were a generation ago because they spend long hours looking at screens. Schools therefore play an important role in encouraging children to take part in sport.',
-    'Team sports also teach valuable life skills. Players learn to cooperate, accept decisions and deal with both winning and losing. Employers often look for these qualities, and many successful business leaders played team sports when they were young. Individual sports such as swimming, running or tennis, on the other hand, develop self-discipline and the ability to set personal goals.',
-    'Professional sport has a darker side too. Top athletes train for many hours a day and can suffer serious injuries, which sometimes end their careers early. There is also pressure to win at any cost, which has led to cheating, such as the use of banned drugs. In addition, hosting major events is expensive, and critics argue that the money could be spent on schools and hospitals instead. Supporters reply that big events bring tourists, jobs and improved facilities.'
-  ],
-  headings: ['The price paid by professional players and hosts', 'Why exercise keeps us well', 'Lessons learned through playing', 'A global activity with national goals', 'The history of the football', 'How to become a coach'],
-  sections: [
-    { type: 'mh', instr: 'Choose the correct heading for each paragraph from the list of headings. Write the number 1–6.', items: [
-      { label: 'Paragraph A', a: 4 }, { label: 'Paragraph B', a: 2 }, { label: 'Paragraph C', a: 3 }, { label: 'Paragraph D', a: 1 }] },
-    { type: 'tfng', instr: 'Do the following statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.', items: [
-      { t: 'Governments invest in sport to build national pride.', a: 'T' },
-      { t: 'Doctors recommend moderate activity on most days.', a: 'T' },
-      { t: 'Teenagers today are more active than they were a generation ago.', a: 'F' },
-      { t: 'All successful business leaders played team sports when they were young.', a: 'F' },
-      { t: 'Swimming is the most popular individual sport.', a: 'NG' },
-      { t: 'Critics think the money spent on big events could be used for schools and hospitals.', a: 'T' }] },
-    { type: 'fill', instr: 'Complete the sentences. Write ONE WORD ONLY from the passage.', items: [
-      { t: 'Sport brings people together across languages and ____.', a: ['borders'] },
-      { t: 'Regular exercise strengthens the ____ and helps control weight.', a: ['heart'] },
-      { t: 'Team players learn to deal with both winning and ____.', a: ['losing'] },
-      { t: 'Individual sports develop ____ and the ability to set personal goals.', a: ['self-discipline', 'self discipline', 'selfdiscipline'] },
-      { t: 'Top athletes can suffer serious ____ that end their careers early.', a: ['injuries'] }] },
-    { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-      { t: 'Why do governments invest in sport?', o: ['For national pride and public health', 'To make a profit', 'To avoid politics'], a: 'A' },
-      { t: 'Why are many teenagers less active?', o: ['Schools have stopped sport', 'They spend long hours looking at screens', 'There are no places to play'], a: 'B' },
-      { t: 'What do employers often look for?', o: ['Fast runners', 'Tall workers', 'Qualities learned in team sports'], a: 'C' },
-      { t: 'What has the pressure to win led to?', o: ['Cheating', 'Longer matches', 'Cheaper tickets'], a: 'A' },
-      { t: 'What do supporters of big events say?', o: ['They are cheap', 'They bring tourists, jobs and better facilities', 'They end injuries'], a: 'B' }] },
-    { type: 'sa', instr: 'Answer the questions. Write NO MORE THAN THREE WORDS from the passage.', items: [
-      { t: 'How much moderate activity do doctors recommend on most days?', a: ['thirty minutes', 'at least thirty minutes', '30 minutes', 'at least 30 minutes'] },
-      { t: 'What helps control weight and reduces stress?', a: ['regular exercise', 'exercise'] },
-      { t: 'What kind of sports include swimming, running and tennis?', a: ['individual sports'] },
-      { t: 'What sometimes ends athletes\' careers early?', a: ['serious injuries', 'injuries'] },
-      { t: 'What kind of drugs have been used by cheating athletes?', a: ['banned drugs', 'banned'] }] }
-  ]
+ "title": "Sport and Society: More Than a Game",
+ "paras": [
+  "Sport is played and watched by millions of people around the world. From football in the streets to the Olympic Games, it brings people together across languages and borders. Governments invest in sport because it is seen as a way to build national pride and improve the health of the population.",
+  "The health benefits are clear. Regular exercise strengthens the heart, helps control weight and reduces stress. Doctors recommend at least thirty minutes of moderate activity on most days. Yet many people, especially teenagers, are less active than they were a generation ago because they spend long hours looking at screens. Schools therefore play an important role in encouraging children to take part in sport.",
+  "Team sports also teach valuable life skills. Players learn to cooperate, accept decisions and deal with both winning and losing. Employers often look for these qualities, and many successful business leaders played team sports when they were young. Individual sports such as swimming, running or tennis, on the other hand, develop self-discipline and the ability to set personal goals.",
+  "Professional sport has a darker side too. Top athletes train for many hours a day and can suffer serious injuries, which sometimes end their careers early. There is also pressure to win at any cost, which has led to cheating, such as the use of banned drugs. In addition, hosting major events is expensive, and critics argue that the money could be spent on schools and hospitals instead. Supporters reply that big events bring tourists, jobs and improved facilities.",
+  "Looking to the future, sports organisations are investing in technology. Video replays are now common, and some clubs use data to prevent injuries. Many also plan to increase funding for local clubs and school teams."
+ ],
+ "headings": [
+  "The price paid by professional players and hosts",
+  "Plans for the future of sport",
+  "Why exercise keeps us well",
+  "Lessons learned through playing",
+  "A global activity with national goals"
+ ],
+ "passages": [
+  {
+   "title": "Sport and Society: More Than a Game",
+   "paras": [
+    "Sport is played and watched by millions of people around the world. From football in the streets to the Olympic Games, it brings people together across languages and borders. Governments invest in sport because it is seen as a way to build national pride and improve the health of the population.",
+    "The health benefits are clear. Regular exercise strengthens the heart, helps control weight and reduces stress. Doctors recommend at least thirty minutes of moderate activity on most days. Yet many people, especially teenagers, are less active than they were a generation ago because they spend long hours looking at screens. Schools therefore play an important role in encouraging children to take part in sport.",
+    "Team sports also teach valuable life skills. Players learn to cooperate, accept decisions and deal with both winning and losing. Employers often look for these qualities, and many successful business leaders played team sports when they were young. Individual sports such as swimming, running or tennis, on the other hand, develop self-discipline and the ability to set personal goals.",
+    "Professional sport has a darker side too. Top athletes train for many hours a day and can suffer serious injuries, which sometimes end their careers early. There is also pressure to win at any cost, which has led to cheating, such as the use of banned drugs. In addition, hosting major events is expensive, and critics argue that the money could be spent on schools and hospitals instead. Supporters reply that big events bring tourists, jobs and improved facilities.",
+    "Looking to the future, sports organisations are investing in technology. Video replays are now common, and some clubs use data to prevent injuries. Many also plan to increase funding for local clubs and school teams."
+   ],
+   "lettered": true,
+   "headings": [
+    "The price paid by professional players and hosts",
+    "Plans for the future of sport",
+    "Why exercise keeps us well",
+    "Lessons learned through playing",
+    "A global activity with national goals"
+   ]
+  },
+  {
+   "title": "Running Clubs and the Community",
+   "paras": [
+    "Ten years ago, Tom Barker could not run for ten minutes without stopping. Today he leads a group of sixty runners every Saturday morning in a city park. His story is not unusual: community running clubs have become one of the fastest-growing forms of exercise in the country.",
+    "The first group of this kind, called Park Together, was started in 2004 by a volunteer who wanted to make running free and friendly. Anyone could join, and the runs were timed over five kilometres. Today the idea has spread to more than twenty countries, and over two million people have taken part.",
+    "Why do these clubs attract so many people? Researchers at a university in Leeds interviewed 400 members. Most said that meeting other people was as important as fitness. Many also felt that running in a group made them more likely to continue, because friends noticed when they did not appear.",
+    "There are health benefits as well. Doctors say that regular running lowers blood pressure and improves sleep. One survey found that members of running clubs reported 25 per cent less stress than people who exercised alone.",
+    "Some clubs have a social purpose. In one northern town, volunteers invite homeless people to join their weekly run and provide free shoes. Several runners have since found jobs through contacts made at the club.",
+    "Not everyone is enthusiastic. Local residents sometimes complain about noise early in the morning, and parks need extra cleaning after large events. Even so, councils usually support the clubs, because the cost is small compared with the health benefits."
+   ],
+   "lettered": false
+  }
+ ],
+ "sections": [
+  {
+   "type": "mh",
+   "p": 0,
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "example": {
+    "label": "Paragraph E",
+    "a": 2
+   },
+   "items": [
+    {
+     "label": "Paragraph A",
+     "a": 5
+    },
+    {
+     "label": "Paragraph B",
+     "a": 3
+    },
+    {
+     "label": "Paragraph C",
+     "a": 4
+    },
+    {
+     "label": "Paragraph D",
+     "a": 1
+    }
+   ]
+  },
+  {
+   "type": "tfng",
+   "p": 0,
+   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "items": [
+    {
+     "t": "Governments invest in sport to build national pride.",
+     "a": "T"
+    },
+    {
+     "t": "Doctors recommend moderate activity on most days.",
+     "a": "T"
+    },
+    {
+     "t": "Teenagers today are more active than they were a generation ago.",
+     "a": "F"
+    },
+    {
+     "t": "All successful business leaders played team sports when they were young.",
+     "a": "F"
+    },
+    {
+     "t": "Swimming is the most popular individual sport.",
+     "a": "NG"
+    },
+    {
+     "t": "Critics think the money spent on big events could be used for schools and hospitals.",
+     "a": "T"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 0,
+   "box": [
+    "borders",
+    "facilities",
+    "heart",
+    "injuries",
+    "losing",
+    "self-discipline",
+    "tennis"
+   ],
+   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "items": [
+    {
+     "t": "Sport brings people together across languages and ____.",
+     "a": [
+      "borders"
+     ]
+    },
+    {
+     "t": "Regular exercise strengthens the ____ and helps control weight.",
+     "a": [
+      "heart"
+     ]
+    },
+    {
+     "t": "Team players learn to deal with both winning and ____.",
+     "a": [
+      "losing"
+     ]
+    },
+    {
+     "t": "Individual sports develop ____ and the ability to set personal goals.",
+     "a": [
+      "self-discipline",
+      "self discipline",
+      "selfdiscipline"
+     ]
+    },
+    {
+     "t": "Top athletes can suffer serious ____ that end their careers early.",
+     "a": [
+      "injuries"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "mcq",
+   "p": 1,
+   "instr": "Choose the correct letter, A, B or C.",
+   "items": [
+    {
+     "t": "How long could Tom Barker run ten years ago?",
+     "o": [
+      "Exactly ten minutes",
+      "Less than ten minutes",
+      "About an hour"
+     ],
+     "a": "B"
+    },
+    {
+     "t": "Who started the first group, Park Together?",
+     "o": [
+      "A doctor",
+      "A council",
+      "A volunteer"
+     ],
+     "a": "C"
+    },
+    {
+     "t": "What did most members say in the interviews?",
+     "o": [
+      "Meeting people was as important as fitness",
+      "Only fitness mattered",
+      "They joined to win prizes"
+     ],
+     "a": "A"
+    },
+    {
+     "t": "What did one survey find about runners in clubs?",
+     "o": [
+      "They felt no difference in stress",
+      "They felt 25 per cent less stress",
+      "They felt more stress"
+     ],
+     "a": "B"
+    },
+    {
+     "t": "Why do councils usually support the clubs?",
+     "o": [
+      "The government orders them to",
+      "The clubs earn money for them",
+      "The cost is small compared with the health benefits"
+     ],
+     "a": "C"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 1,
+   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "items": [
+    {
+     "t": "Group runs are usually timed over five ____.",
+     "a": [
+      "kilometres",
+      "kilometers",
+      "km"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sa",
+   "p": 1,
+   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "items": [
+    {
+     "t": "In which year was Park Together started?",
+     "a": [
+      "2004"
+     ]
+    },
+    {
+     "t": "How many members did the researchers interview?",
+     "a": [
+      "400",
+      "four hundred",
+      "400 members"
+     ]
+    },
+    {
+     "t": "What do volunteers provide for homeless people who join the run?",
+     "a": [
+      "free shoes",
+      "shoes"
+     ]
+    },
+    {
+     "t": "What do local residents sometimes complain about?",
+     "a": [
+      "noise"
+     ]
+    }
+   ]
+  }
+ ]
 },
 writing: {
   task1: {

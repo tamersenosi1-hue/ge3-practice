@@ -1,43 +1,265 @@
 (window.EXAMS = window.EXAMS || []).push({
 n: 5, title: 'Food and Culture',
 reading: {
-  title: 'Eating Around the World',
-  paras: [
-    'Food is more than fuel; it is a central part of every culture. In Oman, a family meal may include rice, fish and dates, while in Japan, rice and fish are served with soup and pickles. Traditional dishes pass knowledge, history and values from one generation to the next, and sharing a meal is often the most important way to welcome a guest.',
-    'Over the last fifty years, however, diets have changed quickly. As incomes rise and cities grow, people buy more processed food and eat out more often. Fast-food restaurants now appear in almost every major city. Nutrition experts warn that these meals often contain too much sugar, salt and fat, and that they are linked to rising rates of obesity in many countries.',
-    'In response, some people are returning to traditional and local food. Farmers\' markets, school gardens and cooking clubs have become popular in several cities. Eating local vegetables and fruit usually means less transport, so food is fresher and produces fewer emissions. Supporters also say that buying directly from farmers helps the local economy.',
-    'Another trend is the growth of plant-based eating. Some people avoid meat for health reasons, others for ethical reasons, and others because meat production uses a great deal of water and land. Many restaurants now offer vegetarian dishes, and food companies are developing products that taste like meat but are made from plants. Experts advise that a balanced diet, with a wide variety of foods, is better than following strict rules.'
-  ],
-  headings: ['Food as a part of identity', 'Moves towards eating without meat', 'A fast change in what people eat', 'The attraction of local produce', 'How to cook rice perfectly', 'Why restaurants close'],
-  sections: [
-    { type: 'mh', instr: 'Choose the correct heading for each paragraph from the list of headings. Write the number 1–6.', items: [
-      { label: 'Paragraph A', a: 1 }, { label: 'Paragraph B', a: 3 }, { label: 'Paragraph C', a: 4 }, { label: 'Paragraph D', a: 2 }] },
-    { type: 'tfng', instr: 'Do the following statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.', items: [
-      { t: 'Sharing a meal is often an important way to welcome a guest.', a: 'T' },
-      { t: 'Diets have changed slowly over the last fifty years.', a: 'F' },
-      { t: 'Fast-food restaurants appear in almost every major city.', a: 'T' },
-      { t: 'Nutrition experts warn that fast food often contains too much sugar, salt and fat.', a: 'T' },
-      { t: 'Local food is always cheaper than imported food.', a: 'NG' },
-      { t: 'Experts recommend following strict diet rules.', a: 'F' }] },
-    { type: 'fill', instr: 'Complete the sentences. Write ONE WORD ONLY from the passage.', items: [
-      { t: 'A family meal in Oman may include rice, fish and ____.', a: ['dates'] },
-      { t: 'Traditional dishes pass knowledge, history and ____ from one generation to the next.', a: ['values'] },
-      { t: 'As incomes rise, people buy more ____ food.', a: ['processed'] },
-      { t: 'Farmers\' markets, school gardens and cooking ____ have become popular.', a: ['clubs'] },
-      { t: 'Meat production uses a great deal of water and ____.', a: ['land'] }] },
-    { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-      { t: 'What is often the most important way to welcome a guest?', o: ['Giving a gift', 'Cooking at home', 'Sharing a meal'], a: 'C' },
-      { t: 'Why have diets changed so quickly?', o: ['Incomes have risen and cities have grown', 'Food has become cheaper', 'New laws were introduced'], a: 'A' },
-      { t: 'Why is local food usually fresher?', o: ['It is cheaper', 'It travels less', 'It is grown indoors'], a: 'B' },
-      { t: 'Why do some people avoid meat?', o: ['Only for health reasons', 'Only for religious reasons', 'For health, ethical or environmental reasons'], a: 'C' },
-      { t: 'What do experts advise?', o: ['A balanced diet with many different foods', 'Strict food rules', 'Avoiding all vegetables'], a: 'A' }] },
-    { type: 'sa', instr: 'Answer the questions. Write NO MORE THAN THREE WORDS from the passage.', items: [
-      { t: 'What do nutrition experts say fast-food meals contain too much of?', a: ['sugar, salt and fat', 'sugar salt and fat', 'sugar salt fat'] },
-      { t: 'What new trend is described in paragraph D?', a: ['plant-based eating', 'plant-based'] },
-      { t: 'Eating local food produces fewer what?', a: ['emissions'] },
-      { t: 'What kind of dishes do many restaurants now offer?', a: ['vegetarian dishes', 'vegetarian'] },
-      { t: 'Fast food is linked to rising rates of what?', a: ['obesity'] }] }
-  ]
+ "title": "Eating Around the World",
+ "paras": [
+  "Food is more than fuel; it is a central part of every culture. In Oman, a family meal may include rice, fish and dates, while in Japan, rice and fish are served with soup and pickles. Traditional dishes pass knowledge, history and values from one generation to the next, and sharing a meal is often the most important way to welcome a guest.",
+  "Over the last fifty years, however, diets have changed quickly. As incomes rise and cities grow, people buy more processed food and eat out more often. Fast-food restaurants now appear in almost every major city. Nutrition experts warn that these meals often contain too much sugar, salt and fat, and that they are linked to rising rates of obesity in many countries.",
+  "In response, some people are returning to traditional and local food. Farmers' markets, school gardens and cooking clubs have become popular in several cities. Eating local vegetables and fruit usually means less transport, so food is fresher and produces fewer emissions. Supporters also say that buying directly from farmers helps the local economy.",
+  "Another trend is the growth of plant-based eating. Some people avoid meat for health reasons, others for ethical reasons, and others because meat production uses a great deal of water and land. Many restaurants now offer vegetarian dishes, and food companies are developing products that taste like meat but are made from plants. Experts advise that a balanced diet, with a wide variety of foods, is better than following strict rules.",
+  "Looking ahead, food experts predict more change. Laboratory-grown meat is already being tested, and many believe that technology will soon allow cheaper, healthier meals for everyone, wherever they live."
+ ],
+ "headings": [
+  "Moves towards eating without meat",
+  "A fast change in what people eat",
+  "Food as a part of identity",
+  "The attraction of local produce",
+  "Predictions about tomorrow's diets"
+ ],
+ "passages": [
+  {
+   "title": "Eating Around the World",
+   "paras": [
+    "Food is more than fuel; it is a central part of every culture. In Oman, a family meal may include rice, fish and dates, while in Japan, rice and fish are served with soup and pickles. Traditional dishes pass knowledge, history and values from one generation to the next, and sharing a meal is often the most important way to welcome a guest.",
+    "Over the last fifty years, however, diets have changed quickly. As incomes rise and cities grow, people buy more processed food and eat out more often. Fast-food restaurants now appear in almost every major city. Nutrition experts warn that these meals often contain too much sugar, salt and fat, and that they are linked to rising rates of obesity in many countries.",
+    "In response, some people are returning to traditional and local food. Farmers' markets, school gardens and cooking clubs have become popular in several cities. Eating local vegetables and fruit usually means less transport, so food is fresher and produces fewer emissions. Supporters also say that buying directly from farmers helps the local economy.",
+    "Another trend is the growth of plant-based eating. Some people avoid meat for health reasons, others for ethical reasons, and others because meat production uses a great deal of water and land. Many restaurants now offer vegetarian dishes, and food companies are developing products that taste like meat but are made from plants. Experts advise that a balanced diet, with a wide variety of foods, is better than following strict rules.",
+    "Looking ahead, food experts predict more change. Laboratory-grown meat is already being tested, and many believe that technology will soon allow cheaper, healthier meals for everyone, wherever they live."
+   ],
+   "lettered": true,
+   "headings": [
+    "Moves towards eating without meat",
+    "A fast change in what people eat",
+    "Food as a part of identity",
+    "The attraction of local produce",
+    "Predictions about tomorrow's diets"
+   ]
+  },
+  {
+   "title": "Could Insects Be the Food of the Future?",
+   "paras": [
+    "By 2050, the world's population is expected to reach almost ten billion, and producing enough protein will be a major challenge. Raising cattle uses vast amounts of land and water, so scientists are searching for alternatives. One surprising answer is insects.",
+    "Insects have been part of human diets for thousands of years. Today, around two billion people eat them regularly, mainly in parts of Africa, Asia and South America. Grasshoppers, for example, are a popular snack in Mexico, where they are often fried with garlic and lime.",
+    "The nutritional case is strong. Crickets contain about 65 per cent protein, which is more than beef, and they are rich in iron. They also need far less food and water. To produce one kilogram of protein, cattle need about ten times more feed than crickets.",
+    "The main obstacle in Europe and North America is not cost but attitude. Many consumers find the idea disgusting. To solve this, companies grind insects into flour and add it to bread, pasta and energy bars, so that customers do not see them.",
+    "A survey of 2,000 shoppers in Britain found that 18 per cent would try insect products, but the figure rose to 40 per cent among people under thirty. Restaurants have also helped. A few chefs now offer insect dishes on tasting menus, which has made the food more fashionable.",
+    "Some people raise ethical questions about killing insects, and others worry about allergies. Nevertheless, most experts believe that the market will grow. Several European countries have already approved insects as food, and prices are expected to fall as production increases."
+   ],
+   "lettered": false
+  }
+ ],
+ "sections": [
+  {
+   "type": "mh",
+   "p": 0,
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "example": {
+    "label": "Paragraph E",
+    "a": 5
+   },
+   "items": [
+    {
+     "label": "Paragraph A",
+     "a": 3
+    },
+    {
+     "label": "Paragraph B",
+     "a": 2
+    },
+    {
+     "label": "Paragraph C",
+     "a": 4
+    },
+    {
+     "label": "Paragraph D",
+     "a": 1
+    }
+   ]
+  },
+  {
+   "type": "tfng",
+   "p": 0,
+   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "items": [
+    {
+     "t": "Sharing a meal is often an important way to welcome a guest.",
+     "a": "T"
+    },
+    {
+     "t": "Diets have changed slowly over the last fifty years.",
+     "a": "F"
+    },
+    {
+     "t": "Fast-food restaurants appear in almost every major city.",
+     "a": "T"
+    },
+    {
+     "t": "Nutrition experts warn that fast food often contains too much sugar, salt and fat.",
+     "a": "T"
+    },
+    {
+     "t": "Local food is always cheaper than imported food.",
+     "a": "NG"
+    },
+    {
+     "t": "Experts recommend following strict diet rules.",
+     "a": "F"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 0,
+   "box": [
+    "clubs",
+    "dates",
+    "land",
+    "obesity",
+    "processed",
+    "response",
+    "values"
+   ],
+   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "items": [
+    {
+     "t": "A family meal in Oman may include rice, fish and ____.",
+     "a": [
+      "dates"
+     ]
+    },
+    {
+     "t": "Traditional dishes pass knowledge, history and ____ from one generation to the next.",
+     "a": [
+      "values"
+     ]
+    },
+    {
+     "t": "As incomes rise, people buy more ____ food.",
+     "a": [
+      "processed"
+     ]
+    },
+    {
+     "t": "Farmers' markets, school gardens and cooking ____ have become popular.",
+     "a": [
+      "clubs"
+     ]
+    },
+    {
+     "t": "Meat production uses a great deal of water and ____.",
+     "a": [
+      "land"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "mcq",
+   "p": 1,
+   "instr": "Choose the correct letter, A, B or C.",
+   "items": [
+    {
+     "t": "Why are scientists looking for alternatives to cattle?",
+     "o": [
+      "Cattle are dangerous to farmers",
+      "Beef is illegal in many places",
+      "Cattle use vast amounts of land and water"
+     ],
+     "a": "C"
+    },
+    {
+     "t": "Where are grasshoppers a popular snack?",
+     "o": [
+      "Mexico",
+      "Britain",
+      "Japan"
+     ],
+     "a": "A"
+    },
+    {
+     "t": "What is the main obstacle in Europe and North America?",
+     "o": [
+      "The high cost",
+      "Consumers' attitudes",
+      "Lack of supply"
+     ],
+     "a": "B"
+    },
+    {
+     "t": "How do companies hide insects from customers?",
+     "o": [
+      "They add strong colours",
+      "They sell them frozen",
+      "They grind them into flour"
+     ],
+     "a": "C"
+    },
+    {
+     "t": "Which group of shoppers is most willing to try insect products?",
+     "o": [
+      "People under thirty",
+      "People over fifty",
+      "Children"
+     ],
+     "a": "A"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 1,
+   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "items": [
+    {
+     "t": "To produce one kilogram of protein, cattle need about ten times more ____ than crickets.",
+     "a": [
+      "feed"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sa",
+   "p": 1,
+   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "items": [
+    {
+     "t": "How many people eat insects regularly today?",
+     "a": [
+      "two billion",
+      "2 billion",
+      "2,000,000,000"
+     ]
+    },
+    {
+     "t": "What percentage of British shoppers said they would try insect products?",
+     "a": [
+      "18 per cent",
+      "18%",
+      "eighteen per cent",
+      "18 percent",
+      "eighteen percent"
+     ]
+    },
+    {
+     "t": "Which insect contains more protein than beef?",
+     "a": [
+      "crickets",
+      "cricket"
+     ]
+    },
+    {
+     "t": "How many shoppers were surveyed in Britain?",
+     "a": [
+      "2,000",
+      "2000",
+      "two thousand",
+      "2,000 shoppers"
+     ]
+    }
+   ]
+  }
+ ]
 },
 writing: {
   task1: {

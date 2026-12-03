@@ -4,7 +4,7 @@
   var G = w.GE3, U = G.ui, E = G.esc, $ = U.$, $$ = U.$$;
   var app = $('#app');
   var SK = {
-    rw: { name: 'Reading & Writing', icon: '📖', a: 'Reading', b: 'Writing', blurb: 'Read passages, answer 25 questions, then write a graph description and an essay.', ma: 'Reading · 25 questions · 40 min', mb: 'Writing · 2 tasks · 50 min' },
+    rw: { name: 'Reading & Writing', icon: '📖', a: 'Reading', b: 'Writing', blurb: 'Read two passages, answer 25 questions, then write a graph description and an essay.', ma: 'Reading · 2 passages · 25 questions · 60 min', mb: 'Writing · 2 tasks · 70 min' },
     ls: { name: 'Listening & Speaking', icon: '🎧', a: 'Listening', b: 'Speaking', blurb: 'Listen to three recordings (each played twice), answer 25 questions in the official exam format, then record your speaking answers.', ma: 'Listening · 25 questions · about 25 min', mb: 'Speaking · 3 parts · 11 min' }
   };
 

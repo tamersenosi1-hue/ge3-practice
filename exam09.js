@@ -1,43 +1,266 @@
 (window.EXAMS = window.EXAMS || []).push({
 n: 9, title: 'Social Media and Communication',
 reading: {
-  title: 'Communication in the Digital Age',
-  paras: [
-    'Fifty years ago, people communicated mainly by letter, telephone and face-to-face conversation. Today, a message can reach a friend on the other side of the world in a second. Social media platforms, messaging apps and video calls have made communication faster, cheaper and more visual than ever before.',
-    'These tools offer clear benefits. Families separated by distance can see each other every day, and small businesses can reach customers without paying for expensive advertising. Students join online groups to share notes and ask questions. During emergencies, social media can spread important information quickly, helping people to find help and shelter.',
-    'Nevertheless, there are well-known problems. Many users spend several hours a day on their phones, and some experts link heavy use with anxiety and poor sleep in young people. False news spreads easily, because people often share posts before checking whether they are true. Another concern is online bullying, which can be hard to escape because it follows victims into their homes.',
-    'To use social media wisely, experts recommend a few simple habits. Set time limits for each app and turn off notifications during study or meals. Check the source of any shocking news before sharing it. Be polite online, remembering that real people read your comments. Finally, balance online contact with face-to-face meetings, since a screen cannot fully replace a real conversation.'
-  ],
-  headings: ['Advantages for families, business and learning', 'Dangers behind the screen', 'Advice for sensible use', 'Speed and change in the way we communicate', 'The invention of paper', 'The best phone to buy'],
-  sections: [
-    { type: 'mh', instr: 'Choose the correct heading for each paragraph from the list of headings. Write the number 1–6.', items: [
-      { label: 'Paragraph A', a: 4 }, { label: 'Paragraph B', a: 1 }, { label: 'Paragraph C', a: 2 }, { label: 'Paragraph D', a: 3 }] },
-    { type: 'tfng', instr: 'Do the following statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.', items: [
-      { t: 'Fifty years ago, people communicated mainly by letter and telephone, and face to face.', a: 'T' },
-      { t: 'Video calls are more expensive than letters.', a: 'F' },
-      { t: 'Small businesses can reach customers without paying for expensive advertising.', a: 'T' },
-      { t: 'Social media is the main source of news for most adults.', a: 'NG' },
-      { t: 'Some experts link heavy phone use with anxiety in young people.', a: 'T' },
-      { t: 'Online bullying stops when victims go home.', a: 'F' }] },
-    { type: 'fill', instr: 'Complete the sentences. Write ONE WORD ONLY from the passage.', items: [
-      { t: 'Communication is now faster, cheaper and more ____ than ever before.', a: ['visual'] },
-      { t: 'Students join online ____ to share notes and ask questions.', a: ['groups'] },
-      { t: 'During emergencies, social media can spread important ____ quickly.', a: ['information'] },
-      { t: 'False ____ spreads easily because people share posts before checking them.', a: ['news'] },
-      { t: 'Experts recommend turning off ____ during study or meals.', a: ['notifications'] }] },
-    { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-      { t: 'How quickly can a message reach a friend on the other side of the world?', o: ['In a day', 'In an hour', 'In a second'], a: 'C' },
-      { t: 'How do digital tools help families separated by distance?', o: ['They can see each other every day', 'They can travel for free', 'They can save money on rent'], a: 'A' },
-      { t: 'Why does false news spread easily?', o: ['There is no internet in some places', 'People share before checking', 'Newspapers print it'], a: 'B' },
-      { t: 'Why is online bullying hard to escape?', o: ['It is always anonymous', 'It only happens in school', 'It follows victims into their homes'], a: 'C' },
-      { t: 'What can a screen NOT do, according to the passage?', o: ['Fully replace a real conversation', 'Send photos', 'Store messages'], a: 'A' }] },
-    { type: 'sa', instr: 'Answer the questions. Write NO MORE THAN THREE WORDS from the passage.', items: [
-      { t: 'How many hours a day do many users spend on their phones?', a: ['several hours', 'several'] },
-      { t: 'What should you check before sharing shocking news?', a: ['the source', 'source'] },
-      { t: 'Who reads your comments online?', a: ['real people'] },
-      { t: 'What do small businesses avoid paying for?', a: ['expensive advertising'] },
-      { t: 'What can help people to find help and shelter in emergencies?', a: ['social media'] }] }
-  ]
+ "title": "Communication in the Digital Age",
+ "paras": [
+  "Fifty years ago, people communicated mainly by letter, telephone and face-to-face conversation. Today, a message can reach a friend on the other side of the world in a second. Social media platforms, messaging apps and video calls have made communication faster, cheaper and more visual than ever before.",
+  "These tools offer clear benefits. Families separated by distance can see each other every day, and small businesses can reach customers without paying for expensive advertising. Students join online groups to share notes and ask questions. During emergencies, social media can spread important information quickly, helping people to find help and shelter.",
+  "Nevertheless, there are well-known problems. Many users spend several hours a day on their phones, and some experts link heavy use with anxiety and poor sleep in young people. False news spreads easily, because people often share posts before checking whether they are true. Another concern is online bullying, which can be hard to escape because it follows victims into their homes.",
+  "To use social media wisely, experts recommend a few simple habits. Set time limits for each app and turn off notifications during study or meals. Check the source of any shocking news before sharing it. Be polite online, remembering that real people read your comments. Finally, balance online contact with face-to-face meetings, since a screen cannot fully replace a real conversation.",
+  "In the coming years, new technology will bring further change. Virtual reality meetings and instant translation tools may soon allow people who speak different languages to talk naturally, wherever they are in the world."
+ ],
+ "headings": [
+  "Speed and change in the way we communicate",
+  "Dangers behind the screen",
+  "Advantages for families, business and learning",
+  "Possible developments in the next ten years",
+  "Advice for sensible use"
+ ],
+ "passages": [
+  {
+   "title": "Communication in the Digital Age",
+   "paras": [
+    "Fifty years ago, people communicated mainly by letter, telephone and face-to-face conversation. Today, a message can reach a friend on the other side of the world in a second. Social media platforms, messaging apps and video calls have made communication faster, cheaper and more visual than ever before.",
+    "These tools offer clear benefits. Families separated by distance can see each other every day, and small businesses can reach customers without paying for expensive advertising. Students join online groups to share notes and ask questions. During emergencies, social media can spread important information quickly, helping people to find help and shelter.",
+    "Nevertheless, there are well-known problems. Many users spend several hours a day on their phones, and some experts link heavy use with anxiety and poor sleep in young people. False news spreads easily, because people often share posts before checking whether they are true. Another concern is online bullying, which can be hard to escape because it follows victims into their homes.",
+    "To use social media wisely, experts recommend a few simple habits. Set time limits for each app and turn off notifications during study or meals. Check the source of any shocking news before sharing it. Be polite online, remembering that real people read your comments. Finally, balance online contact with face-to-face meetings, since a screen cannot fully replace a real conversation.",
+    "In the coming years, new technology will bring further change. Virtual reality meetings and instant translation tools may soon allow people who speak different languages to talk naturally, wherever they are in the world."
+   ],
+   "lettered": true,
+   "headings": [
+    "Speed and change in the way we communicate",
+    "Dangers behind the screen",
+    "Advantages for families, business and learning",
+    "Possible developments in the next ten years",
+    "Advice for sensible use"
+   ]
+  },
+  {
+   "title": "Teenagers and Screen Time: What Does the Research Say?",
+   "paras": [
+    "Many parents believe that smartphones are harming their children, but research shows a more complicated picture. A large study at a British university followed 12,000 teenagers for four years and measured their daily screen use and wellbeing.",
+    "The researchers found that very heavy use, more than five hours a day outside school, was linked to lower happiness. However, moderate users, who spent between one and three hours online, were as happy as those who rarely used screens at all.",
+    "The study also showed that what teenagers do matters more than how long they spend. Teenagers who used social media mainly to talk to friends reported a better mood than those who spent most of their time passively scrolling through other people's photos.",
+    "Sleep was another important factor. About 60 per cent of the participants kept their phones in their bedrooms, and these teenagers slept on average 40 minutes less than those who left their phones downstairs.",
+    "Professor Anita Rowe, who led the project, warns against simple conclusions. \"We found a link, but not proof that screens cause unhappiness,\" she says. \"Unhappy teenagers may also spend longer online to escape their problems.\"",
+    "Her advice to parents is practical. Rather than banning phones, they should talk with their children about their online lives, set times when devices are put away, and charge phones outside the bedroom at night."
+   ],
+   "lettered": false
+  }
+ ],
+ "sections": [
+  {
+   "type": "mh",
+   "p": 0,
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "example": {
+    "label": "Paragraph E",
+    "a": 4
+   },
+   "items": [
+    {
+     "label": "Paragraph A",
+     "a": 1
+    },
+    {
+     "label": "Paragraph B",
+     "a": 3
+    },
+    {
+     "label": "Paragraph C",
+     "a": 2
+    },
+    {
+     "label": "Paragraph D",
+     "a": 5
+    }
+   ]
+  },
+  {
+   "type": "tfng",
+   "p": 0,
+   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "items": [
+    {
+     "t": "Fifty years ago, people communicated mainly by letter and telephone, and face to face.",
+     "a": "T"
+    },
+    {
+     "t": "Video calls are more expensive than letters.",
+     "a": "F"
+    },
+    {
+     "t": "Small businesses can reach customers without paying for expensive advertising.",
+     "a": "T"
+    },
+    {
+     "t": "Social media is the main source of news for most adults.",
+     "a": "NG"
+    },
+    {
+     "t": "Some experts link heavy phone use with anxiety in young people.",
+     "a": "T"
+    },
+    {
+     "t": "Online bullying stops when victims go home.",
+     "a": "F"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 0,
+   "box": [
+    "anxiety",
+    "bullying",
+    "groups",
+    "information",
+    "news",
+    "notifications",
+    "visual"
+   ],
+   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "items": [
+    {
+     "t": "Communication is now faster, cheaper and more ____ than ever before.",
+     "a": [
+      "visual"
+     ]
+    },
+    {
+     "t": "Students join online ____ to share notes and ask questions.",
+     "a": [
+      "groups"
+     ]
+    },
+    {
+     "t": "During emergencies, social media can spread important ____ quickly.",
+     "a": [
+      "information"
+     ]
+    },
+    {
+     "t": "False ____ spreads easily because people share posts before checking them.",
+     "a": [
+      "news"
+     ]
+    },
+    {
+     "t": "Experts recommend turning off ____ during study or meals.",
+     "a": [
+      "notifications"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "mcq",
+   "p": 1,
+   "instr": "Choose the correct letter, A, B or C.",
+   "items": [
+    {
+     "t": "How many teenagers were followed in the study?",
+     "o": [
+      "12,000",
+      "1,200",
+      "120,000"
+     ],
+     "a": "A"
+    },
+    {
+     "t": "What did the researchers find about very heavy use?",
+     "o": [
+      "It had no effect",
+      "It was linked to lower happiness",
+      "It improved school results"
+     ],
+     "a": "B"
+    },
+    {
+     "t": "What matters more than the time teenagers spend online?",
+     "o": [
+      "The brand of their phone",
+      "The time of day",
+      "What they do online"
+     ],
+     "a": "C"
+    },
+    {
+     "t": "What was true of teenagers who kept phones in their bedrooms?",
+     "o": [
+      "They slept 40 minutes less",
+      "They slept longer",
+      "They stopped using social media"
+     ],
+     "a": "A"
+    },
+    {
+     "t": "What does Professor Rowe say about her findings?",
+     "o": [
+      "They prove screens cause unhappiness",
+      "They show a link but not proof",
+      "They show phones should be banned"
+     ],
+     "a": "B"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 1,
+   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "items": [
+    {
+     "t": "Moderate users were as happy as those who ____ used screens at all.",
+     "a": [
+      "rarely"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sa",
+   "p": 1,
+   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "items": [
+    {
+     "t": "How long did the study last?",
+     "a": [
+      "four years",
+      "4 years"
+     ]
+    },
+    {
+     "t": "What percentage of teenagers kept their phones in their bedrooms?",
+     "a": [
+      "60 per cent",
+      "60%",
+      "sixty per cent",
+      "60 percent",
+      "sixty percent"
+     ]
+    },
+    {
+     "t": "Who led the project?",
+     "a": [
+      "Anita Rowe",
+      "Professor Rowe",
+      "Professor Anita Rowe",
+      "Rowe"
+     ]
+    },
+    {
+     "t": "How many hours a day outside school counted as very heavy use? (more than ...)",
+     "a": [
+      "five",
+      "5",
+      "five hours",
+      "5 hours"
+     ]
+    }
+   ]
+  }
+ ]
 },
 writing: {
   task1: {

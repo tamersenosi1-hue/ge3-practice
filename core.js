@@ -30,7 +30,7 @@
   G.qlist = function (exam, key) {
     var out = [], n = 0;
     if (key === 'r') {
-      exam.reading.sections.forEach(function (g, gi) { g.items.forEach(function (it) { n++; out.push({ n: n, id: 'r' + n, type: g.type, item: it, g: gi, sec: 0 }); }); });
+      exam.reading.sections.forEach(function (g, gi) { g.items.forEach(function (it) { n++; out.push({ n: n, id: 'r' + n, type: g.type, item: it, g: gi, sec: g.p || 0 }); }); });
     } else {
       exam.listening.sections.forEach(function (s, si) { s.qs.forEach(function (g, gi) { g.items.forEach(function (it) { n++; out.push({ n: n, id: 'l' + n, type: g.type, item: it, g: gi, sec: si }); }); }); });
     }

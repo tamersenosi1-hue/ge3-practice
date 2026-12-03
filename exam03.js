@@ -1,43 +1,264 @@
 (window.EXAMS = window.EXAMS || []).push({
 n: 3, title: 'Health and Sleep',
 reading: {
-  title: 'Why Sleep Matters for Students',
-  paras: [
-    'Sleep is not a luxury; it is a basic need. Most teenagers and young adults need between seven and nine hours each night, yet many sleep much less. Busy timetables, part-time jobs and late-night phone use all steal hours from the night. As a result, a large number of students feel tired during the day.',
-    'Lack of sleep affects the brain in several ways. During sleep, the brain stores what was learned during the day, so a student who studies all night before an exam may forget more than one who sleeps. Tired people also find it harder to concentrate, make more mistakes and react more slowly. Even one poor night can reduce a person\'s mood and patience.',
-    'Sleep also affects the body. People who regularly sleep too little are more likely to catch colds, because their immune system becomes weaker. Over many years, poor sleep is linked to weight gain and heart problems. Doctors therefore treat good sleep as part of a healthy lifestyle, together with exercise and a balanced diet.',
-    'Fortunately, simple habits can help. Going to bed and waking up at the same time every day trains the body clock. Screens should be switched off at least an hour before bed, because bright light tells the brain that it is still daytime. A cool, dark, quiet bedroom is best, and strong coffee should be avoided in the evening. Some people also find that a short walk or reading a book helps them relax.'
-  ],
-  headings: ['Habits that improve rest', 'Effects on memory and attention', 'A common problem among young people', 'Long-term damage to physical health', 'The best foods to eat before bed', 'How animals sleep'],
-  sections: [
-    { type: 'mh', instr: 'Choose the correct heading for each paragraph from the list of headings. Write the number 1–6.', items: [
-      { label: 'Paragraph A', a: 3 }, { label: 'Paragraph B', a: 2 }, { label: 'Paragraph C', a: 4 }, { label: 'Paragraph D', a: 1 }] },
-    { type: 'tfng', instr: 'Do the following statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.', items: [
-      { t: 'Young adults need between seven and nine hours of sleep.', a: 'T' },
-      { t: 'Most students sleep for nine hours every night.', a: 'F' },
-      { t: 'Studying all night is the best way to remember information for an exam.', a: 'F' },
-      { t: 'One poor night of sleep can lower a person\'s mood.', a: 'T' },
-      { t: 'Exercise is more important for health than sleep.', a: 'NG' },
-      { t: 'Bright light tells the brain it is daytime.', a: 'T' }] },
-    { type: 'fill', instr: 'Complete the sentences. Write ONE WORD ONLY from the passage.', items: [
-      { t: 'Busy ____, part-time jobs and phone use steal hours from the night.', a: ['timetables'] },
-      { t: 'During sleep, the brain ____ what was learned during the day.', a: ['stores'] },
-      { t: 'Tired people concentrate less, make more mistakes and react more ____.', a: ['slowly'] },
-      { t: 'A weaker immune system makes people more likely to catch ____.', a: ['colds'] },
-      { t: 'Good sleep is part of a healthy ____, together with exercise and diet.', a: ['lifestyle'] }] },
-    { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-      { t: 'Why do many students feel tired during the day?', o: ['They lose hours of sleep at night', 'They sleep too much', 'Their exams are too easy'], a: 'A' },
-      { t: 'What does the brain do during sleep?', o: ['It forgets everything', 'It grows larger', 'It stores what was learned'], a: 'C' },
-      { t: 'Poor sleep over many years is linked to…', o: ['better memory', 'weight gain and heart problems', 'stronger muscles'], a: 'B' },
-      { t: 'Why should screens be switched off before bed?', o: ['To save electricity', 'To avoid noise', 'Bright light makes the brain think it is daytime'], a: 'C' },
-      { t: 'What kind of bedroom is best?', o: ['Cool, dark and quiet', 'Warm and bright', 'Small and noisy'], a: 'A' }] },
-    { type: 'sa', instr: 'Answer the questions. Write NO MORE THAN THREE WORDS from the passage.', items: [
-      { t: 'How long before bed should screens be switched off?', a: ['an hour', 'one hour', 'at least an hour', '1 hour'] },
-      { t: 'What becomes weaker when people regularly sleep too little?', a: ['immune system', 'their immune system'] },
-      { t: 'What should be avoided in the evening?', a: ['strong coffee', 'coffee'] },
-      { t: 'What does going to bed at the same time every day train?', a: ['body clock', 'the body clock'] },
-      { t: 'What may help people relax, apart from reading a book?', a: ['short walk', 'a short walk', 'walk'] }] }
-  ]
+ "title": "Why Sleep Matters for Students",
+ "paras": [
+  "Sleep is not a luxury; it is a basic need. Most teenagers and young adults need between seven and nine hours each night, yet many sleep much less. Busy timetables, part-time jobs and late-night phone use all steal hours from the night. As a result, a large number of students feel tired during the day.",
+  "Lack of sleep affects the brain in several ways. During sleep, the brain stores what was learned during the day, so a student who studies all night before an exam may forget more than one who sleeps. Tired people also find it harder to concentrate, make more mistakes and react more slowly. Even one poor night can reduce a person's mood and patience.",
+  "Sleep also affects the body. People who regularly sleep too little are more likely to catch colds, because their immune system becomes weaker. Over many years, poor sleep is linked to weight gain and heart problems. Doctors therefore treat good sleep as part of a healthy lifestyle, together with exercise and a balanced diet.",
+  "Fortunately, simple habits can help. Going to bed and waking up at the same time every day trains the body clock. Screens should be switched off at least an hour before bed, because bright light tells the brain that it is still daytime. A cool, dark, quiet bedroom is best, and strong coffee should be avoided in the evening. Some people also find that a short walk or reading a book helps them relax.",
+  "Scientists agree that more research is needed. At present, most studies follow students for only a few months, and few examine the long-term effects. Several universities have announced larger projects, which will follow thousands of students for ten years."
+ ],
+ "headings": [
+  "A common problem among young people",
+  "A call for further research",
+  "Long-term damage to physical health",
+  "Habits that improve rest",
+  "Effects on memory and attention"
+ ],
+ "passages": [
+  {
+   "title": "Why Sleep Matters for Students",
+   "paras": [
+    "Sleep is not a luxury; it is a basic need. Most teenagers and young adults need between seven and nine hours each night, yet many sleep much less. Busy timetables, part-time jobs and late-night phone use all steal hours from the night. As a result, a large number of students feel tired during the day.",
+    "Lack of sleep affects the brain in several ways. During sleep, the brain stores what was learned during the day, so a student who studies all night before an exam may forget more than one who sleeps. Tired people also find it harder to concentrate, make more mistakes and react more slowly. Even one poor night can reduce a person's mood and patience.",
+    "Sleep also affects the body. People who regularly sleep too little are more likely to catch colds, because their immune system becomes weaker. Over many years, poor sleep is linked to weight gain and heart problems. Doctors therefore treat good sleep as part of a healthy lifestyle, together with exercise and a balanced diet.",
+    "Fortunately, simple habits can help. Going to bed and waking up at the same time every day trains the body clock. Screens should be switched off at least an hour before bed, because bright light tells the brain that it is still daytime. A cool, dark, quiet bedroom is best, and strong coffee should be avoided in the evening. Some people also find that a short walk or reading a book helps them relax.",
+    "Scientists agree that more research is needed. At present, most studies follow students for only a few months, and few examine the long-term effects. Several universities have announced larger projects, which will follow thousands of students for ten years."
+   ],
+   "lettered": true,
+   "headings": [
+    "A common problem among young people",
+    "A call for further research",
+    "Long-term damage to physical health",
+    "Habits that improve rest",
+    "Effects on memory and attention"
+   ]
+  },
+  {
+   "title": "Should School Start Later?",
+   "paras": [
+    "In many countries, school begins at about eight o'clock, yet researchers say this is too early for teenagers. During adolescence, the body clock shifts, so teenagers naturally fall asleep later and wake up later than children or adults.",
+    "In 2014, a school in Seattle in the USA moved its start time from 7.50 to 8.45 a.m. Two years later, scientists measured the results. Students slept on average 34 minutes more each night, and their grades improved by almost five per cent.",
+    "Attendance also improved. Fewer students arrived late, and the number of students falling asleep in lessons fell sharply. Teachers noticed a calmer atmosphere in the mornings, and visits to the school nurse dropped.",
+    "However, a later start causes difficulties. Many parents begin work early and cannot take their children to school later. Sports teams must train in the dark during winter, and bus companies need to change their timetables, which can cost a lot of money.",
+    "Some experts suggest a compromise: a start time no earlier than 8.30 a.m., combined with advice on sleeping habits. Dr Helen Marsh, a sleep researcher, says that a later start alone is not enough. \"Students must also switch off their phones at night,\" she explains.",
+    "At present, only a minority of schools have changed. But as more evidence appears, a growing number of education authorities are considering the idea seriously."
+   ],
+   "lettered": false
+  }
+ ],
+ "sections": [
+  {
+   "type": "mh",
+   "p": 0,
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "example": {
+    "label": "Paragraph E",
+    "a": 2
+   },
+   "items": [
+    {
+     "label": "Paragraph A",
+     "a": 1
+    },
+    {
+     "label": "Paragraph B",
+     "a": 5
+    },
+    {
+     "label": "Paragraph C",
+     "a": 3
+    },
+    {
+     "label": "Paragraph D",
+     "a": 4
+    }
+   ]
+  },
+  {
+   "type": "tfng",
+   "p": 0,
+   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "items": [
+    {
+     "t": "Young adults need between seven and nine hours of sleep.",
+     "a": "T"
+    },
+    {
+     "t": "Most students sleep for nine hours every night.",
+     "a": "F"
+    },
+    {
+     "t": "Studying all night is the best way to remember information for an exam.",
+     "a": "F"
+    },
+    {
+     "t": "One poor night of sleep can lower a person's mood.",
+     "a": "T"
+    },
+    {
+     "t": "Exercise is more important for health than sleep.",
+     "a": "NG"
+    },
+    {
+     "t": "Bright light tells the brain it is daytime.",
+     "a": "T"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 0,
+   "box": [
+    "colds",
+    "immune",
+    "lifestyle",
+    "luxury",
+    "slowly",
+    "stores",
+    "timetables"
+   ],
+   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "items": [
+    {
+     "t": "Busy ____, part-time jobs and phone use steal hours from the night.",
+     "a": [
+      "timetables"
+     ]
+    },
+    {
+     "t": "During sleep, the brain ____ what was learned during the day.",
+     "a": [
+      "stores"
+     ]
+    },
+    {
+     "t": "Tired people concentrate less, make more mistakes and react more ____.",
+     "a": [
+      "slowly"
+     ]
+    },
+    {
+     "t": "A weaker immune system makes people more likely to catch ____.",
+     "a": [
+      "colds"
+     ]
+    },
+    {
+     "t": "Good sleep is part of a healthy ____, together with exercise and diet.",
+     "a": [
+      "lifestyle"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "mcq",
+   "p": 1,
+   "instr": "Choose the correct letter, A, B or C.",
+   "items": [
+    {
+     "t": "Why is an early start difficult for teenagers?",
+     "o": [
+      "Their body clock shifts",
+      "They have too much homework",
+      "Their lessons are too long"
+     ],
+     "a": "A"
+    },
+    {
+     "t": "What was the new start time at the Seattle school?",
+     "o": [
+      "7.50 a.m.",
+      "8.45 a.m.",
+      "8.30 a.m."
+     ],
+     "a": "B"
+    },
+    {
+     "t": "What happened to attendance after the change?",
+     "o": [
+      "More students stayed at home",
+      "Nothing changed",
+      "Fewer students arrived late"
+     ],
+     "a": "C"
+    },
+    {
+     "t": "What problem do sports teams have with a later start?",
+     "o": [
+      "They must train in the dark in winter",
+      "Their pitches are too expensive",
+      "They have fewer players"
+     ],
+     "a": "A"
+    },
+    {
+     "t": "What does Dr Marsh say students must also do?",
+     "o": [
+      "Go to bed at nine",
+      "Switch off their phones at night",
+      "Stop playing sports"
+     ],
+     "a": "B"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 1,
+   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "items": [
+    {
+     "t": "Teenagers naturally fall asleep ____ than children or adults.",
+     "a": [
+      "later"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sa",
+   "p": 1,
+   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "items": [
+    {
+     "t": "How many extra minutes of sleep did students get on average?",
+     "a": [
+      "34",
+      "34 minutes",
+      "thirty-four",
+      "thirty four"
+     ]
+    },
+    {
+     "t": "By how much did grades improve?",
+     "a": [
+      "five per cent",
+      "5 per cent",
+      "5%",
+      "almost five per cent",
+      "five percent"
+     ]
+    },
+    {
+     "t": "Which companies need to change their timetables?",
+     "a": [
+      "bus companies",
+      "bus company"
+     ]
+    },
+    {
+     "t": "What is Helen Marsh's job?",
+     "a": [
+      "sleep researcher",
+      "a sleep researcher"
+     ]
+    }
+   ]
+  }
+ ]
 },
 writing: {
   task1: {

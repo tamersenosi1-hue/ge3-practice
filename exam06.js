@@ -1,43 +1,267 @@
 (window.EXAMS = window.EXAMS || []).push({
 n: 6, title: 'Work and Careers',
 reading: {
-  title: 'Choosing a Career in the Age of Automation',
-  paras: [
-    'Machines now do many tasks that people once did. Robots assemble cars, software answers customer questions, and self-service machines scan items in shops. Some workers fear that automation will take their jobs, and it is true that routine tasks, which follow clear rules, are the easiest to automate. Jobs such as bank clerk and factory operator have already been reduced in many countries.',
-    'However, history shows that technology also creates jobs. When computers became common, new careers appeared, such as web designer and data analyst. Experts expect that new roles linked to artificial intelligence, renewable energy and healthcare will grow in the coming years. The challenge is that the new jobs often need different skills from the old ones, so workers must be ready to learn again.',
-    'Employers say that certain skills will stay valuable. These include communication, teamwork, creativity and problem solving, which machines still find difficult. Technical skills, such as using spreadsheets or basic coding, are also in demand. Many companies now ask for evidence of these skills, such as a project, a presentation or an internship, as well as a degree.',
-    'For students, the best strategy is to stay flexible. They should choose a field they enjoy, gain practical experience through part-time work or volunteering, and keep learning throughout their lives. Career advisers suggest building a professional network and speaking to people in different jobs before making a decision. In a fast-changing world, the ability to adapt is as important as any single qualification.'
-  ],
-  headings: ['Skills that employers continue to value', 'Advice for young people choosing careers', 'Jobs lost to machines', 'New opportunities, new skills', 'The salaries of football players', 'Why offices are changing colour'],
-  sections: [
-    { type: 'mh', instr: 'Choose the correct heading for each paragraph from the list of headings. Write the number 1–6.', items: [
-      { label: 'Paragraph A', a: 3 }, { label: 'Paragraph B', a: 4 }, { label: 'Paragraph C', a: 1 }, { label: 'Paragraph D', a: 2 }] },
-    { type: 'tfng', instr: 'Do the following statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.', items: [
-      { t: 'Routine tasks are the easiest to automate.', a: 'T' },
-      { t: 'The number of bank clerk jobs has increased in many countries.', a: 'F' },
-      { t: 'New careers appeared when computers became common.', a: 'T' },
-      { t: 'Everyone who learns basic coding will find a job.', a: 'NG' },
-      { t: 'Machines still find communication and creativity difficult.', a: 'T' },
-      { t: 'Employers no longer ask for a degree.', a: 'F' }] },
-    { type: 'fill', instr: 'Complete the sentences. Write ONE WORD ONLY from the passage.', items: [
-      { t: 'Robots assemble ____ in factories.', a: ['cars'] },
-      { t: 'Self-service machines scan items in ____.', a: ['shops'] },
-      { t: 'New careers include web designer and data ____.', a: ['analyst'] },
-      { t: 'Many companies ask for ____ of skills, such as a project or an internship.', a: ['evidence'] },
-      { t: 'Students should keep learning throughout their ____.', a: ['lives'] }] },
-    { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-      { t: 'What makes a task easy to automate?', o: ['It is creative', 'It follows clear rules', 'It needs teamwork'], a: 'B' },
-      { t: 'What is the challenge with the new jobs?', o: ['They pay less', 'There are fewer of them', 'They need different skills'], a: 'C' },
-      { t: 'Which of these is mentioned as a technical skill?', o: ['Using spreadsheets', 'Teamwork', 'Creativity'], a: 'A' },
-      { t: 'What do career advisers suggest before making a decision?', o: ['Avoid asking others', 'Speak to people in different jobs', 'Choose the highest salary'], a: 'B' },
-      { t: 'In a fast-changing world, what is as important as any qualification?', o: ['Speed', 'Luck', 'The ability to adapt'], a: 'C' }] },
-    { type: 'sa', instr: 'Answer the questions. Write NO MORE THAN THREE WORDS from the passage.', items: [
-      { t: 'Besides bank clerk, which job has already been reduced in many countries?', a: ['factory operator'] },
-      { t: 'What type of tasks follow clear rules?', a: ['routine tasks'] },
-      { t: 'Besides a project and a presentation, what might employers ask for as evidence?', a: ['an internship', 'internship'] },
-      { t: 'Besides volunteering, how can students gain practical experience?', a: ['part-time work'] },
-      { t: 'What do career advisers suggest students should build?', a: ['a professional network', 'professional network'] }] }
-  ]
+ "title": "Choosing a Career in the Age of Automation",
+ "paras": [
+  "Machines now do many tasks that people once did. Robots assemble cars, software answers customer questions, and self-service machines scan items in shops. Some workers fear that automation will take their jobs, and it is true that routine tasks, which follow clear rules, are the easiest to automate. Jobs such as bank clerk and factory operator have already been reduced in many countries.",
+  "However, history shows that technology also creates jobs. When computers became common, new careers appeared, such as web designer and data analyst. Experts expect that new roles linked to artificial intelligence, renewable energy and healthcare will grow in the coming years. The challenge is that the new jobs often need different skills from the old ones, so workers must be ready to learn again.",
+  "Employers say that certain skills will stay valuable. These include communication, teamwork, creativity and problem solving, which machines still find difficult. Technical skills, such as using spreadsheets or basic coding, are also in demand. Many companies now ask for evidence of these skills, such as a project, a presentation or an internship, as well as a degree.",
+  "For students, the best strategy is to stay flexible. They should choose a field they enjoy, gain practical experience through part-time work or volunteering, and keep learning throughout their lives. Career advisers suggest building a professional network and speaking to people in different jobs before making a decision. In a fast-changing world, the ability to adapt is as important as any single qualification.",
+  "Over the next decade, experts expect the pace of change to increase. Studies suggest that workers may change jobs five or six times in a career, so the ability to keep learning will matter more than any single qualification."
+ ],
+ "headings": [
+  "Advice for young people choosing careers",
+  "New opportunities, new skills",
+  "Skills that employers continue to value",
+  "Predictions for the next decade",
+  "Jobs lost to machines"
+ ],
+ "passages": [
+  {
+   "title": "Choosing a Career in the Age of Automation",
+   "paras": [
+    "Machines now do many tasks that people once did. Robots assemble cars, software answers customer questions, and self-service machines scan items in shops. Some workers fear that automation will take their jobs, and it is true that routine tasks, which follow clear rules, are the easiest to automate. Jobs such as bank clerk and factory operator have already been reduced in many countries.",
+    "However, history shows that technology also creates jobs. When computers became common, new careers appeared, such as web designer and data analyst. Experts expect that new roles linked to artificial intelligence, renewable energy and healthcare will grow in the coming years. The challenge is that the new jobs often need different skills from the old ones, so workers must be ready to learn again.",
+    "Employers say that certain skills will stay valuable. These include communication, teamwork, creativity and problem solving, which machines still find difficult. Technical skills, such as using spreadsheets or basic coding, are also in demand. Many companies now ask for evidence of these skills, such as a project, a presentation or an internship, as well as a degree.",
+    "For students, the best strategy is to stay flexible. They should choose a field they enjoy, gain practical experience through part-time work or volunteering, and keep learning throughout their lives. Career advisers suggest building a professional network and speaking to people in different jobs before making a decision. In a fast-changing world, the ability to adapt is as important as any single qualification.",
+    "Over the next decade, experts expect the pace of change to increase. Studies suggest that workers may change jobs five or six times in a career, so the ability to keep learning will matter more than any single qualification."
+   ],
+   "lettered": true,
+   "headings": [
+    "Advice for young people choosing careers",
+    "New opportunities, new skills",
+    "Skills that employers continue to value",
+    "Predictions for the next decade",
+    "Jobs lost to machines"
+   ]
+  },
+  {
+   "title": "Working from Home: Gains and Losses",
+   "paras": [
+    "Before 2020, only about five per cent of employees in Britain worked mainly from home. Within two years, the figure rose to nearly 30 per cent, and many companies have kept flexible arrangements ever since.",
+    "Employees list several benefits. The most popular is saving time: the average worker saves 55 minutes a day by avoiding the journey to work. Workers also say they can concentrate better without interruptions and that they have more time for family and exercise.",
+    "Companies have found advantages too. Many have reduced the size of their offices, which saves money on rent and electricity. A study of 500 firms found that productivity stayed the same or rose in most of them.",
+    "Yet remote work is not perfect. Some employees feel isolated, especially younger workers living alone in small flats. Others find it hard to stop working in the evening because the office is always in the next room. Managers also report that it is more difficult to train new staff.",
+    "To solve these problems, many companies have adopted a \"hybrid\" model, in which staff work from home for two or three days a week. Employees meet in the office on fixed days so that teams can plan together and socialise.",
+    "Experts believe the hybrid model will become the standard. A professor of business, Dr Rina Kapoor, argues that success depends on trust. \"Managers must judge people by their results, not by the hours they sit at a desk,\" she says."
+   ],
+   "lettered": false
+  }
+ ],
+ "sections": [
+  {
+   "type": "mh",
+   "p": 0,
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "example": {
+    "label": "Paragraph E",
+    "a": 4
+   },
+   "items": [
+    {
+     "label": "Paragraph A",
+     "a": 5
+    },
+    {
+     "label": "Paragraph B",
+     "a": 2
+    },
+    {
+     "label": "Paragraph C",
+     "a": 3
+    },
+    {
+     "label": "Paragraph D",
+     "a": 1
+    }
+   ]
+  },
+  {
+   "type": "tfng",
+   "p": 0,
+   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "items": [
+    {
+     "t": "Routine tasks are the easiest to automate.",
+     "a": "T"
+    },
+    {
+     "t": "The number of bank clerk jobs has increased in many countries.",
+     "a": "F"
+    },
+    {
+     "t": "New careers appeared when computers became common.",
+     "a": "T"
+    },
+    {
+     "t": "Everyone who learns basic coding will find a job.",
+     "a": "NG"
+    },
+    {
+     "t": "Machines still find communication and creativity difficult.",
+     "a": "T"
+    },
+    {
+     "t": "Employers no longer ask for a degree.",
+     "a": "F"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 0,
+   "box": [
+    "analyst",
+    "cars",
+    "creativity",
+    "evidence",
+    "lives",
+    "shops",
+    "spreadsheets"
+   ],
+   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "items": [
+    {
+     "t": "Robots assemble ____ in factories.",
+     "a": [
+      "cars"
+     ]
+    },
+    {
+     "t": "Self-service machines scan items in ____.",
+     "a": [
+      "shops"
+     ]
+    },
+    {
+     "t": "New careers include web designer and data ____.",
+     "a": [
+      "analyst"
+     ]
+    },
+    {
+     "t": "Many companies ask for ____ of skills, such as a project or an internship.",
+     "a": [
+      "evidence"
+     ]
+    },
+    {
+     "t": "Students should keep learning throughout their ____.",
+     "a": [
+      "lives"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "mcq",
+   "p": 1,
+   "instr": "Choose the correct letter, A, B or C.",
+   "items": [
+    {
+     "t": "What percentage of employees worked mainly from home before 2020?",
+     "o": [
+      "About five per cent",
+      "About 30 per cent",
+      "About 55 per cent"
+     ],
+     "a": "A"
+    },
+    {
+     "t": "What is the most popular benefit for employees?",
+     "o": [
+      "Higher pay",
+      "Saving time",
+      "Free lunches"
+     ],
+     "a": "B"
+    },
+    {
+     "t": "Why have many companies reduced the size of their offices?",
+     "o": [
+      "Because staff asked them to",
+      "Because of a new law",
+      "To save money on rent and electricity"
+     ],
+     "a": "C"
+    },
+    {
+     "t": "What problem do some younger workers have?",
+     "o": [
+      "They feel isolated",
+      "They earn less",
+      "They are not trained"
+     ],
+     "a": "A"
+    },
+    {
+     "t": "According to Dr Kapoor, success depends on what?",
+     "o": [
+      "Technology",
+      "Trust",
+      "The size of the office"
+     ],
+     "a": "B"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 1,
+   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "items": [
+    {
+     "t": "Managers must judge people by their ____, not by the hours they sit at a desk.",
+     "a": [
+      "results"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sa",
+   "p": 1,
+   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "items": [
+    {
+     "t": "How many minutes a day does the average worker save?",
+     "a": [
+      "55",
+      "55 minutes",
+      "fifty-five",
+      "fifty five"
+     ]
+    },
+    {
+     "t": "How many firms were included in the study?",
+     "a": [
+      "500",
+      "five hundred",
+      "500 firms"
+     ]
+    },
+    {
+     "t": "What is the new working model called?",
+     "a": [
+      "hybrid",
+      "hybrid model",
+      "a hybrid model",
+      "the hybrid model"
+     ]
+    },
+    {
+     "t": "How many days a week do staff work from home in this model?",
+     "a": [
+      "two or three",
+      "2 or 3",
+      "two to three",
+      "2 to 3",
+      "2-3"
+     ]
+    }
+   ]
+  }
+ ]
 },
 writing: {
   task1: {

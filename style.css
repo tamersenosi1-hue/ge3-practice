@@ -402,3 +402,7 @@ mark.hl{background:var(--e-hl);color:var(--e-hl-ink);cursor:pointer;padding:0}
 [data-contrast=wob] .lpanel{background:#000;color:#fff;border-color:#fff}[data-contrast=yob] .lpanel{background:#000;color:#ff0;border-color:#ff0}
 .single .qgroup{scroll-margin-top:110px}
 .lpanel .btn.small{margin-top:8px;padding:7px 14px;font-size:.9rem;align-self:flex-start}
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;position:sticky;top:0;background:var(--bg,#fff);padding:6px 0;z-index:3}
+.rtab{border:2px solid #0d6b6e;background:#fff;color:#0d6b6e;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer}.rtab.on{background:#0d6b6e;color:#fff}
+.wbox .wb{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.wbox .wb span{border:1px solid #999;border-radius:6px;padding:3px 10px;background:#fff;font-weight:600}
+.hbox .ex{margin:8px 0 0}.rnav{display:flex;gap:10px;justify-content:space-between;margin:18px 0 30px}

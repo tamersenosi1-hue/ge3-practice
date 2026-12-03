@@ -1,43 +1,263 @@
 (window.EXAMS = window.EXAMS || []).push({
 n: 8, title: 'Cities and Transport',
 reading: {
-  title: 'Making Cities Liveable',
-  paras: [
-    'More than half of the world\'s population now lives in cities, and the number is still growing. This growth brings opportunities such as jobs and education, but it also brings problems, including heavy traffic, air pollution and high housing costs. City leaders around the world are searching for ways to make urban life more comfortable.',
-    'Traffic is one of the most visible problems. In many cities, drivers spend hours each week sitting in traffic jams, wasting fuel and time. Building more roads often fails because new roads attract more cars. Some cities have introduced charges for driving in the centre, while others have created lanes only for buses.',
-    'Public transport offers a better solution. A single metro train can carry as many passengers as hundreds of cars. Cities with reliable and affordable metros, trams and buses see lower pollution and fewer accidents. However, building a metro system is very expensive and takes many years, so smaller cities often start with bus networks, which are cheaper and faster to build.',
-    'Planners are also rethinking the shape of the city. In the 15-minute city idea, people can reach shops, schools, parks and clinics within a short walk or bike ride from home. Green spaces, wide pavements and cycle paths make streets safer and more pleasant. Residents in such neighbourhoods usually report better health and stronger community links.'
-  ],
-  headings: ['A problem that more roads cannot fix', 'Rapid growth with benefits and difficulties', 'Redesigning neighbourhoods for people', 'Why public transport works better', 'The history of the bicycle', 'How to buy a house'],
-  sections: [
-    { type: 'mh', instr: 'Choose the correct heading for each paragraph from the list of headings. Write the number 1–6.', items: [
-      { label: 'Paragraph A', a: 2 }, { label: 'Paragraph B', a: 1 }, { label: 'Paragraph C', a: 4 }, { label: 'Paragraph D', a: 3 }] },
-    { type: 'tfng', instr: 'Do the following statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.', items: [
-      { t: 'More than half of the world\'s population lives in cities.', a: 'T' },
-      { t: 'Building new roads always reduces traffic.', a: 'F' },
-      { t: 'Some cities charge drivers for entering the centre.', a: 'T' },
-      { t: 'Metro systems are cheap to build.', a: 'F' },
-      { t: 'Cycle paths are used mainly by tourists.', a: 'NG' },
-      { t: 'Residents of such neighbourhoods usually report better health.', a: 'T' }] },
-    { type: 'fill', instr: 'Complete the sentences. Write ONE WORD ONLY from the passage.', items: [
-      { t: 'City growth brings opportunities such as ____ and education.', a: ['jobs'] },
-      { t: 'In traffic jams, drivers waste fuel and ____.', a: ['time'] },
-      { t: 'Some cities have created lanes only for ____.', a: ['buses'] },
-      { t: 'A single metro train can carry as many passengers as hundreds of ____.', a: ['cars'] },
-      { t: 'Green spaces, wide pavements and cycle ____ make streets safer.', a: ['paths'] }] },
-    { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-      { t: 'Why does building more roads often fail?', o: ['It costs too much', 'New roads attract more cars', 'Roads are too narrow'], a: 'B' },
-      { t: 'What is one problem with metro systems?', o: ['They are expensive and slow to build', 'They are unreliable', 'They are too small'], a: 'A' },
-      { t: 'What do smaller cities often start with?', o: ['Trams', 'Bicycles', 'Bus networks'], a: 'C' },
-      { t: 'In the 15-minute city, people can reach services…', o: ['by car only', 'within a short walk or bike ride', 'by metro only'], a: 'B' },
-      { t: 'What do residents in such neighbourhoods report?', o: ['Better health and stronger community links', 'Higher rents', 'More noise'], a: 'A' }] },
-    { type: 'sa', instr: 'Answer the questions. Write NO MORE THAN THREE WORDS from the passage.', items: [
-      { t: 'What do drivers in many cities sit in for hours each week?', a: ['traffic jams'] },
-      { t: 'What is fewer in cities with reliable public transport?', a: ['accidents', 'fewer accidents'] },
-      { t: 'What name is given to the idea of having services within a short walk?', a: ['15-minute city', 'the 15-minute city', 'fifteen-minute city'] },
-      { t: 'Besides wide pavements and cycle paths, what makes streets safer and more pleasant?', a: ['green spaces'] },
-      { t: 'What kind of links become stronger in such neighbourhoods?', a: ['community links', 'community'] }] }
-  ]
+ "title": "Making Cities Liveable",
+ "paras": [
+  "More than half of the world's population now lives in cities, and the number is still growing. This growth brings opportunities such as jobs and education, but it also brings problems, including heavy traffic, air pollution and high housing costs. City leaders around the world are searching for ways to make urban life more comfortable.",
+  "Traffic is one of the most visible problems. In many cities, drivers spend hours each week sitting in traffic jams, wasting fuel and time. Building more roads often fails because new roads attract more cars. Some cities have introduced charges for driving in the centre, while others have created lanes only for buses.",
+  "Public transport offers a better solution. A single metro train can carry as many passengers as hundreds of cars. Cities with reliable and affordable metros, trams and buses see lower pollution and fewer accidents. However, building a metro system is very expensive and takes many years, so smaller cities often start with bus networks, which are cheaper and faster to build.",
+  "Planners are also rethinking the shape of the city. In the 15-minute city idea, people can reach shops, schools, parks and clinics within a short walk or bike ride from home. Green spaces, wide pavements and cycle paths make streets safer and more pleasant. Residents in such neighbourhoods usually report better health and stronger community links.",
+  "Some cities are already planning ahead. Designers talk about the fifteen-minute city, where shops, schools and parks are all within a short walk. Others plan to use driverless buses, which could reduce the need for private cars."
+ ],
+ "headings": [
+  "Redesigning neighbourhoods for people",
+  "Why public transport works better",
+  "A problem that more roads cannot fix",
+  "Rapid growth with benefits and difficulties",
+  "Ideas for cities of the future"
+ ],
+ "passages": [
+  {
+   "title": "Making Cities Liveable",
+   "paras": [
+    "More than half of the world's population now lives in cities, and the number is still growing. This growth brings opportunities such as jobs and education, but it also brings problems, including heavy traffic, air pollution and high housing costs. City leaders around the world are searching for ways to make urban life more comfortable.",
+    "Traffic is one of the most visible problems. In many cities, drivers spend hours each week sitting in traffic jams, wasting fuel and time. Building more roads often fails because new roads attract more cars. Some cities have introduced charges for driving in the centre, while others have created lanes only for buses.",
+    "Public transport offers a better solution. A single metro train can carry as many passengers as hundreds of cars. Cities with reliable and affordable metros, trams and buses see lower pollution and fewer accidents. However, building a metro system is very expensive and takes many years, so smaller cities often start with bus networks, which are cheaper and faster to build.",
+    "Planners are also rethinking the shape of the city. In the 15-minute city idea, people can reach shops, schools, parks and clinics within a short walk or bike ride from home. Green spaces, wide pavements and cycle paths make streets safer and more pleasant. Residents in such neighbourhoods usually report better health and stronger community links.",
+    "Some cities are already planning ahead. Designers talk about the fifteen-minute city, where shops, schools and parks are all within a short walk. Others plan to use driverless buses, which could reduce the need for private cars."
+   ],
+   "lettered": true,
+   "headings": [
+    "Redesigning neighbourhoods for people",
+    "Why public transport works better",
+    "A problem that more roads cannot fix",
+    "Rapid growth with benefits and difficulties",
+    "Ideas for cities of the future"
+   ]
+  },
+  {
+   "title": "Bicycle Lanes: A City Experiment",
+   "paras": [
+    "In 2019 the city of Verdana, home to 800,000 people, decided to test a bold idea. For one year, the council would close two main roads in the centre to most cars and turn them into wide cycle lanes. Shop owners were furious, and some predicted disaster.",
+    "The first month was difficult. Traffic on nearby streets increased by 12 per cent, and drivers complained about longer journeys. Several shops reported fewer customers, and a local newspaper ran the headline \"The Great Mistake\".",
+    "However, by the third month, the picture began to change. The number of cyclists using the two roads grew from 1,500 to 6,000 a day. Many of them had never cycled to the centre before. Air quality in the area improved, and the number of road accidents fell by a third.",
+    "At the end of the year, researchers asked shop owners about their sales. To the surprise of many, the shops on the two roads had recorded a rise of 9 per cent. Cyclists and pedestrians stopped more often, and they spent more time looking in shop windows than drivers had.",
+    "The council now plans to extend the scheme to eight more roads. The cost, around three million euros, will be paid partly by the national government. Officials say that the key to success was to start with a temporary trial, which allowed people to see the benefits before making permanent changes.",
+    "Critics remain, particularly among delivery drivers, who say that parking has become harder. The council has promised to build loading areas to help them."
+   ],
+   "lettered": false
+  }
+ ],
+ "sections": [
+  {
+   "type": "mh",
+   "p": 0,
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "example": {
+    "label": "Paragraph E",
+    "a": 5
+   },
+   "items": [
+    {
+     "label": "Paragraph A",
+     "a": 4
+    },
+    {
+     "label": "Paragraph B",
+     "a": 3
+    },
+    {
+     "label": "Paragraph C",
+     "a": 2
+    },
+    {
+     "label": "Paragraph D",
+     "a": 1
+    }
+   ]
+  },
+  {
+   "type": "tfng",
+   "p": 0,
+   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "items": [
+    {
+     "t": "More than half of the world's population lives in cities.",
+     "a": "T"
+    },
+    {
+     "t": "Building new roads always reduces traffic.",
+     "a": "F"
+    },
+    {
+     "t": "Some cities charge drivers for entering the centre.",
+     "a": "T"
+    },
+    {
+     "t": "Metro systems are cheap to build.",
+     "a": "F"
+    },
+    {
+     "t": "Cycle paths are used mainly by tourists.",
+     "a": "NG"
+    },
+    {
+     "t": "Residents of such neighbourhoods usually report better health.",
+     "a": "T"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 0,
+   "box": [
+    "buses",
+    "cars",
+    "jobs",
+    "neighbourhoods",
+    "paths",
+    "planners",
+    "time"
+   ],
+   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "items": [
+    {
+     "t": "City growth brings opportunities such as ____ and education.",
+     "a": [
+      "jobs"
+     ]
+    },
+    {
+     "t": "In traffic jams, drivers waste fuel and ____.",
+     "a": [
+      "time"
+     ]
+    },
+    {
+     "t": "Some cities have created lanes only for ____.",
+     "a": [
+      "buses"
+     ]
+    },
+    {
+     "t": "A single metro train can carry as many passengers as hundreds of ____.",
+     "a": [
+      "cars"
+     ]
+    },
+    {
+     "t": "Green spaces, wide pavements and cycle ____ make streets safer.",
+     "a": [
+      "paths"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "mcq",
+   "p": 1,
+   "instr": "Choose the correct letter, A, B or C.",
+   "items": [
+    {
+     "t": "What did the council do in 2019?",
+     "o": [
+      "It built a new tram line",
+      "It raised parking fees",
+      "It closed two roads to most cars"
+     ],
+     "a": "C"
+    },
+    {
+     "t": "What was the problem in the first month?",
+     "o": [
+      "Traffic on nearby streets increased",
+      "There were no cyclists",
+      "Accidents doubled"
+     ],
+     "a": "A"
+    },
+    {
+     "t": "What happened to road accidents?",
+     "o": [
+      "They doubled",
+      "They fell by a third",
+      "They stayed the same"
+     ],
+     "a": "B"
+    },
+    {
+     "t": "Why did the shops on the two roads benefit?",
+     "o": [
+      "Drivers spent more money",
+      "Visitors came from other cities",
+      "Cyclists and pedestrians stopped more often"
+     ],
+     "a": "C"
+    },
+    {
+     "t": "Why did officials start with a temporary trial?",
+     "o": [
+      "People could see the benefits before permanent changes",
+      "It was cheaper than a permanent scheme",
+      "The law required a trial"
+     ],
+     "a": "A"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 1,
+   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "items": [
+    {
+     "t": "A local newspaper ran the headline \"The Great ____\".",
+     "a": [
+      "mistake"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sa",
+   "p": 1,
+   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "items": [
+    {
+     "t": "How many cyclists a day used the roads after three months?",
+     "a": [
+      "6,000",
+      "6000",
+      "six thousand"
+     ]
+    },
+    {
+     "t": "By how much did sales rise on the two roads?",
+     "a": [
+      "9 per cent",
+      "9%",
+      "nine per cent",
+      "9 percent",
+      "nine percent"
+     ]
+    },
+    {
+     "t": "How many more roads will be included in the scheme?",
+     "a": [
+      "eight",
+      "8"
+     ]
+    },
+    {
+     "t": "Which group of workers say that parking has become harder?",
+     "a": [
+      "delivery drivers",
+      "drivers"
+     ]
+    }
+   ]
+  }
+ ]
 },
 writing: {
   task1: {

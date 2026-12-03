@@ -1,43 +1,262 @@
 (window.EXAMS = window.EXAMS || []).push({
 n: 10, title: 'Energy and the Future',
 reading: {
-  title: 'Renewable Energy: Powering the Future',
-  paras: [
-    'For more than a century, most of the world\'s electricity has come from burning coal, oil and gas. These fuels are cheap and easy to transport, but they release carbon dioxide, which traps heat in the atmosphere and contributes to climate change. Because oil and gas are also limited, many countries are searching for cleaner sources of power.',
-    'Renewable energy comes from sources that do not run out, such as the sun, wind and water. Solar panels turn sunlight directly into electricity, and wind turbines use moving air to turn generators. Countries with strong sunshine or steady winds, including many in the Middle East, have particular advantages. In Oman, large solar and wind projects are being developed in desert regions.',
-    'The costs have fallen dramatically. Solar panels are now far cheaper than they were ten years ago, and in many places new solar farms produce electricity at a lower price than new coal plants. Renewable projects also create jobs in construction, maintenance and engineering.',
-    'However, renewables face challenges. The sun does not shine at night and the wind does not always blow, so electricity must be stored in large batteries or supplied by other sources. Power grids also need to be upgraded to carry electricity from remote areas to cities. Experts believe that these problems can be solved, and that a mixture of energy sources will power the world in the future.'
-  ],
-  headings: ['Obstacles that must be overcome', 'The problem with burning fuels', 'Falling prices and new jobs', 'Natural power sources and where they work best', 'The invention of the electric lamp', 'Cooking with solar ovens'],
-  sections: [
-    { type: 'mh', instr: 'Choose the correct heading for each paragraph from the list of headings. Write the number 1–6.', items: [
-      { label: 'Paragraph A', a: 2 }, { label: 'Paragraph B', a: 4 }, { label: 'Paragraph C', a: 3 }, { label: 'Paragraph D', a: 1 }] },
-    { type: 'tfng', instr: 'Do the following statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.', items: [
-      { t: 'Fossil fuels are cheap and easy to transport.', a: 'T' },
-      { t: 'Oil and gas supplies are unlimited.', a: 'F' },
-      { t: 'Wind turbines use moving air to turn generators.', a: 'T' },
-      { t: 'Oman has the largest solar farm in the world.', a: 'NG' },
-      { t: 'Solar panels cost more now than they did ten years ago.', a: 'F' },
-      { t: 'Power grids need to be upgraded to carry electricity from remote areas.', a: 'T' }] },
-    { type: 'fill', instr: 'Complete the sentences. Write ONE WORD ONLY from the passage.', items: [
-      { t: 'Most electricity has come from burning coal, oil and ____.', a: ['gas'] },
-      { t: 'Burning fuels releases ____ dioxide, which traps heat.', a: ['carbon'] },
-      { t: 'Solar panels turn sunlight directly into ____.', a: ['electricity'] },
-      { t: 'Renewable projects create jobs in construction, maintenance and ____.', a: ['engineering'] },
-      { t: 'Electricity must be stored in large ____ when the sun is not shining.', a: ['batteries'] }] },
-    { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-      { t: 'Why are fossil fuels a problem?', o: ['They release carbon dioxide', 'They are too expensive', 'They are too light'], a: 'A' },
-      { t: 'Which countries have particular advantages for renewable energy?', o: ['Cold countries', 'Small countries', 'Countries with strong sunshine or steady winds'], a: 'C' },
-      { t: 'What has happened to the cost of solar panels?', o: ['It has risen', 'It has fallen dramatically', 'It has stayed the same'], a: 'B' },
-      { t: 'Why is storage necessary?', o: ['The sun does not shine at night and the wind does not always blow', 'There is too much electricity', 'Batteries are cheap'], a: 'A' },
-      { t: 'What do experts believe about the future?', o: ['Only solar power will be used', 'Only coal will be used', 'A mixture of energy sources will be used'], a: 'C' }] },
-    { type: 'sa', instr: 'Answer the questions. Write NO MORE THAN THREE WORDS from the passage.', items: [
-      { t: 'Where in Oman are large solar and wind projects being developed?', a: ['desert regions', 'in desert regions'] },
-      { t: 'In many places, new solar farms produce cheaper electricity than what?', a: ['new coal plants', 'coal plants'] },
-      { t: 'What needs to be upgraded to carry electricity to cities?', a: ['power grids', 'grids'] },
-      { t: 'How have the costs of solar panels fallen?', a: ['dramatically'] },
-      { t: 'Burning fuels contributes to what kind of change?', a: ['climate change'] }] }
-  ]
+ "title": "Renewable Energy: Powering the Future",
+ "paras": [
+  "For more than a century, most of the world's electricity has come from burning coal, oil and gas. These fuels are cheap and easy to transport, but they release carbon dioxide, which traps heat in the atmosphere and contributes to climate change. Because oil and gas are also limited, many countries are searching for cleaner sources of power.",
+  "Renewable energy comes from sources that do not run out, such as the sun, wind and water. Solar panels turn sunlight directly into electricity, and wind turbines use moving air to turn generators. Countries with strong sunshine or steady winds, including many in the Middle East, have particular advantages. In Oman, large solar and wind projects are being developed in desert regions.",
+  "The costs have fallen dramatically. Solar panels are now far cheaper than they were ten years ago, and in many places new solar farms produce electricity at a lower price than new coal plants. Renewable projects also create jobs in construction, maintenance and engineering.",
+  "However, renewables face challenges. The sun does not shine at night and the wind does not always blow, so electricity must be stored in large batteries or supplied by other sources. Power grids also need to be upgraded to carry electricity from remote areas to cities. Experts believe that these problems can be solved, and that a mixture of energy sources will power the world in the future.",
+  "Scientists are also searching for new solutions. Research on better batteries and on using hydrogen as a fuel may solve the storage problem, and some laboratories are testing solar panels that are as thin as paper."
+ ],
+ "headings": [
+  "Possible discoveries in the future",
+  "Natural power sources and where they work best",
+  "Obstacles that must be overcome",
+  "Falling prices and new jobs",
+  "The problem with burning fuels"
+ ],
+ "passages": [
+  {
+   "title": "Renewable Energy: Powering the Future",
+   "paras": [
+    "For more than a century, most of the world's electricity has come from burning coal, oil and gas. These fuels are cheap and easy to transport, but they release carbon dioxide, which traps heat in the atmosphere and contributes to climate change. Because oil and gas are also limited, many countries are searching for cleaner sources of power.",
+    "Renewable energy comes from sources that do not run out, such as the sun, wind and water. Solar panels turn sunlight directly into electricity, and wind turbines use moving air to turn generators. Countries with strong sunshine or steady winds, including many in the Middle East, have particular advantages. In Oman, large solar and wind projects are being developed in desert regions.",
+    "The costs have fallen dramatically. Solar panels are now far cheaper than they were ten years ago, and in many places new solar farms produce electricity at a lower price than new coal plants. Renewable projects also create jobs in construction, maintenance and engineering.",
+    "However, renewables face challenges. The sun does not shine at night and the wind does not always blow, so electricity must be stored in large batteries or supplied by other sources. Power grids also need to be upgraded to carry electricity from remote areas to cities. Experts believe that these problems can be solved, and that a mixture of energy sources will power the world in the future.",
+    "Scientists are also searching for new solutions. Research on better batteries and on using hydrogen as a fuel may solve the storage problem, and some laboratories are testing solar panels that are as thin as paper."
+   ],
+   "lettered": true,
+   "headings": [
+    "Possible discoveries in the future",
+    "Natural power sources and where they work best",
+    "Obstacles that must be overcome",
+    "Falling prices and new jobs",
+    "The problem with burning fuels"
+   ]
+  },
+  {
+   "title": "Wind Power at Sea",
+   "paras": [
+    "Wind turbines on land have a problem: people do not like living near them. Out at sea, however, there are no neighbours, and the wind is stronger and steadier. For this reason, many countries are building huge wind farms in the sea.",
+    "The world's largest offshore wind farm lies off the coast of England. It has 165 turbines, each as tall as a 70-storey building, and it produces enough electricity for about 1.6 million homes. Construction took four years and cost around 8 billion pounds.",
+    "Building at sea is difficult. Engineers must fix each turbine to the sea floor using steel foundations that can resist storms and waves. Special ships, which cost over 200,000 pounds a day to rent, carry the parts to the site. Workers reach the turbines by boat or helicopter.",
+    "In deep water, the foundations cannot reach the sea floor. Engineers have therefore developed floating turbines, which are held in place by long cables fixed to the bottom. The first commercial floating wind farm opened off the coast of Scotland in 2017 and has supplied 20,000 homes.",
+    "Wind farms also affect marine life. Noise from construction can disturb whales and dolphins, so companies now stop work when these animals approach. On the other hand, the steel foundations act like artificial reefs, and fish and crabs have been found living around them in large numbers.",
+    "Costs have fallen by about 60 per cent in ten years, and many governments plan to increase offshore capacity tenfold by 2050. Experts believe the technology will become one of the main sources of electricity."
+   ],
+   "lettered": false
+  }
+ ],
+ "sections": [
+  {
+   "type": "mh",
+   "p": 0,
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "example": {
+    "label": "Paragraph E",
+    "a": 1
+   },
+   "items": [
+    {
+     "label": "Paragraph A",
+     "a": 5
+    },
+    {
+     "label": "Paragraph B",
+     "a": 2
+    },
+    {
+     "label": "Paragraph C",
+     "a": 4
+    },
+    {
+     "label": "Paragraph D",
+     "a": 3
+    }
+   ]
+  },
+  {
+   "type": "tfng",
+   "p": 0,
+   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "items": [
+    {
+     "t": "Fossil fuels are cheap and easy to transport.",
+     "a": "T"
+    },
+    {
+     "t": "Oil and gas supplies are unlimited.",
+     "a": "F"
+    },
+    {
+     "t": "Wind turbines use moving air to turn generators.",
+     "a": "T"
+    },
+    {
+     "t": "Oman has the largest solar farm in the world.",
+     "a": "NG"
+    },
+    {
+     "t": "Solar panels cost more now than they did ten years ago.",
+     "a": "F"
+    },
+    {
+     "t": "Power grids need to be upgraded to carry electricity from remote areas.",
+     "a": "T"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 0,
+   "box": [
+    "batteries",
+    "carbon",
+    "electricity",
+    "engineering",
+    "gas",
+    "sunshine",
+    "turbines"
+   ],
+   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "items": [
+    {
+     "t": "Most electricity has come from burning coal, oil and ____.",
+     "a": [
+      "gas"
+     ]
+    },
+    {
+     "t": "Burning fuels releases ____ dioxide, which traps heat.",
+     "a": [
+      "carbon"
+     ]
+    },
+    {
+     "t": "Solar panels turn sunlight directly into ____.",
+     "a": [
+      "electricity"
+     ]
+    },
+    {
+     "t": "Renewable projects create jobs in construction, maintenance and ____.",
+     "a": [
+      "engineering"
+     ]
+    },
+    {
+     "t": "Electricity must be stored in large ____ when the sun is not shining.",
+     "a": [
+      "batteries"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "mcq",
+   "p": 1,
+   "instr": "Choose the correct letter, A, B or C.",
+   "items": [
+    {
+     "t": "Why are wind farms at sea attractive?",
+     "o": [
+      "They are cheaper to build",
+      "The wind is stronger and steadier",
+      "They are easier to repair"
+     ],
+     "a": "B"
+    },
+    {
+     "t": "What is true of the world's largest offshore wind farm?",
+     "o": [
+      "It is off the coast of Scotland",
+      "It has 70 turbines",
+      "It supplies about 1.6 million homes"
+     ],
+     "a": "C"
+    },
+    {
+     "t": "Why have floating turbines been developed?",
+     "o": [
+      "Foundations cannot reach the sea floor in deep water",
+      "They are cheaper to rent",
+      "They can be built faster"
+     ],
+     "a": "A"
+    },
+    {
+     "t": "What do companies do when whales and dolphins approach?",
+     "o": [
+      "They move the turbines",
+      "They stop work",
+      "They make more noise"
+     ],
+     "a": "B"
+    },
+    {
+     "t": "What do the steel foundations do for marine life?",
+     "o": [
+      "They frighten the fish",
+      "They make a lot of noise",
+      "They act like artificial reefs"
+     ],
+     "a": "C"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 1,
+   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "items": [
+    {
+     "t": "Workers reach the turbines by boat or ____.",
+     "a": [
+      "helicopter"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sa",
+   "p": 1,
+   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "items": [
+    {
+     "t": "How many turbines does the largest offshore wind farm have?",
+     "a": [
+      "165",
+      "one hundred and sixty-five",
+      "165 turbines"
+     ]
+    },
+    {
+     "t": "How long did construction take?",
+     "a": [
+      "four years",
+      "4 years"
+     ]
+    },
+    {
+     "t": "In which year did the first commercial floating wind farm open?",
+     "a": [
+      "2017"
+     ]
+    },
+    {
+     "t": "By how much have costs fallen in ten years?",
+     "a": [
+      "60 per cent",
+      "60%",
+      "sixty per cent",
+      "60 percent",
+      "sixty percent"
+     ]
+    }
+   ]
+  }
+ ]
 },
 writing: {
   task1: {

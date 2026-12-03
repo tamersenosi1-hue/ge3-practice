@@ -31,8 +31,8 @@
         else if (g.type === 'mcq') { qs.push({ q: it.t, o: it.o, a: 'ABCD'.indexOf(it.a), T: 25 }); }
       });
     });
-    A.push({ n: 8 + ei, group: 'rw', cat: 'Reading quizzes', icon: '📖', title: 'Reading: ' + e.title, blurb: 'Exam ' + e.n + ' passage "' + r.title + '": ' + qs.length + ' questions like the exam (headings, True/False/Not given, multiple choice).', ordered: true, T: 25,
-      passage: '<b>' + r.title + '</b>' + r.paras.map(function (p, i) { return '<p><b>' + String.fromCharCode(65 + i) + '</b> ' + p + '</p>'; }).join(''), qs: qs });
+    A.push({ n: 8 + ei, group: 'rw', cat: 'Reading quizzes', icon: '📖', title: 'Reading: ' + e.title, blurb: 'Exam ' + e.n + ' passage "' + r.title + '": ' + qs.length + ' questions like the exam (headings, True/False/Not given, multiple choice) from two passages, as in the exam.', ordered: true, T: 25,
+      passage: (r.passages || [{ title: r.title, paras: r.paras, lettered: true }]).map(function (ps, si) { return '<b>Reading Section ' + (si + 1) + ': ' + ps.title + '</b>' + ps.paras.map(function (p, i) { return '<p>' + (ps.lettered ? '<b>' + String.fromCharCode(65 + i) + '</b> ' : '') + p + '</p>'; }).join(''); }).join('<hr>'), qs: qs });
 
     /* ---- graph quiz from exam ---- */
     var c = e.writing.task1.chart, S = c.series, L = c.labels, gq = [], u = c.unit || '', last = L.length - 1, timey = /^\d{4}/.test(L[0]);

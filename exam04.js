@@ -1,43 +1,265 @@
 (window.EXAMS = window.EXAMS || []).push({
 n: 4, title: 'The Environment and Plastic',
 reading: {
-  title: 'The Plastic Problem',
-  paras: [
-    'Plastic is cheap, light and strong, which is why it is used in everything from bottles to car parts. Production has grown enormously since the 1950s. The problem is that most plastic does not break down naturally; a single bottle can remain in the environment for hundreds of years. Much of it ends up in rivers and finally in the sea.',
-    'Marine animals suffer greatly. Turtles often mistake plastic bags for jellyfish and eat them, and seabirds feed pieces of plastic to their chicks. Over time, large items break into tiny pieces called microplastics, which are found in drinking water, in fish and even in the air. Scientists are still studying what effect these particles have on human health.',
-    'Governments and companies are responding. Many countries have banned or taxed single-use plastic bags, and several supermarkets now sell loose fruit rather than wrapped packs. Some companies are developing packaging made from seaweed or plants that decomposes within months. However, these alternatives are still more expensive than plastic, which limits their use.',
-    'Individuals can also make a difference. Carrying a reusable water bottle and shopping bag avoids dozens of items a year. Recycling helps, but only if materials are cleaned and sorted correctly; dirty plastic is often rejected. Community beach clean-ups show young people how much waste there is and encourage them to change their habits.'
-  ],
-  headings: ['What people can do themselves', 'Plastic\'s rise and its lasting nature', 'Harm done to wildlife and possibly to us', 'Official and business solutions', 'Why metal is better than plastic', 'The future of space travel'],
-  sections: [
-    { type: 'mh', instr: 'Choose the correct heading for each paragraph from the list of headings. Write the number 1–6.', items: [
-      { label: 'Paragraph A', a: 2 }, { label: 'Paragraph B', a: 3 }, { label: 'Paragraph C', a: 4 }, { label: 'Paragraph D', a: 1 }] },
-    { type: 'tfng', instr: 'Do the following statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.', items: [
-      { t: 'Plastic production has grown a great deal since the 1950s.', a: 'T' },
-      { t: 'A plastic bottle disappears from the environment within a year.', a: 'F' },
-      { t: 'Turtles sometimes eat plastic bags.', a: 'T' },
-      { t: 'Microplastics have been proved to cause serious illness in humans.', a: 'NG' },
-      { t: 'Several supermarkets now sell loose fruit.', a: 'T' },
-      { t: 'Packaging made from plants is cheaper than plastic.', a: 'F' }] },
-    { type: 'fill', instr: 'Complete the sentences. Write ONE WORD ONLY from the passage.', items: [
-      { t: 'Plastic is cheap, light and ____.', a: ['strong'] },
-      { t: 'Much plastic ends up in rivers and finally in the ____.', a: ['sea'] },
-      { t: 'Seabirds feed pieces of plastic to their ____.', a: ['chicks'] },
-      { t: 'Microplastics are found in drinking water, in fish and even in the ____.', a: ['air'] },
-      { t: 'Packaging made from seaweed can decompose within ____.', a: ['months'] }] },
-    { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-      { t: 'Why is plastic used so widely?', o: ['It is rare', 'It is cheap, light and strong', 'It is very old'], a: 'B' },
-      { t: 'Why do turtles eat plastic bags?', o: ['They mistake them for jellyfish', 'They are very hungry', 'Fishermen feed them'], a: 'A' },
-      { t: 'Why is the use of plant-based packaging limited?', o: ['It is banned', 'Nobody wants it', 'It costs more than plastic'], a: 'C' },
-      { t: 'When does recycling help?', o: ['Always', 'When materials are cleaned and sorted', 'Only in large cities'], a: 'B' },
-      { t: 'What do beach clean-ups show young people?', o: ['How much waste there is', 'How to earn money', 'Which beaches to close'], a: 'A' }] },
-    { type: 'sa', instr: 'Answer the questions. Write NO MORE THAN THREE WORDS from the passage.', items: [
-      { t: 'What have many countries banned or taxed?', a: ['single-use plastic bags', 'single-use plastic bags.', 'plastic bags'] },
-      { t: 'How long can a single bottle remain in the environment?', a: ['hundreds of years'] },
-      { t: 'What are tiny pieces of plastic called?', a: ['microplastics'] },
-      { t: 'What kind of plastic is often rejected for recycling?', a: ['dirty plastic'] },
-      { t: 'What does carrying a reusable bottle and bag avoid?', a: ['dozens of items'] }] }
-  ]
+ "title": "The Plastic Problem",
+ "paras": [
+  "Plastic is cheap, light and strong, which is why it is used in everything from bottles to car parts. Production has grown enormously since the 1950s. The problem is that most plastic does not break down naturally; a single bottle can remain in the environment for hundreds of years. Much of it ends up in rivers and finally in the sea.",
+  "Marine animals suffer greatly. Turtles often mistake plastic bags for jellyfish and eat them, and seabirds feed pieces of plastic to their chicks. Over time, large items break into tiny pieces called microplastics, which are found in drinking water, in fish and even in the air. Scientists are still studying what effect these particles have on human health.",
+  "Governments and companies are responding. Many countries have banned or taxed single-use plastic bags, and several supermarkets now sell loose fruit rather than wrapped packs. Some companies are developing packaging made from seaweed or plants that decomposes within months. However, these alternatives are still more expensive than plastic, which limits their use.",
+  "Individuals can also make a difference. Carrying a reusable water bottle and shopping bag avoids dozens of items a year. Recycling helps, but only if materials are cleaned and sorted correctly; dirty plastic is often rejected. Community beach clean-ups show young people how much waste there is and encourage them to change their habits.",
+  "Researchers are also developing new materials. Some companies now make packaging from seaweed, which can be eaten or dissolved in water, and others are testing plastics that break down in a few weeks instead of centuries."
+ ],
+ "headings": [
+  "What people can do themselves",
+  "New inventions that may help",
+  "Official and business solutions",
+  "Harm done to wildlife and possibly to us",
+  "Plastic's rise and its lasting nature"
+ ],
+ "passages": [
+  {
+   "title": "The Plastic Problem",
+   "paras": [
+    "Plastic is cheap, light and strong, which is why it is used in everything from bottles to car parts. Production has grown enormously since the 1950s. The problem is that most plastic does not break down naturally; a single bottle can remain in the environment for hundreds of years. Much of it ends up in rivers and finally in the sea.",
+    "Marine animals suffer greatly. Turtles often mistake plastic bags for jellyfish and eat them, and seabirds feed pieces of plastic to their chicks. Over time, large items break into tiny pieces called microplastics, which are found in drinking water, in fish and even in the air. Scientists are still studying what effect these particles have on human health.",
+    "Governments and companies are responding. Many countries have banned or taxed single-use plastic bags, and several supermarkets now sell loose fruit rather than wrapped packs. Some companies are developing packaging made from seaweed or plants that decomposes within months. However, these alternatives are still more expensive than plastic, which limits their use.",
+    "Individuals can also make a difference. Carrying a reusable water bottle and shopping bag avoids dozens of items a year. Recycling helps, but only if materials are cleaned and sorted correctly; dirty plastic is often rejected. Community beach clean-ups show young people how much waste there is and encourage them to change their habits.",
+    "Researchers are also developing new materials. Some companies now make packaging from seaweed, which can be eaten or dissolved in water, and others are testing plastics that break down in a few weeks instead of centuries."
+   ],
+   "lettered": true,
+   "headings": [
+    "What people can do themselves",
+    "New inventions that may help",
+    "Official and business solutions",
+    "Harm done to wildlife and possibly to us",
+    "Plastic's rise and its lasting nature"
+   ]
+  },
+  {
+   "title": "A Town Without Plastic Bags",
+   "paras": [
+    "The coastal town of Marlow, population 14,000, was once famous for its beaches. By 2015, however, volunteers were collecting over two tonnes of plastic from the shore every month, and most of it came from supermarket bags and packaging.",
+    "A local teacher, David Okoro, started a campaign called \"Bring Your Own\". He asked shops to charge for plastic bags and to give discounts to customers who brought their own. At first only three shops joined, but after a year the number reached forty.",
+    "The council then passed a law in 2017 which banned free plastic bags in the whole town. Shops that broke the rule paid a fine of 200 pounds. Within six months, the use of plastic bags fell by 90 per cent.",
+    "The ban was not without problems. Some customers complained that paper bags tore easily, and shop owners said that they cost three times as much. Many people also bought cheap \"reusable\" plastic bags and used them only once, which created a new kind of waste.",
+    "The council responded by supporting a project to make strong cotton bags, produced by unemployed local residents. The bags are sold at cost price, and the project has created fifteen jobs.",
+    "Today the amount of plastic collected on Marlow's beaches has fallen by more than half. Other towns have asked the council for advice, and Mr Okoro now travels around the country to talk about the scheme."
+   ],
+   "lettered": false
+  }
+ ],
+ "sections": [
+  {
+   "type": "mh",
+   "p": 0,
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "example": {
+    "label": "Paragraph E",
+    "a": 2
+   },
+   "items": [
+    {
+     "label": "Paragraph A",
+     "a": 5
+    },
+    {
+     "label": "Paragraph B",
+     "a": 4
+    },
+    {
+     "label": "Paragraph C",
+     "a": 3
+    },
+    {
+     "label": "Paragraph D",
+     "a": 1
+    }
+   ]
+  },
+  {
+   "type": "tfng",
+   "p": 0,
+   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "items": [
+    {
+     "t": "Plastic production has grown a great deal since the 1950s.",
+     "a": "T"
+    },
+    {
+     "t": "A plastic bottle disappears from the environment within a year.",
+     "a": "F"
+    },
+    {
+     "t": "Turtles sometimes eat plastic bags.",
+     "a": "T"
+    },
+    {
+     "t": "Microplastics have been proved to cause serious illness in humans.",
+     "a": "NG"
+    },
+    {
+     "t": "Several supermarkets now sell loose fruit.",
+     "a": "T"
+    },
+    {
+     "t": "Packaging made from plants is cheaper than plastic.",
+     "a": "F"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 0,
+   "box": [
+    "air",
+    "chicks",
+    "months",
+    "packaging",
+    "sea",
+    "strong",
+    "turtles"
+   ],
+   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "items": [
+    {
+     "t": "Plastic is cheap, light and ____.",
+     "a": [
+      "strong"
+     ]
+    },
+    {
+     "t": "Much plastic ends up in rivers and finally in the ____.",
+     "a": [
+      "sea"
+     ]
+    },
+    {
+     "t": "Seabirds feed pieces of plastic to their ____.",
+     "a": [
+      "chicks"
+     ]
+    },
+    {
+     "t": "Microplastics are found in drinking water, in fish and even in the ____.",
+     "a": [
+      "air"
+     ]
+    },
+    {
+     "t": "Packaging made from seaweed can decompose within ____.",
+     "a": [
+      "months"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "mcq",
+   "p": 1,
+   "instr": "Choose the correct letter, A, B or C.",
+   "items": [
+    {
+     "t": "Where did most of the plastic on the shore come from?",
+     "o": [
+      "Fishing boats",
+      "Supermarket bags and packaging",
+      "Tourists"
+     ],
+     "a": "B"
+    },
+    {
+     "t": "What did David Okoro ask shops to do?",
+     "o": [
+      "Stop selling plastic completely",
+      "Sell cotton bags only",
+      "Charge for bags and reward customers who brought their own"
+     ],
+     "a": "C"
+    },
+    {
+     "t": "What happened in 2017?",
+     "o": [
+      "The council banned free plastic bags",
+      "The shops closed for a year",
+      "A new beach opened"
+     ],
+     "a": "A"
+    },
+    {
+     "t": "What was one problem with paper bags?",
+     "o": [
+      "They were too heavy",
+      "They tore easily",
+      "They had ugly colours"
+     ],
+     "a": "B"
+    },
+    {
+     "t": "How is the cotton bag project helping the town?",
+     "o": [
+      "It has lowered taxes",
+      "It has cleaned the sea",
+      "It has created jobs"
+     ],
+     "a": "C"
+    }
+   ]
+  },
+  {
+   "type": "fill",
+   "p": 1,
+   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "items": [
+    {
+     "t": "Many people used their cheap \"reusable\" plastic bags only ____.",
+     "a": [
+      "once"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sa",
+   "p": 1,
+   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "items": [
+    {
+     "t": "How many shops had joined the campaign after a year?",
+     "a": [
+      "forty",
+      "40"
+     ]
+    },
+    {
+     "t": "How much was the fine for shops that broke the rule?",
+     "a": [
+      "200 pounds",
+      "£200",
+      "two hundred pounds",
+      "200 pound",
+      "£ 200"
+     ]
+    },
+    {
+     "t": "By how much did the use of plastic bags fall within six months?",
+     "a": [
+      "90 per cent",
+      "90%",
+      "ninety per cent",
+      "90 percent",
+      "ninety percent"
+     ]
+    },
+    {
+     "t": "How many jobs has the cotton bag project created?",
+     "a": [
+      "fifteen",
+      "15"
+     ]
+    }
+   ]
+  }
+ ]
 },
 writing: {
   task1: {

@@ -267,6 +267,7 @@
   function lpanelPaint() {
     var q = S && S.seq, el = $('#lps'); if (!q || !el) { return; }
     el.innerHTML = '<b>' + E(q.msg) + '</b>' + (q.sub ? '<span>' + E(q.sub) + '</span>' : '') + (q.go ? '<button class="btn small" id="lgo">' + E(q.goLabel) + '</button>' : '');
+    if (q.only !== null && q.only !== undefined && !$('#lstop')) { var sb = document.createElement('button'); sb.className = 'btn small'; sb.id = 'lstop'; sb.textContent = '■ Stop and choose another section'; sb.onclick = function () { stopOne(''); }; el.appendChild(sb); }
     var gb = $('#lgo'); if (gb) { gb.onclick = function () { var f = q.go; q.go = null; if (f) { f(); } }; }
     var c = $('#lpc'); if (c) { c.textContent = q.big || ''; }
   }
@@ -274,17 +275,21 @@
     var el = $('#lpanel'); if (!el) { return; }
     var q = S.seq;
     if (!q) {
-      el.innerHTML = '<h3>Listening instructions</h3><ul><li>You will hear ' + S.ex.listening.sections.length + ' recordings. Each recording is played <b>twice</b>.</li><li>Before each recording you have <b>' + PREVIEW + ' seconds</b> to read the questions.</li><li>You cannot pause or replay the recordings.</li><li>At the end you have <b>6 minutes</b> to check your answers.</li><li>Use headphones and check your volume now.</li></ul><button class="btn primary" id="lstart">▶ Start the listening test</button>';
-      $('#lstart').onclick = startSeq; return;
+      el.innerHTML = '<h3>Listening instructions</h3><ul><li>You will hear ' + S.ex.listening.sections.length + ' recordings. Each recording is played <b>twice</b>.</li><li>Before each recording you have <b>' + PREVIEW + ' seconds</b> to read the questions.</li><li>You cannot pause or replay the recordings.</li><li>At the end you have <b>6 minutes</b> to check your answers.</li><li>Use headphones and check your volume now.</li></ul>' + (S.lnote ? '<p class="lnote">' + E(S.lnote) + '</p>' : '') + '<button class="btn primary" id="lstart">▶ Start the full listening test</button><div class="lone"><span>Or practise one section on its own:</span>' + S.ex.listening.sections.map(function (x, i) { return '<button class="btn" data-one="' + i + '">▶ Section ' + (i + 1) + ' only</button>'; }).join('') + '</div>';
+      $('#lstart').onclick = function () { S.lnote = ''; startSeq(); };
+      $$('[data-one]').forEach(function (bt) { bt.onclick = function () { S.lnote = ''; startSeq(+bt.getAttribute('data-one')); }; });
+      return;
     }
     el.innerHTML = '<div class="lp-row"><span class="dot' + (q.playing ? ' on' : '') + '" id="ldot"></span><div id="lps"></div><div class="lp-c" id="lpc"></div></div>';
     lpanelPaint();
   }
-  function startSeq() {
-    S.seq = { si: 0, run: true, msg: '', big: '', sub: '' };
+  function startSeq(only) {
+    var one = typeof only === 'number';
+    S.seq = { si: one ? only : 0, run: true, msg: '', big: '', sub: '', only: one ? only : null };
     S.aud = new Audio(SILENT); try { S.aud.play(); } catch (e) { /* ignore */ }
-    lpanelRender(); runSection(0);
+    lpanelRender(); runSection(one ? only : 0);
   }
+  function stopOne(note) { stopAudio(); S.seq = null; S.lnote = note || ''; $$('.qgroup').forEach(function (x) { x.classList.remove('lp-on'); }); lpanelRender(); }
   function countdown(sec, goLabel, done) {
     var q = S.seq, end = Date.now() + sec * 1000;
     clearInterval(q.iv);
@@ -320,6 +325,7 @@
       q.playing = false; d = $('#ldot'); if (d) { d.classList.remove('on'); }
       if (!q.run) { return; }
       if (n === 1) { lset('Now listen again.', '', 'The recording will play a second time.'); after(GAP2, '▶ Play the second time now', function () { playTwice(si, 2); }); }
+      else if (q.only !== null && q.only !== undefined) { stopOne('End of Section ' + (si + 1) + '. Play it again or choose another section.'); }
       else if (si + 1 < S.ex.listening.sections.length) { lset('End of Section ' + (si + 1) + '.', '', 'The next section starts shortly.'); after(3, '', function () { runSection(si + 1); }); }
       else { endSeq(); }
     });

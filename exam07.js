@@ -275,7 +275,7 @@ listening: { sections: [
  {
   "intro": "You will hear a radio interview with a sports coach, Rachel Moore, about youth sport.",
   "audio": "audio/e07s1.mp3",
-  "dur": 106,
+  "dur": 128,
   "script": [
    {
     "w": "Host",
@@ -429,7 +429,7 @@ listening: { sections: [
  {
   "intro": "You will hear a man, Sam, booking a court at a sports centre.",
   "audio": "audio/e07s2.mp3",
-  "dur": 68,
+  "dur": 73,
   "script": [
    {
     "w": "Clerk",
@@ -543,7 +543,7 @@ listening: { sections: [
  {
   "intro": "You will hear a lecturer talking about the effects of hosting major sporting events.",
   "audio": "audio/e07s3.mp3",
-  "dur": 101,
+  "dur": 94,
   "script": [
    {
     "w": "",

@@ -277,7 +277,7 @@ listening: { sections: [
  {
   "intro": "You will hear a radio interview with Dr Karen Hill about sleep and night-shift workers.",
   "audio": "audio/e03s1.mp3",
-  "dur": 128,
+  "dur": 157,
   "script": [
    {
     "w": "Host",
@@ -553,7 +553,7 @@ listening: { sections: [
  {
   "intro": "You will hear a lecturer talking about why people dream.",
   "audio": "audio/e03s3.mp3",
-  "dur": 113,
+  "dur": 100,
   "script": [
    {
     "w": "",

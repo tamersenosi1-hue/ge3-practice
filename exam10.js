@@ -53,41 +53,373 @@ writing: {
   }
 },
 listening: { sections: [
-  { intro: 'You will hear a teacher booking a school visit to a solar energy centre.',
-    script: [
-      { w: 'Teacher', t: 'Hello. I would like to book a visit to the Solar Energy Centre for my class.' },
-      { w: 'Staff', t: 'Certainly. Which day would you like to come?' },
-      { w: 'Teacher', t: 'Next Wednesday, if possible. I have thirty students, aged fifteen.' },
-      { w: 'Staff', t: 'That is fine. We can start the tour at nine thirty. It lasts ninety minutes.' },
-      { w: 'Teacher', t: 'How much is it per student?' },
-      { w: 'Staff', t: 'It is free for school groups, but you must book in advance.' },
-      { w: 'Teacher', t: 'Is there somewhere to have lunch?' },
-      { w: 'Staff', t: 'Yes, there is a picnic area outside. Your guide will be Mr Khalid, that is K, H, A, L, I, D. He will show the students a model solar house.' },
-      { w: 'Teacher', t: 'Wonderful. Thank you very much.' }],
-    qs: [
-      { type: 'fill', instr: 'Complete the booking form. Write ONE WORD AND/OR A NUMBER.', items: [
-        { t: 'Day of visit: ____', a: ['Wednesday'] },
-        { t: 'Number of students: ____', a: ['30', 'thirty'] },
-        { t: 'Start time: ____ a.m.', a: ['9.30', '9:30', '930', 'nine thirty', 'nine-thirty', 'half past nine'] },
-        { t: 'Guide\'s name: Mr ____', a: ['Khalid'] }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'How long does the tour last?', o: ['60 minutes', '90 minutes', '120 minutes'], a: 'B' },
-        { t: 'How much does it cost?', o: ['Nothing', 'Two riyals per student', 'Twenty riyals per group'], a: 'A' },
-        { t: 'What will the guide show the students?', o: ['A coal power station', 'A wind turbine', 'A model solar house'], a: 'C' }] }] },
-  { intro: 'You will hear a talk about saving energy at home.',
-    script: [
-      { w: '', t: 'You can save energy at home in some simple ways. First, switch off lights when you leave a room, and unplug chargers when you are not using them.' },
-      { w: '', t: 'Second, set your air conditioner to twenty-four degrees. Every degree lower uses more electricity. Close the curtains during the hottest part of the day to keep the house cool.' },
-      { w: '', t: 'Finally, replace old light bulbs with LED bulbs. They use much less energy and last far longer.' }],
-    qs: [
-      { type: 'tfng', instr: 'Choose TRUE, FALSE or NOT GIVEN.', items: [
-        { t: 'Every degree lower on an air conditioner uses more electricity.', a: 'T' },
-        { t: 'Curtains should be open during the hottest part of the day.', a: 'F' },
-        { t: 'Solar panels for homes are cheaper than LED bulbs.', a: 'NG' }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'What temperature does the speaker recommend for the air conditioner?', o: ['20 degrees', '24 degrees', '28 degrees'], a: 'B' },
-        { t: 'Which light bulbs does the speaker recommend?', o: ['LED bulbs', 'Old bulbs', 'Candles'], a: 'A' }] }] }
-]},
+ {
+  "intro": "You will hear a radio interview with an engineer, Dr Collins, about solar energy.",
+  "audio": "audio/e10s1.mp3",
+  "dur": 116,
+  "script": [
+   {
+    "w": "Host",
+    "t": "Today I am talking to Dr Alan Collins, an engineer who works on solar energy. Dr Collins, how popular is solar power now?"
+   },
+   {
+    "w": "Dr",
+    "t": "Very popular. Ten years ago it supplied about two per cent of the world's electricity. Today it is around eight per cent, and it is growing fast."
+   },
+   {
+    "w": "Host",
+    "t": "Why has it grown so quickly?"
+   },
+   {
+    "w": "Dr",
+    "t": "Mainly because of cost. Solar panels are about eighty per cent cheaper than they were ten years ago. Government support helped too, but price is the key reason."
+   },
+   {
+    "w": "Host",
+    "t": "Is solar power suitable for every country?"
+   },
+   {
+    "w": "Dr",
+    "t": "Sunny countries benefit most, of course. But even in cloudy countries panels produce electricity. Germany is a good example."
+   },
+   {
+    "w": "Host",
+    "t": "What is the biggest challenge?"
+   },
+   {
+    "w": "Dr",
+    "t": "Storage. The sun does not shine at night, so we need batteries. Batteries are improving, but they are still expensive, and that is the main limit at the moment."
+   },
+   {
+    "w": "Host",
+    "t": "What happens to old panels?"
+   },
+   {
+    "w": "Dr",
+    "t": "Most are made of glass and aluminium, so they can be recycled. At the moment only a small proportion are recycled, but new factories are opening."
+   },
+   {
+    "w": "Host",
+    "t": "Can ordinary families use solar power?"
+   },
+   {
+    "w": "Dr",
+    "t": "Yes. A typical family can cover more than half of its electricity needs with panels on the roof. The panels usually last about twenty-five years."
+   },
+   {
+    "w": "Host",
+    "t": "And your own research?"
+   },
+   {
+    "w": "Dr",
+    "t": "I am working on panels that are thin and flexible, so they can be put on windows and even on clothes."
+   }
+  ],
+  "qs": [
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, A, B or C.",
+    "items": [
+     {
+      "t": "What percentage of the world's electricity does solar power supply today?",
+      "o": [
+       "Two per cent",
+       "Eight per cent",
+       "Eighty per cent"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "What is the main reason for the growth of solar power?",
+      "o": [
+       "Government support",
+       "Lower cost",
+       "Better weather"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "What is the biggest challenge?",
+      "o": [
+       "Storage",
+       "Recycling",
+       "Space"
+      ],
+      "a": "A"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN TWO WORDS for each answer.",
+    "items": [
+     {
+      "t": "Which country does Dr Collins give as an example of a cloudy country using solar?",
+      "a": [
+       "Germany"
+      ]
+     },
+     {
+      "t": "Besides glass, which metal are old panels mostly made of?",
+      "a": [
+       "aluminium",
+       "aluminum"
+      ]
+     },
+     {
+      "t": "How long do panels usually last? (number of years)",
+      "a": [
+       "25",
+       "twenty-five",
+       "twenty five",
+       "25 years",
+       "twenty-five years"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Solar panels do not produce electricity in cloudy countries.",
+      "a": "F"
+     },
+     {
+      "t": "Most old solar panels are already recycled.",
+      "a": "F"
+     },
+     {
+      "t": "A typical family can cover more than half of its electricity needs with panels.",
+      "a": "T"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a man, Adam, asking about a home energy check.",
+  "audio": "audio/e10s2.mp3",
+  "dur": 79,
+  "script": [
+   {
+    "w": "Clerk",
+    "t": "Green Homes Advice Line, good morning."
+   },
+   {
+    "w": "Adam",
+    "t": "Hello. I would like a home energy check, please."
+   },
+   {
+    "w": "Clerk",
+    "t": "Certainly. An adviser will visit your house and look at how you use energy. Can I take your name?"
+   },
+   {
+    "w": "Adam",
+    "t": "Adam Whitfield. That is W, H, I, T, F, I, E, L, D."
+   },
+   {
+    "w": "Clerk",
+    "t": "Thank you. The visit takes about ninety minutes. The adviser will check windows, heating and insulation."
+   },
+   {
+    "w": "Adam",
+    "t": "How much does it cost?"
+   },
+   {
+    "w": "Clerk",
+    "t": "It is free for households with children, otherwise it is twenty-five pounds."
+   },
+   {
+    "w": "Adam",
+    "t": "We have two children, so that is free. When is the next appointment?"
+   },
+   {
+    "w": "Clerk",
+    "t": "The first available is Thursday the ninth, in the morning."
+   },
+   {
+    "w": "Adam",
+    "t": "Good. Will I get a report?"
+   },
+   {
+    "w": "Clerk",
+    "t": "Yes, within one week. It will include a list of recommended improvements, and an estimate of how much money you could save."
+   },
+   {
+    "w": "Adam",
+    "t": "Do you also offer grants?"
+   },
+   {
+    "w": "Clerk",
+    "t": "Yes, for insulation. Grants can cover up to half of the cost."
+   },
+   {
+    "w": "Adam",
+    "t": "Excellent. Thank you."
+   }
+  ],
+  "qs": [
+   {
+    "type": "fill",
+    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "items": [
+     {
+      "t": "Customer's surname: ____",
+      "a": [
+       "Whitfield"
+      ]
+     },
+     {
+      "t": "Visit takes about ____ minutes",
+      "a": [
+       "90",
+       "ninety"
+      ]
+     },
+     {
+      "t": "Cost for households with children: ____",
+      "a": [
+       "free",
+       "nothing",
+       "£0",
+       "0"
+      ]
+     },
+     {
+      "t": "Appointment: Thursday the ____",
+      "a": [
+       "9",
+       "9th",
+       "ninth",
+       "the ninth",
+       "the 9th"
+      ]
+     },
+     {
+      "t": "Report arrives within one ____",
+      "a": [
+       "week"
+      ]
+     },
+     {
+      "t": "Grants available for ____",
+      "a": [
+       "insulation"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a lecturer talking about the future of energy.",
+  "audio": "audio/e10s3.mp3",
+  "dur": 104,
+  "script": [
+   {
+    "w": "",
+    "t": "Good morning. Today we look at the future of energy. For over a century, the world has relied mainly on coal, oil and gas. These fuels are called fossil fuels, and they are the main cause of climate change."
+   },
+   {
+    "w": "",
+    "t": "Renewable sources, such as wind, solar and hydropower, are growing quickly. Wind power is already the cheapest source of new electricity in many countries. However, renewable energy is not constant, because the wind does not always blow."
+   },
+   {
+    "w": "",
+    "t": "Nuclear energy is another option. It produces large amounts of electricity without carbon dioxide, but it is expensive to build, and the storage of waste remains a problem."
+   },
+   {
+    "w": "",
+    "t": "A newer idea is hydrogen. When hydrogen is burned, the only waste product is water. It could be useful for heavy industry and for ships. Nevertheless, producing hydrogen in a clean way still needs a lot of electricity."
+   },
+   {
+    "w": "",
+    "t": "How can we prepare for the future? First, use energy more efficiently. Second, build more renewable power. Third, improve the electricity grid. Fourth, invest in battery research. And finally, train more engineers, because there is a shortage of skilled workers."
+   },
+   {
+    "w": "",
+    "t": "Thank you for listening. Your essays on this topic are due on Monday."
+   }
+  ],
+  "qs": [
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Fossil fuels are the main cause of climate change.",
+      "a": "T"
+     },
+     {
+      "t": "Nuclear energy produces large amounts of carbon dioxide.",
+      "a": "F"
+     },
+     {
+      "t": "Producing clean hydrogen needs a lot of electricity.",
+      "a": "T"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "items": [
+     {
+      "t": "What is the only waste product when hydrogen is burned?",
+      "a": [
+       "water"
+      ]
+     },
+     {
+      "t": "What does the world have a shortage of? Skilled ____.",
+      "a": [
+       "workers",
+       "engineers"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the advice. Write ONE WORD ONLY for each answer.",
+    "items": [
+     {
+      "t": "Use energy more ____.",
+      "a": [
+       "efficiently"
+      ]
+     },
+     {
+      "t": "Build more ____ power.",
+      "a": [
+       "renewable"
+      ]
+     },
+     {
+      "t": "Improve the electricity ____.",
+      "a": [
+       "grid"
+      ]
+     },
+     {
+      "t": "Invest in ____ research.",
+      "a": [
+       "battery"
+      ]
+     },
+     {
+      "t": "Train more ____.",
+      "a": [
+       "engineers"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+] },
 speaking: {
   part1: ['Do you try to save electricity at home? How?', 'Is it very hot where you live?', 'Do you use a lot of electrical devices every day?', 'Do you think about the environment when you buy things?'],
   part2: { topic: 'Describe a time when you saw or used a form of new technology that is good for the environment.', bullets: ['what it was', 'where you saw or used it', 'how it worked', 'what you thought about it'], end: 'And explain whether you think this technology will be popular in the future.' },

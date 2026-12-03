@@ -53,41 +53,374 @@ writing: {
   }
 },
 listening: { sections: [
-  { intro: 'You will hear a student asking about a mobile phone plan in a shop.',
-    script: [
-      { w: 'Assistant', t: 'Welcome to Connect Mobile. How can I help you?' },
-      { w: 'Customer', t: 'Hello. I want a cheaper plan. I am a student.' },
-      { w: 'Assistant', t: 'Our Student Plus plan is seven riyals per month. It includes twenty gigabytes of data and unlimited calls.' },
-      { w: 'Customer', t: 'Is there a contract?' },
-      { w: 'Assistant', t: 'Yes, for twelve months. But you can cancel with one month\'s notice.' },
-      { w: 'Customer', t: 'What about international calls?' },
-      { w: 'Assistant', t: 'Those cost extra. But messaging apps work on your data, so you can use them for free.' },
-      { w: 'Customer', t: 'Do I need to bring anything?' },
-      { w: 'Assistant', t: 'Please bring your university card and your ID. You can collect your SIM card tomorrow morning after ten.' }],
-    qs: [
-      { type: 'fill', instr: 'Complete the notes. Write ONE WORD AND/OR A NUMBER.', items: [
-        { t: 'Plan name: Student ____', a: ['Plus'] },
-        { t: 'Monthly price: ____ riyals', a: ['7', 'seven'] },
-        { t: 'Data: ____ GB', a: ['20', 'twenty'] },
-        { t: 'Contract length: ____ months', a: ['12', 'twelve'] }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'What is said about international calls?', o: ['They are free', 'They cost extra', 'They are not possible'], a: 'B' },
-        { t: 'What should the customer bring?', o: ['A passport', 'A university card and ID', 'A bank statement'], a: 'B' },
-        { t: 'When can the SIM card be collected?', o: ['Tomorrow morning', 'Tomorrow evening', 'Next week'], a: 'A' }] }] },
-  { intro: 'You will hear a talk about creating safe passwords.',
-    script: [
-      { w: '', t: 'Here is some advice about passwords. First, use at least twelve characters. Do not use your name or your birthday, because these are easy to guess.' },
-      { w: '', t: 'Second, use a different password for every website. Many people use the same password everywhere, which is risky. If one website is hacked, criminals can try the same password on other sites.' },
-      { w: '', t: 'A password manager can store all your passwords safely. Finally, turn on two-step verification, which sends a code to your phone every time you log in.' }],
-    qs: [
-      { type: 'tfng', instr: 'Choose TRUE, FALSE or NOT GIVEN.', items: [
-        { t: 'A password should have at least twelve characters.', a: 'T' },
-        { t: 'It is safe to use your birthday as a password.', a: 'F' },
-        { t: 'Most hackers are teenagers.', a: 'NG' }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'Why is using the same password everywhere risky?', o: ['It is hard to remember', 'If one site is hacked, criminals can try it elsewhere', 'Websites will block you'], a: 'B' },
-        { t: 'What does two-step verification send?', o: ['A code to your phone', 'A letter by post', 'A new password by email'], a: 'A' }] }] }
-]},
+ {
+  "intro": "You will hear two students, Nora and Daniel, discussing social media habits.",
+  "audio": "audio/e09s1.mp3",
+  "dur": 104,
+  "script": [
+   {
+    "w": "Nora",
+    "t": "Daniel, did you finish the survey about social media habits?"
+   },
+   {
+    "w": "Daniel",
+    "t": "Yes, I did it last night. I was surprised by one result. I thought I spent about one hour a day on social media, but my phone says it is nearly three."
+   },
+   {
+    "w": "Nora",
+    "t": "That is common. I checked mine, and it was two and a half hours. Most of it was a video app."
+   },
+   {
+    "w": "Daniel",
+    "t": "Which one do you use most for news?"
+   },
+   {
+    "w": "Nora",
+    "t": "Not the video app. I use a messaging app, where my friends share links. And you?"
+   },
+   {
+    "w": "Daniel",
+    "t": "A news website, honestly. Social media has too many rumours."
+   },
+   {
+    "w": "Nora",
+    "t": "True. My teacher said that false stories travel faster than true ones. She showed us a study from a university in the United States."
+   },
+   {
+    "w": "Daniel",
+    "t": "Really? That is worrying. Is there a way to check?"
+   },
+   {
+    "w": "Nora",
+    "t": "Yes. Look at the date, and see whether the same story appears on a trusted site. Always check the source."
+   },
+   {
+    "w": "Daniel",
+    "t": "Good advice. What about privacy? I never change my settings."
+   },
+   {
+    "w": "Nora",
+    "t": "You should. I made my profile private last month, so only my friends can see my photos."
+   },
+   {
+    "w": "Daniel",
+    "t": "I will do it today. By the way, are you going to delete the app for a week, like the challenge?"
+   },
+   {
+    "w": "Nora",
+    "t": "I tried last term, but I lasted only two days. This time I will turn off notifications instead."
+   },
+   {
+    "w": "Daniel",
+    "t": "That sounds more realistic."
+   }
+  ],
+  "qs": [
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, A, B or C.",
+    "items": [
+     {
+      "t": "How much time does Daniel really spend on social media each day?",
+      "o": [
+       "About one hour",
+       "Nearly three hours",
+       "Two and a half hours"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "Which app does Nora use mostly for news?",
+      "o": [
+       "A video app",
+       "A messaging app",
+       "A news website"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "What does Daniel use for news?",
+      "o": [
+       "A news website",
+       "A messaging app",
+       "Television"
+      ],
+      "a": "A"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "items": [
+     {
+      "t": "What should you check to find out if a story is true?",
+      "a": [
+       "source",
+       "the source",
+       "date"
+      ]
+     },
+     {
+      "t": "What did Nora make private last month?",
+      "a": [
+       "profile",
+       "her profile",
+       "my profile"
+      ]
+     },
+     {
+      "t": "What will Nora turn off this time?",
+      "a": [
+       "notifications",
+       "the notifications"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "A study found that false stories travel faster than true ones.",
+      "a": "T"
+     },
+     {
+      "t": "Daniel has already changed his privacy settings.",
+      "a": "F"
+     },
+     {
+      "t": "Nora managed to delete the app for a week last term.",
+      "a": "F"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a man phoning a company about a social media course.",
+  "audio": "audio/e09s2.mp3",
+  "dur": 82,
+  "script": [
+   {
+    "w": "Clerk",
+    "t": "Digital Skills Academy, good morning."
+   },
+   {
+    "w": "Daniel",
+    "t": "Hello. I am interested in your social media course for small businesses."
+   },
+   {
+    "w": "Clerk",
+    "t": "Certainly. The next course starts on the third of February."
+   },
+   {
+    "w": "Daniel",
+    "t": "How long does it last?"
+   },
+   {
+    "w": "Clerk",
+    "t": "Six weeks, with one evening session each week. Sessions are on Mondays, from six until eight."
+   },
+   {
+    "w": "Daniel",
+    "t": "What will we learn?"
+   },
+   {
+    "w": "Clerk",
+    "t": "How to plan posts, how to write short captions, and how to measure results. In the last week there is a session on advertising."
+   },
+   {
+    "w": "Daniel",
+    "t": "How much is it?"
+   },
+   {
+    "w": "Clerk",
+    "t": "The full price is one hundred and eighty pounds, but if you book before the end of January, it is one hundred and fifty."
+   },
+   {
+    "w": "Daniel",
+    "t": "Does it take place online?"
+   },
+   {
+    "w": "Clerk",
+    "t": "Both. You can come to our office, or join by video link. Most people choose the video link."
+   },
+   {
+    "w": "Daniel",
+    "t": "And who is the tutor?"
+   },
+   {
+    "w": "Clerk",
+    "t": "Ms Alvarez. That is A, L, V, A, R, E, Z. She runs her own marketing company."
+   },
+   {
+    "w": "Daniel",
+    "t": "Great. Please send me the details by email."
+   }
+  ],
+  "qs": [
+   {
+    "type": "fill",
+    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "items": [
+     {
+      "t": "Course starts on ____ February",
+      "a": [
+       "3",
+       "3rd",
+       "third",
+       "the third",
+       "the 3rd"
+      ]
+     },
+     {
+      "t": "Lasts ____ weeks",
+      "a": [
+       "6",
+       "six"
+      ]
+     },
+     {
+      "t": "Sessions on ____ evenings",
+      "a": [
+       "Monday",
+       "Mondays"
+      ]
+     },
+     {
+      "t": "Last week: a session on ____",
+      "a": [
+       "advertising"
+      ]
+     },
+     {
+      "t": "Early booking price: £ ____",
+      "a": [
+       "150",
+       "one hundred and fifty",
+       "one hundred fifty"
+      ]
+     },
+     {
+      "t": "Tutor: Ms ____",
+      "a": [
+       "Alvarez"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a lecturer talking about how social media has changed communication.",
+  "audio": "audio/e09s3.mp3",
+  "dur": 103,
+  "script": [
+   {
+    "w": "",
+    "t": "Good afternoon. Today we will examine how social media has changed the way people communicate. Twenty years ago, most communication was by letter, telephone or face to face. Today, billions of messages are sent every minute."
+   },
+   {
+    "w": "",
+    "t": "One clear benefit is speed. News and ideas can reach a global audience in seconds. Another benefit is connection. People who live in different countries can stay in touch with their families at no cost."
+   },
+   {
+    "w": "",
+    "t": "However, researchers have identified some concerns. First, the brief style of messages can make our writing shorter and less careful. Second, studies suggest that heavy users may feel more lonely, not less, because online contact is not the same as meeting someone in person."
+   },
+   {
+    "w": "",
+    "t": "One experiment asked students to stop using social media for one week. Most reported that they slept better, although many also said that they felt left out of conversations."
+   },
+   {
+    "w": "",
+    "t": "So, how can we use social media wisely? First, set a daily time limit. Second, follow accounts that make you feel positive. Third, avoid using your phone in the hour before bed. Fourth, spend time with friends face to face. And finally, think before you post, because online content can last forever."
+   },
+   {
+    "w": "",
+    "t": "Thank you. Please read chapter six for next week."
+   }
+  ],
+  "qs": [
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Social media allows news to reach a global audience in seconds.",
+      "a": "T"
+     },
+     {
+      "t": "Heavy users may feel more lonely.",
+      "a": "T"
+     },
+     {
+      "t": "Most students in the experiment slept worse without social media.",
+      "a": "F"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "items": [
+     {
+      "t": "What did many students feel they missed during the experiment? They felt left out of ____.",
+      "a": [
+       "conversations",
+       "conversation"
+      ]
+     },
+     {
+      "t": "What can online content do, according to the lecturer? It can last ____.",
+      "a": [
+       "forever"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the advice. Write ONE WORD ONLY for each answer.",
+    "items": [
+     {
+      "t": "Set a daily time ____.",
+      "a": [
+       "limit"
+      ]
+     },
+     {
+      "t": "Follow accounts that make you feel ____.",
+      "a": [
+       "positive"
+      ]
+     },
+     {
+      "t": "Avoid your phone in the hour before ____.",
+      "a": [
+       "bed"
+      ]
+     },
+     {
+      "t": "Spend time with friends face to ____.",
+      "a": [
+       "face"
+      ]
+     },
+     {
+      "t": "____ before you post.",
+      "a": [
+       "think",
+       "Think"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+] },
 speaking: {
   part1: ['How often do you use your phone every day?', 'What apps do you use most? Why?', 'Do you prefer to send messages or to make phone calls?', 'Who do you communicate with most often?'],
   part2: { topic: 'Describe a time when you used technology to contact someone far away.', bullets: ['who you contacted', 'what technology you used', 'what you talked about', 'how you felt afterwards'], end: 'And explain whether it was better than meeting in person.' },

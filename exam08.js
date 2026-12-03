@@ -53,42 +53,381 @@ writing: {
   }
 },
 listening: { sections: [
-  { intro: 'You will hear a tourist asking an information clerk how to get to the Old Fort.',
-    script: [
-      { w: 'Tourist', t: 'Excuse me. How do I get to the Old Fort from here?' },
-      { w: 'Clerk', t: 'You can take bus number twenty-four from outside the station. Get off at the Central Market stop. It is the fourth stop.' },
-      { w: 'Tourist', t: 'And then?' },
-      { w: 'Clerk', t: 'Then walk for five minutes along the river. You cannot miss it.' },
-      { w: 'Tourist', t: 'How much is a ticket?' },
-      { w: 'Clerk', t: 'A single ticket is half a riyal, but a day pass is two riyals, which is cheaper if you plan several trips.' },
-      { w: 'Tourist', t: 'When does the last bus leave?' },
-      { w: 'Clerk', t: 'The buses run from six in the morning until eleven at night.' },
-      { w: 'Tourist', t: 'Is the fort open on Fridays?' },
-      { w: 'Clerk', t: 'Yes, from nine to five. But it is closed on Mondays.' }],
-    qs: [
-      { type: 'fill', instr: 'Complete the notes. Write ONE WORD AND/OR A NUMBER.', items: [
-        { t: 'Take bus number ____', a: ['24', 'twenty-four', 'twenty four'] },
-        { t: 'Get off at the Central ____ stop', a: ['Market'] },
-        { t: 'Day pass costs ____ riyals', a: ['2', 'two'] },
-        { t: 'The fort is closed on ____', a: ['Monday', 'Mondays'] }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'How long is the walk from the bus stop to the fort?', o: ['Five minutes', 'Fifteen minutes', 'Fifty minutes'], a: 'A' },
-        { t: 'When does the last bus leave?', o: ['10 p.m.', '11 p.m.', 'Midnight'], a: 'B' },
-        { t: 'What are the fort\'s opening hours on Fridays?', o: ['9 a.m. to 5 p.m.', '10 a.m. to 4 p.m.', 'It is closed'], a: 'A' }] }] },
-  { intro: 'You will hear a radio announcement about a new tram line.',
-    script: [
-      { w: '', t: 'Good news for commuters. The new tram line will open in March. It will connect the airport with the city centre in just twenty-five minutes.' },
-      { w: '', t: 'There will be twelve stations along the route, and trams will run every ten minutes from early morning until midnight.' },
-      { w: '', t: 'A ticket will cost much less than a taxi. The city hopes the tram will reduce traffic on the main airport road.' }],
-    qs: [
-      { type: 'tfng', instr: 'Choose TRUE, FALSE or NOT GIVEN.', items: [
-        { t: 'The tram will connect the airport with the city centre.', a: 'T' },
-        { t: 'Trams will run every thirty minutes.', a: 'F' },
-        { t: 'The tram will be free for students.', a: 'NG' }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'How many stations will there be?', o: ['Eight', 'Ten', 'Twelve'], a: 'C' },
-        { t: 'How long will the journey from the airport take?', o: ['25 minutes', '35 minutes', '45 minutes'], a: 'A' }] }] }
-]},
+ {
+  "intro": "You will hear a radio interview with a city planner, Priya Shah, about improving public transport.",
+  "audio": "audio/e08s1.mp3",
+  "dur": 101,
+  "script": [
+   {
+    "w": "Host",
+    "t": "This morning I am speaking to city planner Priya Shah about the new transport plan. Priya, what is the main aim?"
+   },
+   {
+    "w": "Priya",
+    "t": "To reduce traffic in the centre. At the moment about sixty thousand cars enter the centre every day, and the roads cannot cope."
+   },
+   {
+    "w": "Host",
+    "t": "What is the first change?"
+   },
+   {
+    "w": "Priya",
+    "t": "A new tram line, which will open in two years. At first we considered buses only, but trams carry more people and produce no local pollution. The line will run from the airport to the university."
+   },
+   {
+    "w": "Host",
+    "t": "Will tickets be expensive?"
+   },
+   {
+    "w": "Priya",
+    "t": "No. A single journey will cost one pound fifty, and children under twelve travel free."
+   },
+   {
+    "w": "Host",
+    "t": "What about cyclists?"
+   },
+   {
+    "w": "Priya",
+    "t": "We will build forty kilometres of new cycle lanes. We are also introducing cycle parking at every tram stop."
+   },
+   {
+    "w": "Host",
+    "t": "Many drivers are worried. What do you say to them?"
+   },
+   {
+    "w": "Priya",
+    "t": "We understand. That is why we are building park-and-ride car parks at the edge of the city. Drivers can leave the car there and take the tram for the last part of the journey."
+   },
+   {
+    "w": "Host",
+    "t": "And will the centre become car-free?"
+   },
+   {
+    "w": "Priya",
+    "t": "Not completely. Delivery vehicles and taxis will still have access, but private cars will be charged a fee at busy times."
+   },
+   {
+    "w": "Host",
+    "t": "When does the work begin?"
+   },
+   {
+    "w": "Priya",
+    "t": "In March. We expect some disruption, so we will publish a weekly update on the council website."
+   }
+  ],
+  "qs": [
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, A, B or C.",
+    "items": [
+     {
+      "t": "How many cars enter the city centre every day?",
+      "o": [
+       "Six thousand",
+       "Sixty thousand",
+       "Six hundred thousand"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "Why did the planners choose trams?",
+      "o": [
+       "They are cheaper than buses",
+       "They carry more people",
+       "They are faster than cars"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "How much will a single journey cost?",
+      "o": [
+       "One pound",
+       "One pound fifty",
+       "Two pounds"
+      ],
+      "a": "B"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "items": [
+     {
+      "t": "Where will the new tram line start?",
+      "a": [
+       "airport",
+       "the airport"
+      ]
+     },
+     {
+      "t": "How many kilometres of new cycle lanes will be built?",
+      "a": [
+       "forty",
+       "40",
+       "forty kilometres",
+       "40 kilometres",
+       "forty km"
+      ]
+     },
+     {
+      "t": "Where will the weekly updates be published?",
+      "a": [
+       "council website",
+       "the council website",
+       "on the council website"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Children under twelve will travel free on the tram.",
+      "a": "T"
+     },
+     {
+      "t": "The city centre will be completely car-free.",
+      "a": "F"
+     },
+     {
+      "t": "The work will begin in March.",
+      "a": "T"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a woman, Mia, asking about an annual bus pass.",
+  "audio": "audio/e08s2.mp3",
+  "dur": 76,
+  "script": [
+   {
+    "w": "Clerk",
+    "t": "City Transport Information, good morning."
+   },
+   {
+    "w": "Mia",
+    "t": "Hello. I would like to find out about an annual bus pass."
+   },
+   {
+    "w": "Clerk",
+    "t": "Certainly. Are you a student?"
+   },
+   {
+    "w": "Mia",
+    "t": "Yes, at the university."
+   },
+   {
+    "w": "Clerk",
+    "t": "Then you are eligible for the student pass. It costs two hundred and ten pounds for the year. The normal price is two hundred and ninety."
+   },
+   {
+    "w": "Mia",
+    "t": "Does it cover all the buses?"
+   },
+   {
+    "w": "Clerk",
+    "t": "All city routes, yes. But not the airport express, which is a separate service."
+   },
+   {
+    "w": "Mia",
+    "t": "How do I apply?"
+   },
+   {
+    "w": "Clerk",
+    "t": "Fill in the form on our website, and attach a passport-sized photograph. You also need to show your student card."
+   },
+   {
+    "w": "Mia",
+    "t": "How long does it take?"
+   },
+   {
+    "w": "Clerk",
+    "t": "The pass arrives within five working days."
+   },
+   {
+    "w": "Mia",
+    "t": "Can I use it at weekends?"
+   },
+   {
+    "w": "Clerk",
+    "t": "Yes, any day of the week. But it is not valid after midnight, because night buses have their own tickets."
+   },
+   {
+    "w": "Mia",
+    "t": "And if I lose it?"
+   },
+   {
+    "w": "Clerk",
+    "t": "There is a replacement fee of fifteen pounds."
+   }
+  ],
+  "qs": [
+   {
+    "type": "fill",
+    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "items": [
+     {
+      "t": "Student pass price: £ ____",
+      "a": [
+       "210",
+       "two hundred and ten",
+       "two hundred ten"
+      ]
+     },
+     {
+      "t": "Not valid on the airport ____",
+      "a": [
+       "express"
+      ]
+     },
+     {
+      "t": "Attach a passport-sized ____",
+      "a": [
+       "photograph",
+       "photo"
+      ]
+     },
+     {
+      "t": "Pass arrives within ____ working days",
+      "a": [
+       "5",
+       "five"
+      ]
+     },
+     {
+      "t": "Not valid after ____",
+      "a": [
+       "midnight"
+      ]
+     },
+     {
+      "t": "Replacement fee: £ ____",
+      "a": [
+       "15",
+       "fifteen"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a lecturer talking about the future of urban transport.",
+  "audio": "audio/e08s3.mp3",
+  "dur": 93,
+  "script": [
+   {
+    "w": "",
+    "t": "Good morning. Today I would like to look at the future of transport in cities. By two thousand and fifty, nearly seventy per cent of the world's population is expected to live in cities, so the pressure on transport will be enormous."
+   },
+   {
+    "w": "",
+    "t": "One development is the electric vehicle. Electric cars produce no exhaust gas, but they do not solve the problem of congestion. A city full of electric cars will still have traffic jams."
+   },
+   {
+    "w": "",
+    "t": "A second idea is shared transport. Several studies show that one shared vehicle can replace up to ten private cars. However, many people still prefer to own a car, because they see it as a symbol of independence."
+   },
+   {
+    "w": "",
+    "t": "A third development is the self-driving car. Companies have tested these vehicles for years, but there are still questions about safety and about who is responsible after an accident."
+   },
+   {
+    "w": "",
+    "t": "What can cities do? First, give priority to walking. Second, make public transport frequent and reliable. Third, charge for parking in busy areas. Fourth, create more green spaces so that streets are pleasant. And finally, use technology to give passengers real-time information."
+   },
+   {
+    "w": "",
+    "t": "Thank you for listening. Next week we will visit the new tram depot."
+   }
+  ],
+  "qs": [
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Electric cars will solve the problem of congestion.",
+      "a": "F"
+     },
+     {
+      "t": "One shared vehicle can replace several private cars.",
+      "a": "T"
+     },
+     {
+      "t": "Self-driving cars have not yet raised any safety questions.",
+      "a": "F"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "items": [
+     {
+      "t": "What percentage of people are expected to live in cities by two thousand and fifty?",
+      "a": [
+       "70",
+       "seventy",
+       "70%",
+       "seventy per cent",
+       "seventy percent",
+       "70 per cent"
+      ]
+     },
+     {
+      "t": "Many people see owning a car as a symbol of what?",
+      "a": [
+       "independence"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the advice for cities. Write ONE WORD ONLY for each answer.",
+    "items": [
+     {
+      "t": "Give priority to ____.",
+      "a": [
+       "walking"
+      ]
+     },
+     {
+      "t": "Make public transport frequent and ____.",
+      "a": [
+       "reliable"
+      ]
+     },
+     {
+      "t": "Charge for ____ in busy areas.",
+      "a": [
+       "parking"
+      ]
+     },
+     {
+      "t": "Create more green ____.",
+      "a": [
+       "spaces"
+      ]
+     },
+     {
+      "t": "Give passengers ____ information.",
+      "a": [
+       "real-time",
+       "realtime"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+] },
 speaking: {
   part1: ['Do you live in a city, a town or a village?', 'How do you usually travel to work or university?', 'What do you like about the place where you live?', 'Is it easy to find a parking space near your home?'],
   part2: { topic: 'Describe a city or town you have visited and liked.', bullets: ['where it is', 'how you travelled there', 'what you saw and did there', 'what the transport was like'], end: 'And explain why you liked it.' },

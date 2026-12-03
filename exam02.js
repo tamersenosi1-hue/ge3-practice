@@ -53,46 +53,379 @@ writing: {
   }
 },
 listening: { sections: [
-  { intro: 'You will hear a student, Omar, phoning the Digital Learning Centre to ask about a workshop.',
-    script: [
-      { w: 'Staff', t: 'Digital Learning Centre, good morning. How can I help?' },
-      { w: 'Omar', t: 'Hello. I would like to join a workshop about using AI tools safely.' },
-      { w: 'Staff', t: 'That is our Digital Skills workshop. It runs every Wednesday for four weeks.' },
-      { w: 'Omar', t: 'What time does it start?' },
-      { w: 'Staff', t: 'It starts at half past two and finishes at four. It is in Room fourteen, on the second floor.' },
-      { w: 'Omar', t: 'Is there a fee?' },
-      { w: 'Staff', t: 'No, it is free for all students, but places are limited to twenty.' },
-      { w: 'Omar', t: 'What should I bring?' },
-      { w: 'Staff', t: 'Please bring your own laptop. We provide the headphones.' },
-      { w: 'Omar', t: 'And will we learn how to check whether information is correct?' },
-      { w: 'Staff', t: 'Yes. In the second week the teacher shows you how to compare AI answers with reliable websites. In the last week there is a short test.' },
-      { w: 'Omar', t: 'Great. Please add my name to the list.' }],
-    qs: [
-      { type: 'fill', instr: 'Complete the notes. Write ONE WORD AND/OR A NUMBER.', items: [
-        { t: 'The workshop is held every ____', a: ['Wednesday'] },
-        { t: 'Room number: ____', a: ['14', 'fourteen'] },
-        { t: 'Maximum number of students: ____', a: ['20', 'twenty'] },
-        { t: 'Students must bring their own ____', a: ['laptop'] }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'What time does the workshop finish?', o: ['3.30', '4.00', '4.30'], a: 'B' },
-        { t: 'How much does the workshop cost?', o: ['Nothing', 'Five riyals', 'Ten riyals'], a: 'A' },
-        { t: 'What happens in the second week?', o: ['A test', 'Students compare AI answers with websites', 'Group presentations'], a: 'B' }] }] },
-  { intro: 'You will hear a lecturer talking about using AI to practise English.',
-    script: [
-      { w: '', t: 'Today we are looking at three ways to use AI to practise English.' },
-      { w: '', t: 'Number one: conversation practice. Many apps let learners talk to a virtual partner at any time, and learners who feel shy often find this less stressful than speaking in class.' },
-      { w: '', t: 'Number two: pronunciation feedback. Some programs show a score for each word, but they sometimes mark regional accents as mistakes, so be careful.' },
-      { w: '', t: 'Number three: vocabulary. A program can create a short story using the words you studied this week.' },
-      { w: '', t: 'However, nothing replaces talking with real people. So use AI as a supplement, not as a replacement for classes and friends.' }],
-    qs: [
-      { type: 'tfng', instr: 'Choose TRUE, FALSE or NOT GIVEN.', items: [
-        { t: 'Shy learners may find a virtual partner less stressful than class.', a: 'T' },
-        { t: 'Pronunciation programs always mark accents correctly.', a: 'F' },
-        { t: 'Most students prefer to study vocabulary at night.', a: 'NG' }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'How many ways does the lecturer describe?', o: ['Two', 'Three', 'Four'], a: 'B' },
-        { t: 'The lecturer says AI should be used as…', o: ['a supplement', 'a replacement', 'a test'], a: 'A' }] }] }
-]},
+ {
+  "intro": "You will hear two university students, Sara and Tom, discussing a project about artificial intelligence.",
+  "audio": "audio/e02s1.mp3",
+  "dur": 121,
+  "script": [
+   {
+    "w": "Sara",
+    "t": "Hi Tom. Have you got a few minutes to plan our project on AI tutors?"
+   },
+   {
+    "w": "Tom",
+    "t": "Sure. Remind me, why did you choose that topic? I thought your teacher suggested it."
+   },
+   {
+    "w": "Sara",
+    "t": "No, she suggested robots in hospitals, but I wanted something different. I used an AI tutor last year to practise my English, and it really helped me, so I wanted to find out what other students think."
+   },
+   {
+    "w": "Tom",
+    "t": "That makes sense. So we need a questionnaire. How many students should we ask? Thirty?"
+   },
+   {
+    "w": "Sara",
+    "t": "Thirty is too few. But eighty would take us weeks. I think fifty is a good number."
+   },
+   {
+    "w": "Tom",
+    "t": "Fine, fifty. My biggest worry is not cheating, which everyone talks about. It is privacy. These tools collect a lot of personal data, and students may not know that."
+   },
+   {
+    "w": "Sara",
+    "t": "Good point. We can include a question about it. Where should we give out the questionnaire? In the cafeteria?"
+   },
+   {
+    "w": "Tom",
+    "t": "It is too noisy there. How about the library? People are quiet and have time."
+   },
+   {
+    "w": "Sara",
+    "t": "Good idea. And we can also send it online, using Google Forms. It is free and easy."
+   },
+   {
+    "w": "Tom",
+    "t": "Perfect. I have already written the first ten questions. Should we show them to someone before we start?"
+   },
+   {
+    "w": "Sara",
+    "t": "Yes, our supervisor said she would check them. Also, I do not think AI tutors will ever replace real teachers, but they can be a useful extra help."
+   },
+   {
+    "w": "Tom",
+    "t": "I agree. When is the presentation?"
+   },
+   {
+    "w": "Sara",
+    "t": "In week eleven. So we have plenty of time, but let us not wait."
+   },
+   {
+    "w": "Tom",
+    "t": "Agreed. I will send you my questions tonight."
+   }
+  ],
+  "qs": [
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, A, B or C.",
+    "items": [
+     {
+      "t": "Why did Sara choose the topic of AI tutors?",
+      "o": [
+       "Her teacher suggested it",
+       "She had found one helpful",
+       "It was the cheapest topic"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "How many students will they ask?",
+      "o": [
+       "Thirty",
+       "Fifty",
+       "Eighty"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "What worries Tom most about AI tools?",
+      "o": [
+       "Cheating",
+       "Privacy of data",
+       "Cost"
+      ],
+      "a": "B"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "items": [
+     {
+      "t": "Where will they give out the questionnaire?",
+      "a": [
+       "library",
+       "the library",
+       "in the library"
+      ]
+     },
+     {
+      "t": "Which online tool will they use?",
+      "a": [
+       "google forms",
+       "google form"
+      ]
+     },
+     {
+      "t": "Who will check their questions?",
+      "a": [
+       "supervisor",
+       "their supervisor",
+       "the supervisor",
+       "our supervisor"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Sara thinks AI tutors will replace teachers.",
+      "a": "F"
+     },
+     {
+      "t": "Tom has written the first ten questions.",
+      "a": "T"
+     },
+     {
+      "t": "The presentation takes place in week ten.",
+      "a": "F"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a student, Omar, phoning a university help desk about a workshop.",
+  "audio": "audio/e02s2.mp3",
+  "dur": 84,
+  "script": [
+   {
+    "w": "Officer",
+    "t": "Student Help Desk, good afternoon."
+   },
+   {
+    "w": "Omar",
+    "t": "Hello. I saw a poster about a workshop on AI tools for students. I would like to book a place."
+   },
+   {
+    "w": "Officer",
+    "t": "Certainly. The workshop is on Tuesday. It was going to be on Wednesday, but it was changed."
+   },
+   {
+    "w": "Omar",
+    "t": "What time does it start?"
+   },
+   {
+    "w": "Officer",
+    "t": "At two o'clock in the afternoon, and it finishes at four."
+   },
+   {
+    "w": "Omar",
+    "t": "And where is it?"
+   },
+   {
+    "w": "Officer",
+    "t": "In room two hundred and four, in the Science Building. Not room two hundred and forty, that is a different building."
+   },
+   {
+    "w": "Omar",
+    "t": "Understood. Is there a limit on numbers?"
+   },
+   {
+    "w": "Officer",
+    "t": "Yes, twenty-five places. We first planned twenty, but we moved to a bigger room. At the moment there are still some places left."
+   },
+   {
+    "w": "Omar",
+    "t": "Do I need to bring anything?"
+   },
+   {
+    "w": "Officer",
+    "t": "Please bring your laptop. We have the software, but you will need to log in with your own account. You do not have to bring paper."
+   },
+   {
+    "w": "Omar",
+    "t": "Great. How do I confirm my booking?"
+   },
+   {
+    "w": "Officer",
+    "t": "Send an email to Ms Kowalski. That is K, O, W, A, L, S, K, I. She will send you a confirmation."
+   },
+   {
+    "w": "Omar",
+    "t": "Thank you very much."
+   }
+  ],
+  "qs": [
+   {
+    "type": "fill",
+    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "items": [
+     {
+      "t": "Day of the workshop: ____",
+      "a": [
+       "Tuesday"
+      ]
+     },
+     {
+      "t": "Finishes at ____ pm",
+      "a": [
+       "4",
+       "four",
+       "4pm",
+       "4 pm",
+       "4:00",
+       "4 o'clock",
+       "four o'clock"
+      ]
+     },
+     {
+      "t": "Room number: ____",
+      "a": [
+       "204",
+       "two hundred and four",
+       "two hundred four"
+      ]
+     },
+     {
+      "t": "Number of places: ____",
+      "a": [
+       "25",
+       "twenty-five",
+       "twenty five"
+      ]
+     },
+     {
+      "t": "Students must bring their ____",
+      "a": [
+       "laptop"
+      ]
+     },
+     {
+      "t": "Send an email to Ms ____",
+      "a": [
+       "Kowalski"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a lecturer talking about automated feedback on student writing.",
+  "audio": "audio/e02s3.mp3",
+  "dur": 102,
+  "script": [
+   {
+    "w": "",
+    "t": "Good morning. Today I would like to talk about how computers give feedback on student writing."
+   },
+   {
+    "w": "",
+    "t": "This idea is older than many people think. Programs that scored essays appeared as early as the nineteen sixties. However, those early programs were very simple. They could count words and check spelling, but they could not judge the quality of ideas."
+   },
+   {
+    "w": "",
+    "t": "Modern tools are much more powerful. They can suggest better words, correct grammar, and even comment on the structure of a paragraph. One recent study found that students who received instant feedback revised their drafts more often than students who waited a week for a teacher's comments."
+   },
+   {
+    "w": "",
+    "t": "Nevertheless, these tools have limits. They are still weak at judging creativity. A surprising or original idea may even be marked as an error. For this reason, the final decision about a grade should always be made by teachers, not by software."
+   },
+   {
+    "w": "",
+    "t": "So how should students use these tools? I have five suggestions. First, treat the tool as a guide, not as a replacement for your own thinking. Second, check every suggestion before you accept it. Third, keep a record of the changes you make, so that you can learn from them. Fourth, discuss difficult points with your classmates. And finally, never submit generated text without editing it yourself."
+   },
+   {
+    "w": "",
+    "t": "Next week we will look at how to give peer feedback. Thank you."
+   }
+  ],
+  "qs": [
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Essay scoring programs were already used in the nineteen sixties.",
+      "a": "T"
+     },
+     {
+      "t": "Early programs could judge the quality of ideas.",
+      "a": "F"
+     },
+     {
+      "t": "Students with instant feedback revised their drafts more often.",
+      "a": "T"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "items": [
+     {
+      "t": "Which quality do modern tools find hard to judge?",
+      "a": [
+       "creativity"
+      ]
+     },
+     {
+      "t": "Who should decide the final grade?",
+      "a": [
+       "teachers",
+       "teacher",
+       "the teacher",
+       "the teachers"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the summary. Write ONE WORD ONLY for each answer.",
+    "items": [
+     {
+      "t": "Treat the tool as a ____ and not a replacement for your thinking.",
+      "a": [
+       "guide"
+      ]
+     },
+     {
+      "t": "____ every suggestion before you accept it.",
+      "a": [
+       "check",
+       "Check"
+      ]
+     },
+     {
+      "t": "Keep a ____ of the changes you make.",
+      "a": [
+       "record"
+      ]
+     },
+     {
+      "t": "Discuss difficult points with your ____.",
+      "a": [
+       "classmates"
+      ]
+     },
+     {
+      "t": "Never submit ____ text without editing it.",
+      "a": [
+       "generated"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+] },
 speaking: {
   part1: ['What do you study, and why did you choose it?', 'How often do you use your phone or computer for study?', 'Do you prefer to study alone or with other people?', 'What was your favourite subject at school?'],
   part2: { topic: 'Describe a piece of technology that you use often.', bullets: ['what it is', 'how often you use it', 'what you use it for', 'how it helps you'], end: 'And explain how your life would be different without it.' },

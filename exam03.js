@@ -53,41 +53,392 @@ writing: {
   }
 },
 listening: { sections: [
-  { intro: 'You will hear a student, Laila, phoning a clinic to make an appointment.',
-    script: [
-      { w: 'Receptionist', t: 'Seaview Clinic, good morning.' },
-      { w: 'Laila', t: 'Hello. I would like to see a doctor, please. For the last month I have been waking up at three in the morning and I cannot get back to sleep.' },
-      { w: 'Receptionist', t: 'I am sorry to hear that. The earliest appointment is on Tuesday at nine forty-five, with Doctor Haddad.' },
-      { w: 'Laila', t: 'Could you spell that name, please?' },
-      { w: 'Receptionist', t: 'Of course. H, A, D, D, A, D.' },
-      { w: 'Laila', t: 'Thank you. How much is the visit?' },
-      { w: 'Receptionist', t: 'It is fifteen riyals for students. Please bring your student card and a list of any medicine you take.' },
-      { w: 'Laila', t: 'Which floor is the clinic on?' },
-      { w: 'Receptionist', t: 'We are on the first floor, just above the pharmacy. Please arrive ten minutes early.' }],
-    qs: [
-      { type: 'fill', instr: 'Complete the notes. Write ONE WORD AND/OR A NUMBER.', items: [
-        { t: 'Doctor\'s surname: ____', a: ['Haddad'] },
-        { t: 'Appointment day: ____', a: ['Tuesday'] },
-        { t: 'Appointment time: ____', a: ['9.45', '9:45', '945', 'nine forty-five', 'nine forty five', '9.45am', '9:45am'] },
-        { t: 'Bring your ____ card', a: ['student'] }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'What is Laila\'s problem?', o: ['She wakes up in the night', 'She has a headache', 'She needs a certificate'], a: 'A' },
-        { t: 'How much does the visit cost for students?', o: ['Five riyals', 'Fifteen riyals', 'Fifty riyals'], a: 'B' },
-        { t: 'Where is the clinic?', o: ['On the first floor', 'On the second floor', 'On the ground floor'], a: 'A' }] }] },
-  { intro: 'You will hear a talk about taking naps.',
-    script: [
-      { w: '', t: 'Napping can be very useful if you do it correctly. A short nap of about twenty minutes improves alertness and helps you concentrate for the rest of the day.' },
-      { w: '', t: 'Longer naps, over an hour, can leave you feeling heavy and sleepy afterwards. The best time to nap is in the early afternoon, between one and three o\'clock. Napping after five can make it harder to sleep at night.' },
-      { w: '', t: 'Find a quiet place, and always set an alarm. Some companies in some countries even provide special nap rooms for their staff.' }],
-    qs: [
-      { type: 'tfng', instr: 'Choose TRUE, FALSE or NOT GIVEN.', items: [
-        { t: 'A twenty-minute nap improves alertness.', a: 'T' },
-        { t: 'Napping after five o\'clock is recommended.', a: 'F' },
-        { t: 'Most office workers take a nap every day.', a: 'NG' }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'When is the best time to nap?', o: ['Early morning', 'Early afternoon', 'Midnight'], a: 'B' },
-        { t: 'What should you always do before a nap?', o: ['Set an alarm', 'Drink coffee', 'Do exercise'], a: 'A' }] }] }
-]},
+ {
+  "intro": "You will hear a radio interview with Dr Karen Hill about sleep and night-shift workers.",
+  "audio": "audio/e03s1.mp3",
+  "dur": 128,
+  "script": [
+   {
+    "w": "Host",
+    "t": "Today we are talking about sleep and night-shift workers with Dr Karen Hill, who has studied this subject for fifteen years. Dr Hill, welcome."
+   },
+   {
+    "w": "Karen",
+    "t": "Thank you. To be accurate, I began my career as a nurse about twenty-five years ago, and I moved into research later."
+   },
+   {
+    "w": "Host",
+    "t": "So what is the biggest problem for people who work at night?"
+   },
+   {
+    "w": "Karen",
+    "t": "Most people assume it is tiredness, and that is certainly an issue. But the more serious problem is that the body clock becomes confused. Eating a large meal at three in the morning, for example, can cause digestion problems later."
+   },
+   {
+    "w": "Host",
+    "t": "What advice do you give?"
+   },
+   {
+    "w": "Karen",
+    "t": "Several things. Firstly, caffeine. Have your coffee early in the shift, but stop four hours before the end. Many people drink it at the very end, which is a mistake, because it stays in the body for a long time."
+   },
+   {
+    "w": "Host",
+    "t": "I see. What about the sleeping place itself?"
+   },
+   {
+    "w": "Karen",
+    "t": "The bedroom must be completely dark. The best investment is a set of blackout curtains. They cost very little and make a big difference."
+   },
+   {
+    "w": "Host",
+    "t": "And on the way home in the morning?"
+   },
+   {
+    "w": "Karen",
+    "t": "Wear sunglasses. Bright morning sunlight tells the brain it is time to wake up, and that makes it harder to fall asleep later."
+   },
+   {
+    "w": "Host",
+    "t": "Is there anything people do that makes things worse?"
+   },
+   {
+    "w": "Karen",
+    "t": "Yes. On their days off, many workers change their sleep times back to a normal day schedule. This confuses the body again. It is better to keep something similar to the working routine."
+   },
+   {
+    "w": "Host",
+    "t": "Do you recommend naps?"
+   },
+   {
+    "w": "Karen",
+    "t": "A short nap of about twenty minutes before the shift starts can really help. But I would not say that night work is always harmful. If it is managed well, many people stay perfectly healthy."
+   },
+   {
+    "w": "Host",
+    "t": "Dr Hill, thank you very much."
+   },
+   {
+    "w": "Karen",
+    "t": "It was a pleasure."
+   }
+  ],
+  "qs": [
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, A, B or C.",
+    "items": [
+     {
+      "t": "How long has Dr Hill studied night-shift work?",
+      "o": [
+       "Five years",
+       "Fifteen years",
+       "Twenty-five years"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "What is the more serious problem for night workers?",
+      "o": [
+       "Tiredness",
+       "A confused body clock",
+       "Loneliness"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "When should night workers stop drinking coffee?",
+      "o": [
+       "Four hours before the end of the shift",
+       "At midnight",
+       "As soon as they arrive home"
+      ],
+      "a": "A"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "items": [
+     {
+      "t": "What should night workers buy for their bedroom?",
+      "a": [
+       "blackout curtains",
+       "blackout curtain"
+      ]
+     },
+     {
+      "t": "What should they wear on the way home?",
+      "a": [
+       "sunglasses",
+       "sun glasses"
+      ]
+     },
+     {
+      "t": "What do many workers change back on their days off?",
+      "a": [
+       "sleep times",
+       "their sleep times",
+       "sleeping times",
+       "sleep schedule",
+       "their sleep schedule",
+       "schedule",
+       "their schedule",
+       "routine",
+       "their routine"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Dr Hill recommends a short nap before the shift.",
+      "a": "T"
+     },
+     {
+      "t": "Night workers should eat a large meal at three in the morning.",
+      "a": "F"
+     },
+     {
+      "t": "Dr Hill says night work is always harmful.",
+      "a": "F"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a woman, Lina, phoning a wellness centre to ask about membership.",
+  "audio": "audio/e03s2.mp3",
+  "dur": 88,
+  "script": [
+   {
+    "w": "Brown",
+    "t": "Greenfield Wellness Centre, how can I help?"
+   },
+   {
+    "w": "Lina",
+    "t": "Hello. I would like some information about becoming a member."
+   },
+   {
+    "w": "Brown",
+    "t": "Of course. We are open from six in the morning on weekdays. At weekends we open at eight."
+   },
+   {
+    "w": "Lina",
+    "t": "Good. What is the monthly fee?"
+   },
+   {
+    "w": "Brown",
+    "t": "The standard price is fifty-five pounds, but there is a special price for students, which is forty-two pounds a month."
+   },
+   {
+    "w": "Lina",
+    "t": "That is very reasonable. Are there any classes included?"
+   },
+   {
+    "w": "Brown",
+    "t": "Yes, all classes are included. On Thursday evenings there is a free yoga class that anyone can join, even non-members."
+   },
+   {
+    "w": "Lina",
+    "t": "And the swimming pool? How big is it?"
+   },
+   {
+    "w": "Brown",
+    "t": "It is twenty-five metres long, with six lanes."
+   },
+   {
+    "w": "Lina",
+    "t": "Is there a joining fee?"
+   },
+   {
+    "w": "Brown",
+    "t": "Normally yes, but we are not charging it for anyone who signs up before the end of March."
+   },
+   {
+    "w": "Lina",
+    "t": "Excellent. Who should I ask for when I come in?"
+   },
+   {
+    "w": "Brown",
+    "t": "Please ask for Mr Pettigrew. That is P, E, T, T, I, G, R, E, W. He deals with new members."
+   },
+   {
+    "w": "Lina",
+    "t": "Thank you. I will come in on Saturday."
+   }
+  ],
+  "qs": [
+   {
+    "type": "fill",
+    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "items": [
+     {
+      "t": "Weekday opening time: ____ am",
+      "a": [
+       "6",
+       "six",
+       "6am",
+       "6 am",
+       "6:00",
+       "six o'clock",
+       "6 o'clock"
+      ]
+     },
+     {
+      "t": "Student monthly fee: £ ____",
+      "a": [
+       "42",
+       "forty-two",
+       "forty two"
+      ]
+     },
+     {
+      "t": "Free yoga class on ____ evenings",
+      "a": [
+       "Thursday",
+       "Thursdays"
+      ]
+     },
+     {
+      "t": "Length of the pool: ____ metres",
+      "a": [
+       "25",
+       "twenty-five",
+       "twenty five"
+      ]
+     },
+     {
+      "t": "No joining fee if you sign up before the end of ____",
+      "a": [
+       "March"
+      ]
+     },
+     {
+      "t": "Ask for Mr ____",
+      "a": [
+       "Pettigrew"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a lecturer talking about why people dream.",
+  "audio": "audio/e03s3.mp3",
+  "dur": 113,
+  "script": [
+   {
+    "w": "",
+    "t": "Good afternoon. Dreams have fascinated people for thousands of years. The ancient Egyptians, for example, believed that dreams were messages from the gods, and priests were trained to explain them."
+   },
+   {
+    "w": "",
+    "t": "Today, scientists agree that most vivid dreams happen during a stage of sleep called REM, which stands for rapid eye movement. During REM sleep, the brain is almost as active as when we are awake. However, the muscles of the body are switched off, which stops us from acting out our dreams."
+   },
+   {
+    "w": "",
+    "t": "There are three main theories about why we dream. The first says that dreams help the brain to organise what we have learnt. The second says that dreams help us to deal with difficult emotions. The third theory claims that dreams are only random electrical noise, with no meaning at all. Most researchers now reject this third idea."
+   },
+   {
+    "w": "",
+    "t": "What do we dream about? The great majority of dreams are visual. Sound is second, while smell and taste are very rare."
+   },
+   {
+    "w": "",
+    "t": "Finally, many of you ask how to remember your dreams. Here is my advice. Keep a notebook beside your bed. Write down your dream as soon as you wake, because memories of dreams fade within minutes. Include as many details as possible, such as colours and sounds. Also note the emotions you felt. And review your notes once a week, to look for patterns."
+   },
+   {
+    "w": "",
+    "t": "That is all for today. Thank you for listening."
+   }
+  ],
+  "qs": [
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "The ancient Egyptians thought dreams were messages from the gods.",
+      "a": "T"
+     },
+     {
+      "t": "The muscles stay active during REM sleep.",
+      "a": "F"
+     },
+     {
+      "t": "Most researchers now accept the random-noise theory.",
+      "a": "F"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "items": [
+     {
+      "t": "During which stage of sleep do most vivid dreams happen?",
+      "a": [
+       "REM",
+       "rem"
+      ]
+     },
+     {
+      "t": "Which sense is most common in dreams?",
+      "a": [
+       "sight",
+       "vision",
+       "visual"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the advice. Write ONE WORD ONLY for each answer.",
+    "items": [
+     {
+      "t": "Keep a ____ beside your bed.",
+      "a": [
+       "notebook"
+      ]
+     },
+     {
+      "t": "Write your dream down as soon as you ____.",
+      "a": [
+       "wake"
+      ]
+     },
+     {
+      "t": "Include as many ____ as possible, such as colours and sounds.",
+      "a": [
+       "details"
+      ]
+     },
+     {
+      "t": "Note the ____ you felt during the dream.",
+      "a": [
+       "emotions",
+       "feelings"
+      ]
+     },
+     {
+      "t": "Review your notes once a ____.",
+      "a": [
+       "week"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+] },
 speaking: {
   part1: ['What time do you usually go to bed and get up?', 'Do you ever feel tired during the day? Why?', 'What do you do to relax after a busy day?', 'Do you like to stay up late or go to bed early?'],
   part2: { topic: 'Describe something you do to stay healthy.', bullets: ['what you do', 'how often you do it', 'who you do it with', 'how it makes you feel'], end: 'And explain why it is important to you.' },

@@ -53,43 +53,379 @@ writing: {
   }
 },
 listening: { sections: [
-  { intro: 'You will hear a student, Ahmed, making an appointment with a university careers service.',
-    script: [
-      { w: 'Receptionist', t: 'Careers Service, good afternoon.' },
-      { w: 'Ahmed', t: 'Hello. I would like to make an appointment with a career adviser, please.' },
-      { w: 'Receptionist', t: 'Certainly. What would you like help with?' },
-      { w: 'Ahmed', t: 'I am in my final year. I want to improve my CV and prepare for interviews.' },
-      { w: 'Receptionist', t: 'Ms Zainab can see you on Monday at eleven o\'clock.' },
-      { w: 'Ahmed', t: 'Eleven is fine. Do I need to bring anything?' },
-      { w: 'Receptionist', t: 'Yes, please bring a copy of your CV and a list of three jobs you are interested in.' },
-      { w: 'Ahmed', t: 'Where is the office?' },
-      { w: 'Receptionist', t: 'It is in Building C, next to the library. The session lasts forty-five minutes, and it is free for all students.' },
-      { w: 'Ahmed', t: 'Thank you very much.' }],
-    qs: [
-      { type: 'fill', instr: 'Complete the notes. Write ONE WORD AND/OR A NUMBER.', items: [
-        { t: 'Adviser: Ms ____', a: ['Zainab'] },
-        { t: 'Day: ____', a: ['Monday'] },
-        { t: 'Time: ____ o\'clock', a: ['11', 'eleven'] },
-        { t: 'Bring a copy of your ____', a: ['CV'] }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'What does Ahmed want help with?', o: ['Finding housing', 'His CV and interviews', 'A visa'], a: 'B' },
-        { t: 'How long is the session?', o: ['45 minutes', '30 minutes', '60 minutes'], a: 'A' },
-        { t: 'Where is the office?', o: ['Building A', 'Building B', 'Building C'], a: 'C' }] }] },
-  { intro: 'You will hear a careers adviser giving tips about job interviews.',
-    script: [
-      { w: '', t: 'Here are four tips for a job interview. First, research the company. Employers like candidates who know what the company does and can explain why they want to work there.' },
-      { w: '', t: 'Second, arrive about ten minutes early. Arriving much earlier than that can look strange, and arriving late looks even worse.' },
-      { w: '', t: 'Third, prepare examples. If you are asked about teamwork, describe a real situation rather than just saying that you like working with others.' },
-      { w: '', t: 'Finally, ask at least one question at the end, for example about training or about the team you will join.' }],
-    qs: [
-      { type: 'tfng', instr: 'Choose TRUE, FALSE or NOT GIVEN.', items: [
-        { t: 'Candidates should research the company before the interview.', a: 'T' },
-        { t: 'The best time to arrive is thirty minutes early.', a: 'F' },
-        { t: 'Most interviews last about two hours.', a: 'NG' }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'What should you do if you are asked about teamwork?', o: ['Describe a real situation', 'Say you prefer to work alone', 'Change the subject'], a: 'A' },
-        { t: 'What should you do at the end of the interview?', o: ['Leave quickly', 'Ask at least one question', 'Offer a gift'], a: 'B' }] }] }
-]},
+ {
+  "intro": "You will hear a student, Lucy, talking to a careers adviser, Mr Grant.",
+  "audio": "audio/e06s1.mp3",
+  "dur": 105,
+  "script": [
+   {
+    "w": "Grant",
+    "t": "Come in, Lucy. How can I help you today?"
+   },
+   {
+    "w": "Lucy",
+    "t": "Hello, Mr Grant. I will graduate soon and I want advice about finding a job."
+   },
+   {
+    "w": "Grant",
+    "t": "Of course. Remind me, you are studying law, aren't you?"
+   },
+   {
+    "w": "Lucy",
+    "t": "No, business. I did think about law once, but I changed my mind in the first year."
+   },
+   {
+    "w": "Grant",
+    "t": "Right. And you did an internship last summer?"
+   },
+   {
+    "w": "Lucy",
+    "t": "Yes. The best part was working in a team. I expected meeting clients to be exciting, but the team work was what I enjoyed most."
+   },
+   {
+    "w": "Grant",
+    "t": "Excellent, employers love that. When do you finish your degree?"
+   },
+   {
+    "w": "Lucy",
+    "t": "In June. I thought it was September, but the final exams are in May."
+   },
+   {
+    "w": "Grant",
+    "t": "Have you applied for any jobs yet?"
+   },
+   {
+    "w": "Lucy",
+    "t": "Two so far, but no replies. I am worried."
+   },
+   {
+    "w": "Grant",
+    "t": "That is normal. Let me give you some advice. Employers say that the skill they want most is communication. Try to show it in your CV. Add your volunteer work too, because it shows you are responsible."
+   },
+   {
+    "w": "Lucy",
+    "t": "How long should the CV be?"
+   },
+   {
+    "w": "Grant",
+    "t": "No more than two pages. Many students write far too much."
+   },
+   {
+    "w": "Lucy",
+    "t": "And what about interviews? I get nervous."
+   },
+   {
+    "w": "Grant",
+    "t": "Practise with a friend. Ask them to ask you difficult questions. It really helps."
+   },
+   {
+    "w": "Lucy",
+    "t": "Is there anything else I should do?"
+   },
+   {
+    "w": "Grant",
+    "t": "Yes, go to the careers fair next Thursday. It is in the sports hall, and more than thirty companies will be there."
+   }
+  ],
+  "qs": [
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, A, B or C.",
+    "items": [
+     {
+      "t": "What is Lucy studying?",
+      "o": [
+       "Law",
+       "Engineering",
+       "Business"
+      ],
+      "a": "C"
+     },
+     {
+      "t": "What did Lucy enjoy most about her internship?",
+      "o": [
+       "Meeting clients",
+       "Working in a team",
+       "Using software"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "When will Lucy finish her degree?",
+      "o": [
+       "June",
+       "September",
+       "December"
+      ],
+      "a": "A"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN TWO WORDS for each answer.",
+    "items": [
+     {
+      "t": "Which skill do employers want most?",
+      "a": [
+       "communication"
+      ]
+     },
+     {
+      "t": "What should Lucy add to her CV?",
+      "a": [
+       "volunteer work",
+       "her volunteer work"
+      ]
+     },
+     {
+      "t": "Where is the careers fair?",
+      "a": [
+       "sports hall",
+       "the sports hall",
+       "in the sports hall"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Lucy has already applied for three jobs.",
+      "a": "F"
+     },
+     {
+      "t": "Mr Grant suggests practising interviews with a friend.",
+      "a": "T"
+     },
+     {
+      "t": "A CV should be longer than two pages.",
+      "a": "F"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a man phoning a company about a job vacancy.",
+  "audio": "audio/e06s2.mp3",
+  "dur": 72,
+  "script": [
+   {
+    "w": "Clerk",
+    "t": "Human Resources, good morning."
+   },
+   {
+    "w": "Caller",
+    "t": "Good morning. I am calling about the customer service assistant job that you advertised."
+   },
+   {
+    "w": "Clerk",
+    "t": "Yes. Applications must be received by the fourteenth of November."
+   },
+   {
+    "w": "Caller",
+    "t": "Is it a full-time position?"
+   },
+   {
+    "w": "Clerk",
+    "t": "No. We first thought of forty hours, but it is now thirty hours a week."
+   },
+   {
+    "w": "Caller",
+    "t": "And what is the pay?"
+   },
+   {
+    "w": "Clerk",
+    "t": "Twelve pounds an hour. It was ten in the advertisement, but that has been corrected."
+   },
+   {
+    "w": "Caller",
+    "t": "When are the interviews?"
+   },
+   {
+    "w": "Clerk",
+    "t": "They will be on a Thursday, which is the twenty-first."
+   },
+   {
+    "w": "Caller",
+    "t": "Is there anything I should bring?"
+   },
+   {
+    "w": "Clerk",
+    "t": "Please bring your passport, so that we can check your right to work. You do not need to bring copies of your certificates."
+   },
+   {
+    "w": "Caller",
+    "t": "Who should I send my application to?"
+   },
+   {
+    "w": "Clerk",
+    "t": "To Ms Rahman. That is R, A, H, M, A, N."
+   },
+   {
+    "w": "Caller",
+    "t": "Thank you very much."
+   }
+  ],
+  "qs": [
+   {
+    "type": "fill",
+    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "items": [
+     {
+      "t": "Closing date: 14th ____",
+      "a": [
+       "November"
+      ]
+     },
+     {
+      "t": "Hours per week: ____",
+      "a": [
+       "30",
+       "thirty"
+      ]
+     },
+     {
+      "t": "Pay per hour: £ ____",
+      "a": [
+       "12",
+       "twelve"
+      ]
+     },
+     {
+      "t": "Interviews on ____",
+      "a": [
+       "Thursday",
+       "a Thursday"
+      ]
+     },
+     {
+      "t": "Bring your ____",
+      "a": [
+       "passport"
+      ]
+     },
+     {
+      "t": "Send your application to Ms ____",
+      "a": [
+       "Rahman"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a lecturer talking about working from home.",
+  "audio": "audio/e06s3.mp3",
+  "dur": 87,
+  "script": [
+   {
+    "w": "",
+    "t": "Good afternoon. Today's topic is remote working. Before two thousand and twenty, only a small minority of employees worked from home. Since then, the number has increased dramatically, and many companies have kept the new system."
+   },
+   {
+    "w": "",
+    "t": "What do employees want? In a recent survey, most people did not want to work from home every day. They preferred a mixture of home and office. What they miss most when working remotely is contact with their colleagues."
+   },
+   {
+    "w": "",
+    "t": "Many managers were afraid that productivity would fall. In fact, most reported that productivity was similar, and in some cases higher. However, managers also noticed that new employees found it harder to learn from others."
+   },
+   {
+    "w": "",
+    "t": "Some companies now help staff by providing an allowance for furniture, so that they can create a comfortable home office."
+   },
+   {
+    "w": "",
+    "t": "If you work from home, here are my tips. Keep regular hours, and do not work all day and night. Have a dedicated workspace, if possible in a separate room. Take short breaks every hour. Stay in contact with colleagues by phone or video. And finally, switch off your laptop at the end of the day."
+   },
+   {
+    "w": "",
+    "t": "That is all for today. Thank you."
+   }
+  ],
+  "qs": [
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Working from home became much more common after two thousand and twenty.",
+      "a": "T"
+     },
+     {
+      "t": "Most employees wanted to work from home every day.",
+      "a": "F"
+     },
+     {
+      "t": "Most managers reported that productivity fell.",
+      "a": "F"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "items": [
+     {
+      "t": "What do remote workers miss most?",
+      "a": [
+       "contact",
+       "interaction",
+       "colleagues"
+      ]
+     },
+     {
+      "t": "Some companies give an allowance for what?",
+      "a": [
+       "furniture"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the tips. Write ONE WORD ONLY for each answer.",
+    "items": [
+     {
+      "t": "Keep regular ____.",
+      "a": [
+       "hours"
+      ]
+     },
+     {
+      "t": "Have a dedicated ____.",
+      "a": [
+       "workspace"
+      ]
+     },
+     {
+      "t": "Take short ____ every hour.",
+      "a": [
+       "breaks"
+      ]
+     },
+     {
+      "t": "Stay in ____ with colleagues.",
+      "a": [
+       "contact"
+      ]
+     },
+     {
+      "t": "Switch off your ____ at the end of the day.",
+      "a": [
+       "laptop"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+] },
 speaking: {
   part1: ['Do you work or study at the moment?', 'What do you like most about your job or your studies?', 'What job would you like to have in the future?', 'Did you have a part-time job when you were younger?'],
   part2: { topic: 'Describe a job that you would like to do in the future.', bullets: ['what the job is', 'what you would need to study or learn', 'what you would do every day', 'why it interests you'], end: 'And explain how you think this job might change in the future.' },

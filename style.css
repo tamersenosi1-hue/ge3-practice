@@ -401,3 +401,4 @@ mark.hl{background:var(--e-hl);color:var(--e-hl-ink);cursor:pointer;padding:0}
 .qgroup.lp-on{outline:3px solid #0d6b6e;outline-offset:4px;border-radius:8px}
 [data-contrast=wob] .lpanel{background:#000;color:#fff;border-color:#fff}[data-contrast=yob] .lpanel{background:#000;color:#ff0;border-color:#ff0}
 .single .qgroup{scroll-margin-top:110px}
+.lpanel .btn.small{margin-top:8px;padding:7px 14px;font-size:.9rem;align-self:flex-start}

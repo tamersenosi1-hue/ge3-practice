@@ -53,42 +53,382 @@ writing: {
   }
 },
 listening: { sections: [
-  { intro: 'You will hear a student asking about joining a sports club.',
-    script: [
-      { w: 'Manager', t: 'Good morning, Sunrise Sports Club.' },
-      { w: 'Student', t: 'Hello. I would like to join your swimming group for beginners.' },
-      { w: 'Manager', t: 'Of course. Our beginners group trains every Tuesday and Thursday at six in the evening.' },
-      { w: 'Student', t: 'How much is the membership?' },
-      { w: 'Manager', t: 'It is twelve riyals a month for students. That includes the pool and the changing rooms.' },
-      { w: 'Student', t: 'Do I need to bring anything?' },
-      { w: 'Manager', t: 'Yes, please bring a towel and a swimming cap. We do not provide caps.' },
-      { w: 'Student', t: 'And where is the club?' },
-      { w: 'Manager', t: 'It is behind the main stadium, opposite the bus station. The first lesson is free, so you can try before you pay.' },
-      { w: 'Student', t: 'That is very helpful. Thank you.' }],
-    qs: [
-      { type: 'fill', instr: 'Complete the notes. Write ONE WORD AND/OR A NUMBER.', items: [
-        { t: 'Sport: ____ for beginners', a: ['swimming'] },
-        { t: 'Training days: Tuesday and ____', a: ['Thursday'] },
-        { t: 'Membership for students: ____ riyals a month', a: ['12', 'twelve'] },
-        { t: 'Bring a towel and a swimming ____', a: ['cap'] }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'What time do the lessons start?', o: ['5 p.m.', '6 p.m.', '7 p.m.'], a: 'B' },
-        { t: 'Where is the club?', o: ['Behind the main stadium', 'Next to the hospital', 'Beside the library'], a: 'A' },
-        { t: 'What is free?', o: ['The membership', 'The towel', 'The first lesson'], a: 'C' }] }] },
-  { intro: 'You will hear a coach giving advice to people who want to start running.',
-    script: [
-      { w: '', t: 'Many people want to start running but give up after a week, so let me give you three tips. First, begin slowly. Run for one minute and walk for two, and repeat this ten times. Add a little more running each week.' },
-      { w: '', t: 'Second, buy good shoes. They do not have to be expensive, but they must fit well, because the wrong shoes cause injuries.' },
-      { w: '', t: 'Third, find a partner. People who run with a friend are more likely to keep going, and it is also safer in the early morning or the evening. Most beginners can run thirty minutes without stopping after about two months.' }],
-    qs: [
-      { type: 'tfng', instr: 'Choose TRUE, FALSE or NOT GIVEN.', items: [
-        { t: 'The coach suggests beginners should start by running for long periods.', a: 'F' },
-        { t: 'Running shoes need to be expensive.', a: 'F' },
-        { t: 'Running in a group is more fun than running alone.', a: 'NG' }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'Why should you find a running partner?', o: ['It makes people more likely to continue', 'It makes you faster', 'It is cheaper'], a: 'A' },
-        { t: 'How long do most beginners need before they can run thirty minutes?', o: ['Two weeks', 'About two months', 'Two years'], a: 'B' }] }] }
-]},
+ {
+  "intro": "You will hear a radio interview with a sports coach, Rachel Moore, about youth sport.",
+  "audio": "audio/e07s1.mp3",
+  "dur": 106,
+  "script": [
+   {
+    "w": "Host",
+    "t": "Today I am talking to Rachel Moore, who coaches young athletes. Rachel, how long have you been coaching?"
+   },
+   {
+    "w": "Rachel",
+    "t": "Eighteen years now. I started at twenty-two, and I never really planned it. A friend asked me to help for one weekend."
+   },
+   {
+    "w": "Host",
+    "t": "Many children stop playing sport in their teens. Why is that?"
+   },
+   {
+    "w": "Rachel",
+    "t": "People assume it is injuries, or that it costs too much. In my experience the main reason is pressure from adults. Parents and coaches who care only about winning make the game stop being fun."
+   },
+   {
+    "w": "Host",
+    "t": "So what is the aim of your club?"
+   },
+   {
+    "w": "Rachel",
+    "t": "Winning is not the main goal for young players. We want them to enjoy sport and to learn to play with others."
+   },
+   {
+    "w": "Host",
+    "t": "How often should children train?"
+   },
+   {
+    "w": "Rachel",
+    "t": "For children under twelve, no more than two sessions a week. Their bodies are still developing, and they need rest."
+   },
+   {
+    "w": "Host",
+    "t": "What do you do after a match?"
+   },
+   {
+    "w": "Rachel",
+    "t": "After every match, each player receives positive feedback. We say what went well first. Mistakes can be discussed at the next training session."
+   },
+   {
+    "w": "Host",
+    "t": "What about shy children?"
+   },
+   {
+    "w": "Rachel",
+    "t": "Team games really help. When everyone has to pass the ball, a shy child is included without being pushed."
+   },
+   {
+    "w": "Host",
+    "t": "And where do you train in winter?"
+   },
+   {
+    "w": "Rachel",
+    "t": "In the school sports hall, which the school lets us use for free."
+   },
+   {
+    "w": "Host",
+    "t": "Can parents watch?"
+   },
+   {
+    "w": "Rachel",
+    "t": "Yes, parents are welcome on Saturday mornings. And since last year we have had a girls' team too, which is growing quickly."
+   }
+  ],
+  "qs": [
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, A, B or C.",
+    "items": [
+     {
+      "t": "How long has Rachel been a coach?",
+      "o": [
+       "Eight years",
+       "Eighteen years",
+       "Twenty-eight years"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "Why do most children stop playing sport, according to Rachel?",
+      "o": [
+       "Injuries",
+       "Pressure from adults",
+       "Lack of time"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "How many sessions a week should under-twelves train?",
+      "o": [
+       "Two",
+       "Four",
+       "Six"
+      ],
+      "a": "A"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "items": [
+     {
+      "t": "What does each player receive after every match?",
+      "a": [
+       "positive feedback",
+       "feedback"
+      ]
+     },
+     {
+      "t": "What helps shy children to join in?",
+      "a": [
+       "team games",
+       "team game"
+      ]
+     },
+     {
+      "t": "Where does the club train in winter?",
+      "a": [
+       "sports hall",
+       "the sports hall",
+       "school sports hall",
+       "the school sports hall",
+       "in the school sports hall"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Rachel thinks winning is the main goal for young players.",
+      "a": "F"
+     },
+     {
+      "t": "Parents can watch training on Saturday mornings.",
+      "a": "T"
+     },
+     {
+      "t": "The club has had a girls' team since last year.",
+      "a": "T"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a man, Sam, booking a court at a sports centre.",
+  "audio": "audio/e07s2.mp3",
+  "dur": 68,
+  "script": [
+   {
+    "w": "Clerk",
+    "t": "Riverside Sports Centre, how can I help?"
+   },
+   {
+    "w": "Sam",
+    "t": "Hello. I would like to book a badminton court, please."
+   },
+   {
+    "w": "Clerk",
+    "t": "Which day would you like?"
+   },
+   {
+    "w": "Sam",
+    "t": "Next Tuesday, if possible."
+   },
+   {
+    "w": "Clerk",
+    "t": "I have a court free at seven in the evening."
+   },
+   {
+    "w": "Sam",
+    "t": "That is perfect. There will be four of us."
+   },
+   {
+    "w": "Clerk",
+    "t": "Fine. A court for four players costs fourteen pounds an hour. It is sixteen at the weekend, but Tuesday is the cheaper rate."
+   },
+   {
+    "w": "Sam",
+    "t": "Do you hire equipment?"
+   },
+   {
+    "w": "Clerk",
+    "t": "Yes. Rackets are two pounds each. Shuttlecocks are included in the price."
+   },
+   {
+    "w": "Sam",
+    "t": "Good, we will need four rackets. Do I have to be a member?"
+   },
+   {
+    "w": "Clerk",
+    "t": "Members get a discount. Are you a member?"
+   },
+   {
+    "w": "Sam",
+    "t": "Yes. My membership number is five, five, zero, three, one."
+   },
+   {
+    "w": "Clerk",
+    "t": "Thank you. That is all booked."
+   }
+  ],
+  "qs": [
+   {
+    "type": "fill",
+    "instr": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "items": [
+     {
+      "t": "Day: ____",
+      "a": [
+       "Tuesday",
+       "next Tuesday"
+      ]
+     },
+     {
+      "t": "Time: ____ pm",
+      "a": [
+       "7",
+       "seven",
+       "7pm",
+       "7 pm",
+       "7:00",
+       "7 o'clock",
+       "seven o'clock"
+      ]
+     },
+     {
+      "t": "Number of players: ____",
+      "a": [
+       "4",
+       "four"
+      ]
+     },
+     {
+      "t": "Cost per hour: £ ____",
+      "a": [
+       "14",
+       "fourteen"
+      ]
+     },
+     {
+      "t": "Equipment hired: ____",
+      "a": [
+       "rackets",
+       "racket",
+       "racquets"
+      ]
+     },
+     {
+      "t": "Membership number: ____",
+      "a": [
+       "55031"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a lecturer talking about the effects of hosting major sporting events.",
+  "audio": "audio/e07s3.mp3",
+  "dur": 101,
+  "script": [
+   {
+    "w": "",
+    "t": "Good morning. Today I will talk about the effects of hosting major sporting events. The modern Olympic Games began in eighteen ninety-six in Athens, and since then cities around the world have competed to host them."
+   },
+   {
+    "w": "",
+    "t": "Why do cities want the Games? One reason is national pride. Surveys show that people feel more proud of their country after their team wins. Another reason is development. Cities often improve transport as well as sports facilities, and local residents are usually the people who benefit most from these changes."
+   },
+   {
+    "w": "",
+    "t": "But hosting is not always a financial success. Contrary to popular belief, the Games rarely make a profit. In many cases the final cost is far higher than the original budget. Some cities are still paying for the Games many years later."
+   },
+   {
+    "w": "",
+    "t": "There are positive effects too. Tourists visit the city and spend money in local businesses, and the event creates temporary jobs. However, if no plan exists for after the event, large stadiums can stand empty, which is expensive to maintain."
+   },
+   {
+    "w": "",
+    "t": "So, in summary, hosting can bring tourists, jobs and pride, but it can also lead to costs above the budget and to empty venues. Careful planning is essential. Thank you."
+   }
+  ],
+  "qs": [
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "The modern Olympic Games began in eighteen ninety-six.",
+      "a": "T"
+     },
+     {
+      "t": "Hosting the Games almost always makes a profit.",
+      "a": "F"
+     },
+     {
+      "t": "People feel more pride in their country after their team wins.",
+      "a": "T"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "items": [
+     {
+      "t": "What do cities often improve as well as sports facilities?",
+      "a": [
+       "transport"
+      ]
+     },
+     {
+      "t": "Who benefits most from the changes?",
+      "a": [
+       "residents",
+       "local residents"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the summary. Write ONE WORD ONLY for each answer.",
+    "items": [
+     {
+      "t": "Tourists spend money in local ____.",
+      "a": [
+       "businesses",
+       "business",
+       "shops"
+      ]
+     },
+     {
+      "t": "The event creates temporary ____.",
+      "a": [
+       "jobs"
+      ]
+     },
+     {
+      "t": "Hosting can increase national ____.",
+      "a": [
+       "pride"
+      ]
+     },
+     {
+      "t": "The final cost is often higher than the original ____.",
+      "a": [
+       "budget"
+      ]
+     },
+     {
+      "t": "After the event, there may be empty ____.",
+      "a": [
+       "venues",
+       "stadiums",
+       "stadium",
+       "venue"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+] },
 speaking: {
   part1: ['Do you play any sports? Which ones?', 'Did you play sport at school?', 'Do you prefer watching sport or playing it?', 'What is the most popular sport in your country?'],
   part2: { topic: 'Describe a sports event you have watched or taken part in.', bullets: ['what the event was', 'where and when it took place', 'who was there with you', 'what happened'], end: 'And explain how you felt about the event.' },

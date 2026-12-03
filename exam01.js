@@ -56,7 +56,7 @@ listening: { sections: [
  {
   "intro": "You will hear a radio interview with Daniel Reeves, who runs a cycling holiday company.",
   "audio": "audio/e01s1.mp3",
-  "dur": 165,
+  "dur": 182,
   "script": [
    {
     "w": "Host",
@@ -223,7 +223,7 @@ listening: { sections: [
  {
   "intro": "You will hear a student, Nadia, phoning an outdoor centre about a summer camp.",
   "audio": "audio/e01s2.mp3",
-  "dur": 109,
+  "dur": 122,
   "script": [
    {
     "w": "Clerk",
@@ -348,7 +348,7 @@ listening: { sections: [
  {
   "intro": "You will hear a university lecturer giving a talk about sleep and learning.",
   "audio": "audio/e01s3.mp3",
-  "dur": 145,
+  "dur": 159,
   "script": [
    {
     "w": "",

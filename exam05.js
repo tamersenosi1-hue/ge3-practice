@@ -53,42 +53,382 @@ writing: {
   }
 },
 listening: { sections: [
-  { intro: 'You will hear a customer booking a table at a restaurant.',
-    script: [
-      { w: 'Waiter', t: 'Palm Garden Restaurant, hello.' },
-      { w: 'Customer', t: 'Hello. I would like to book a table for Friday evening, please.' },
-      { w: 'Waiter', t: 'Certainly. For how many people?' },
-      { w: 'Customer', t: 'Six people. And we would like to come at seven thirty.' },
-      { w: 'Waiter', t: 'That is fine. Could I have your name, please?' },
-      { w: 'Customer', t: 'Mansour. That is M, A, N, S, O, U, R.' },
-      { w: 'Waiter', t: 'Thank you. Would you prefer to sit inside, or on the terrace?' },
-      { w: 'Customer', t: 'The terrace, please, if the weather is cool. Also, one of my guests is vegetarian.' },
-      { w: 'Waiter', t: 'No problem. We have a vegetarian menu with lentil soup and grilled vegetables. And on Fridays the chef\'s special is fresh fish.' },
-      { w: 'Customer', t: 'That sounds lovely. Thank you.' }],
-    qs: [
-      { type: 'fill', instr: 'Complete the booking form. Write ONE WORD AND/OR A NUMBER.', items: [
-        { t: 'Day of booking: ____', a: ['Friday'] },
-        { t: 'Number of people: ____', a: ['6', 'six'] },
-        { t: 'Surname: ____', a: ['Mansour'] },
-        { t: 'One guest needs ____ food', a: ['vegetarian'] }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'What time is the booking?', o: ['7.00', '7.30', '8.00'], a: 'B' },
-        { t: 'Where would the customer like to sit?', o: ['Inside', 'In the garden', 'On the terrace'], a: 'C' },
-        { t: 'What is the chef\'s special on Fridays?', o: ['Fresh fish', 'Chicken', 'Lentil soup'], a: 'A' }] }] },
-  { intro: 'You will hear a radio announcement about a food festival.',
-    script: [
-      { w: '', t: 'The International Food Festival opens next month in the city park. More than thirty countries will each have a stall, so you can taste dishes from all over the world.' },
-      { w: '', t: 'Tickets cost three riyals at the gate, and each ticket includes free entry to the cooking demonstrations. Children under six enter free of charge.' },
-      { w: '', t: 'The festival lasts for three days. Last year the most popular event was the dessert competition, so arrive early if you want a seat.' }],
-    qs: [
-      { type: 'tfng', instr: 'Choose TRUE, FALSE or NOT GIVEN.', items: [
-        { t: 'More than thirty countries will have a stall at the festival.', a: 'T' },
-        { t: 'Tickets cost ten riyals.', a: 'F' },
-        { t: 'There will be a live band every night.', a: 'NG' }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'How long does the festival last?', o: ['One day', 'Three days', 'One week'], a: 'B' },
-        { t: 'What was the most popular event last year?', o: ['The dessert competition', 'The dance show', 'The cooking lesson'], a: 'A' }] }] }
-]},
+ {
+  "intro": "You will hear a radio interview with a chef, Marco Ellis, about street food markets.",
+  "audio": "audio/e05s1.mp3",
+  "dur": 118,
+  "script": [
+   {
+    "w": "Host",
+    "t": "This morning I am talking to Marco Ellis, who runs a very popular street food stall. Marco, how did you start?"
+   },
+   {
+    "w": "Marco",
+    "t": "Well, my grandmother was a wonderful cook, but she is not the reason. And I did not learn from television. It was a backpacking trip through Thailand. I ate on the street every day, and I fell in love with that way of eating."
+   },
+   {
+    "w": "Host",
+    "t": "How big is your local market?"
+   },
+   {
+    "w": "Marco",
+    "t": "It started with about twenty stalls, but now there are forty-five. Seventy is the limit allowed by the council, so we could still grow."
+   },
+   {
+    "w": "Host",
+    "t": "And when is it busiest?"
+   },
+   {
+    "w": "Marco",
+    "t": "Sunday is busy, and Friday is good, but Saturday is by far the busiest day. We sometimes sell out by two o'clock."
+   },
+   {
+    "w": "Host",
+    "t": "Where do you find your ingredients?"
+   },
+   {
+    "w": "Marco",
+    "t": "I buy my vegetables from local farms, because they are fresher and cheaper. The one thing I import is saffron. You simply cannot grow it here."
+   },
+   {
+    "w": "Host",
+    "t": "You also care about waste, I believe."
+   },
+   {
+    "w": "Marco",
+    "t": "Yes. We stopped using plastic years ago. Now everything is served on bamboo plates, which can go into the compost afterwards."
+   },
+   {
+    "w": "Host",
+    "t": "Can customers choose how spicy their food is?"
+   },
+   {
+    "w": "Marco",
+    "t": "Absolutely. Mild, medium or hot. People are often surprised how much they enjoy the medium one."
+   },
+   {
+    "w": "Host",
+    "t": "Are you planning to open a restaurant?"
+   },
+   {
+    "w": "Marco",
+    "t": "Not yet. Next year I would like a second stall in the city centre, but a restaurant is too big a step for now."
+   },
+   {
+    "w": "Host",
+    "t": "I also heard you teach."
+   },
+   {
+    "w": "Marco",
+    "t": "Yes, I run cooking classes every Monday evening for beginners."
+   }
+  ],
+  "qs": [
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, A, B or C.",
+    "items": [
+     {
+      "t": "What inspired Marco to start his stall?",
+      "o": [
+       "His grandmother",
+       "A trip to Thailand",
+       "A television programme"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "How many stalls does the market have now?",
+      "o": [
+       "Twenty",
+       "Forty-five",
+       "Seventy"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "Which is the busiest day?",
+      "o": [
+       "Friday",
+       "Saturday",
+       "Sunday"
+      ],
+      "a": "B"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "items": [
+     {
+      "t": "Which ingredient does Marco import?",
+      "a": [
+       "saffron"
+      ]
+     },
+     {
+      "t": "What does Marco serve his food on?",
+      "a": [
+       "bamboo plates",
+       "bamboo",
+       "plates",
+       "bamboo plate"
+      ]
+     },
+     {
+      "t": "Where does Marco buy his vegetables?",
+      "a": [
+       "local farms",
+       "from local farms",
+       "local farm"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Customers can choose how spicy their food is.",
+      "a": "T"
+     },
+     {
+      "t": "Marco plans to open a restaurant next year.",
+      "a": "F"
+     },
+     {
+      "t": "Marco teaches cooking classes on Mondays.",
+      "a": "T"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a woman, Zoe, booking a place on a cooking class.",
+  "audio": "audio/e05s2.mp3",
+  "dur": 75,
+  "script": [
+   {
+    "w": "Staff",
+    "t": "Good morning, Spice Route Cookery School."
+   },
+   {
+    "w": "Zoe",
+    "t": "Hello. I would like to book a place on your Indian cooking class."
+   },
+   {
+    "w": "Staff",
+    "t": "Certainly. That class runs on Wednesday evenings. Last term it was on Thursdays, but we have changed it."
+   },
+   {
+    "w": "Zoe",
+    "t": "What time does it start?"
+   },
+   {
+    "w": "Staff",
+    "t": "At half past six, and it lasts about three hours."
+   },
+   {
+    "w": "Zoe",
+    "t": "How much is it?"
+   },
+   {
+    "w": "Staff",
+    "t": "It used to be forty-five pounds, but this term it is thirty-eight pounds, and that includes all the ingredients."
+   },
+   {
+    "w": "Zoe",
+    "t": "Who is the teacher?"
+   },
+   {
+    "w": "Staff",
+    "t": "Chef Okafor. That is O, K, A, F, O, R. He is very friendly and good with beginners."
+   },
+   {
+    "w": "Zoe",
+    "t": "Do I need to bring anything?"
+   },
+   {
+    "w": "Staff",
+    "t": "Just an apron. We have all the knives and pans. Please do not bring your own knives."
+   },
+   {
+    "w": "Zoe",
+    "t": "And where are you?"
+   },
+   {
+    "w": "Staff",
+    "t": "On Bridge Street, next to the post office. There is a car park behind the building."
+   },
+   {
+    "w": "Zoe",
+    "t": "Wonderful. Please book me in."
+   }
+  ],
+  "qs": [
+   {
+    "type": "fill",
+    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "items": [
+     {
+      "t": "Day of the class: ____",
+      "a": [
+       "Wednesday"
+      ]
+     },
+     {
+      "t": "Class starts at: ____ pm",
+      "a": [
+       "6.30",
+       "6:30",
+       "half past six",
+       "six thirty",
+       "6.30pm",
+       "6.30 pm",
+       "6:30pm",
+       "6:30 pm"
+      ]
+     },
+     {
+      "t": "Cost: £ ____",
+      "a": [
+       "38",
+       "thirty-eight",
+       "thirty eight"
+      ]
+     },
+     {
+      "t": "Teacher: Chef ____",
+      "a": [
+       "Okafor"
+      ]
+     },
+     {
+      "t": "Students should bring an ____",
+      "a": [
+       "apron"
+      ]
+     },
+     {
+      "t": "Address: ____ Street",
+      "a": [
+       "Bridge"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a lecturer talking about food, culture and globalisation.",
+  "audio": "audio/e05s3.mp3",
+  "dur": 108,
+  "script": [
+   {
+    "w": "",
+    "t": "Good morning, everyone. Today I want to discuss food and cultural identity. Food is one of the strongest symbols of who we are. The dishes we grew up with carry memories, family traditions and a sense of belonging."
+   },
+   {
+    "w": "",
+    "t": "Globalisation has changed what we eat. International fast-food chains now operate in almost every country. But it is a mistake to think they sell the same menu everywhere. In fact, they adapt carefully to local tastes. In India, for example, one famous burger chain does not sell beef at all."
+   },
+   {
+    "w": "",
+    "t": "What about traditional cooking? One survey of families in three countries found that older people cooked traditional dishes more often than younger people. Many young adults said they simply did not have time. Yet most families still prepare traditional dishes for festivals, when everyone gathers together."
+   },
+   {
+    "w": "",
+    "t": "Experts are now worried that some recipes may disappear. So how can we protect our food heritage? First, record family recipes in a book. Second, teach children to cook at an early age. Third, hold food festivals in the community. Fourth, support small farmers who grow traditional crops. And finally, use labels that show the place of origin of a product."
+   },
+   {
+    "w": "",
+    "t": "Next time we will look at the history of spices. Thank you."
+   }
+  ],
+  "qs": [
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Food is one of the strongest symbols of cultural identity.",
+      "a": "T"
+     },
+     {
+      "t": "Fast-food chains sell exactly the same menu in every country.",
+      "a": "F"
+     },
+     {
+      "t": "Younger people cooked traditional dishes more often than older people.",
+      "a": "F"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "items": [
+     {
+      "t": "Which meat does a famous burger chain not sell in India?",
+      "a": [
+       "beef"
+      ]
+     },
+     {
+      "t": "On which occasions do families still prepare traditional dishes?",
+      "a": [
+       "festivals",
+       "festival",
+       "celebrations",
+       "holidays"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the list. Write ONE WORD ONLY for each answer.",
+    "items": [
+     {
+      "t": "Record family recipes in a ____.",
+      "a": [
+       "book"
+      ]
+     },
+     {
+      "t": "Teach ____ to cook at an early age.",
+      "a": [
+       "children",
+       "kids"
+      ]
+     },
+     {
+      "t": "Hold food ____ in the community.",
+      "a": [
+       "festivals",
+       "festival"
+      ]
+     },
+     {
+      "t": "Support small ____ who grow traditional crops.",
+      "a": [
+       "farmers"
+      ]
+     },
+     {
+      "t": "Use labels that show the place of ____.",
+      "a": [
+       "origin"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+] },
 speaking: {
   part1: ['What is your favourite food, and why?', 'Do you prefer to eat at home or in restaurants?', 'Who cooks in your family?', 'Is there a food you disliked as a child but like now?'],
   part2: { topic: 'Describe a traditional meal from your country.', bullets: ['what the meal is', 'what ingredients are used', 'when people usually eat it', 'how it is prepared'], end: 'And explain why this meal is important in your culture.' },

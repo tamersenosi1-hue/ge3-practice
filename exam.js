@@ -257,7 +257,8 @@
   function lset(msg, big, sub) { S.seq.msg = msg; S.seq.big = big; S.seq.sub = sub || ''; lpanelPaint(); }
   function lpanelPaint() {
     var q = S && S.seq, el = $('#lps'); if (!q || !el) { return; }
-    el.innerHTML = '<b>' + E(q.msg) + '</b>' + (q.sub ? '<span>' + E(q.sub) + '</span>' : '');
+    el.innerHTML = '<b>' + E(q.msg) + '</b>' + (q.sub ? '<span>' + E(q.sub) + '</span>' : '') + (q.go ? '<button class="btn small" id="lgo">' + E(q.goLabel) + '</button>' : '');
+    var gb = $('#lgo'); if (gb) { gb.onclick = function () { var f = q.go; q.go = null; if (f) { f(); } }; }
     var c = $('#lpc'); if (c) { c.textContent = q.big || ''; }
   }
   function lpanelRender() {
@@ -275,25 +276,31 @@
     S.aud = new Audio(SILENT); try { S.aud.play(); } catch (e) { /* ignore */ }
     lpanelRender(); runSection(0);
   }
-  function countdown(sec, label, done) {
+  function countdown(sec, goLabel, done) {
     var q = S.seq, end = Date.now() + sec * 1000;
     clearInterval(q.iv);
-    function t() { var r = Math.max(0, Math.ceil((end - Date.now()) / 1000)); q.big = G.mmss(r); var c = $('#lpc'); if (c) { c.textContent = q.big; } if (r <= 0) { clearInterval(q.iv); done(); } }
+    q.go = goLabel ? function () { clearInterval(q.iv); done(); } : null; q.goLabel = goLabel; lpanelPaint();
+    function t() { var r = Math.max(0, Math.ceil((end - Date.now()) / 1000)); q.big = G.mmss(r); var c = $('#lpc'); if (c) { c.textContent = q.big; } if (r <= 0) { clearInterval(q.iv); q.go = null; done(); } }
     q.iv = setInterval(t, 250); t();
   }
   function showSection(si) {
     S.seq.si = si; $$('.qgroup').forEach(function (x) { x.classList.remove('lp-on'); });
     var el = document.getElementById('sec' + si); if (el) { el.classList.add('lp-on'); if (el.scrollIntoView) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
   }
+  function after(sec, label, fn) {
+    var q = S.seq; clearTimeout(q.to);
+    q.goLabel = label; q.go = label ? function () { clearTimeout(q.to); fn(); } : null;
+    q.to = setTimeout(function () { q.go = null; fn(); lpanelPaint(); }, sec * 1000); lpanelPaint();
+  }
   function runSection(si) {
     var q = S.seq, secs = groupsFor('l'), o = secs[si], f = o.groups[0].from, t = o.groups[o.groups.length - 1].to;
     if (!q.run) { return; }
     showSection(si);
     lset('Section ' + (si + 1) + ': you have ' + PREVIEW + ' seconds to look at Questions ' + f + '–' + t + '.', '', 'Read the questions now. The recording starts automatically.');
-    countdown(PREVIEW, '', function () {
+    countdown(PREVIEW, '▶ I am ready: start the recording now', function () {
       if (!q.run) { return; }
       beep(); lset('Now listen.', '', 'Section ' + (si + 1) + ', Questions ' + f + '–' + t);
-      q.to = setTimeout(function () { playTwice(si, 1); }, NOWLISTEN * 1000);
+      after(NOWLISTEN, '', function () { playTwice(si, 1); });
     });
   }
   function playTwice(si, n) {
@@ -303,15 +310,15 @@
     playClip(si, function () {
       q.playing = false; d = $('#ldot'); if (d) { d.classList.remove('on'); }
       if (!q.run) { return; }
-      if (n === 1) { lset('Now listen again.', '', ''); q.to = setTimeout(function () { playTwice(si, 2); }, GAP2 * 1000); }
-      else if (si + 1 < S.ex.listening.sections.length) { lset('End of Section ' + (si + 1) + '.', '', 'The next section starts shortly.'); q.to = setTimeout(function () { runSection(si + 1); }, 3000); }
+      if (n === 1) { lset('Now listen again.', '', 'The recording will play a second time.'); after(GAP2, '▶ Play the second time now', function () { playTwice(si, 2); }); }
+      else if (si + 1 < S.ex.listening.sections.length) { lset('End of Section ' + (si + 1) + '.', '', 'The next section starts shortly.'); after(3, '', function () { runSection(si + 1); }); }
       else { endSeq(); }
     });
   }
   function endSeq() {
     var q = S.seq; lset('That is the end of the Listening Part.', '', 'You now have 6 minutes to check your answers. Then submit.');
     $$('.qgroup').forEach(function (x) { x.classList.remove('lp-on'); });
-    countdown(TRANSFER, '', function () { if (!q.run) { return; } q.run = false; lset('Time for checking is over.', '', 'Please submit your answers.'); askSubmit(); });
+    countdown(TRANSFER, 'Finish and submit now', function () { if (!q.run) { return; } q.run = false; lset('Time for checking is over.', '', 'Please submit your answers.'); askSubmit(); });
   }
   function playClip(si, done) {
     var sec = S.ex.listening.sections[si], tok = ++speakTok, a = S.aud, fell = false;

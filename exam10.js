@@ -274,7 +274,7 @@ writing: {
 listening: { sections: [
  {
   "intro": "You will hear a radio interview with an engineer, Dr Collins, about solar energy.",
-  "audio": "audio/e10s1.mp3",
+  "audio": "e10s1.mp3",
   "dur": 114,
   "script": [
    {
@@ -419,7 +419,7 @@ listening: { sections: [
  },
  {
   "intro": "You will hear a man, Adam, asking about a home energy check.",
-  "audio": "audio/e10s2.mp3",
+  "audio": "e10s2.mp3",
   "dur": 77,
   "script": [
    {
@@ -534,7 +534,7 @@ listening: { sections: [
  },
  {
   "intro": "You will hear a lecturer talking about the future of energy.",
-  "audio": "audio/e10s3.mp3",
+  "audio": "e10s3.mp3",
   "dur": 105,
   "script": [
    {

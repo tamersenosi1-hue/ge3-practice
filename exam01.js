@@ -278,7 +278,7 @@ writing: {
 listening: { sections: [
  {
   "intro": "You will hear a radio interview with Daniel Reeves, who runs a cycling holiday company.",
-  "audio": "audio/e01s1.mp3",
+  "audio": "e01s1.mp3",
   "dur": 182,
   "script": [
    {
@@ -445,7 +445,7 @@ listening: { sections: [
  },
  {
   "intro": "You will hear a student, Nadia, phoning an outdoor centre about a summer camp.",
-  "audio": "audio/e01s2.mp3",
+  "audio": "e01s2.mp3",
   "dur": 124,
   "script": [
    {
@@ -570,7 +570,7 @@ listening: { sections: [
  },
  {
   "intro": "You will hear a university lecturer giving a talk about sleep and learning.",
-  "audio": "audio/e01s3.mp3",
+  "audio": "e01s3.mp3",
   "dur": 141,
   "script": [
    {

@@ -276,7 +276,7 @@ writing: {
 listening: { sections: [
  {
   "intro": "You will hear a radio interview with Dr Karen Hill about sleep and night-shift workers.",
-  "audio": "audio/e03s1.mp3",
+  "audio": "e03s1.mp3",
   "dur": 157,
   "script": [
    {
@@ -434,7 +434,7 @@ listening: { sections: [
  },
  {
   "intro": "You will hear a woman, Lina, phoning a wellness centre to ask about membership.",
-  "audio": "audio/e03s2.mp3",
+  "audio": "e03s2.mp3",
   "dur": 88,
   "script": [
    {
@@ -552,7 +552,7 @@ listening: { sections: [
  },
  {
   "intro": "You will hear a lecturer talking about why people dream.",
-  "audio": "audio/e03s3.mp3",
+  "audio": "e03s3.mp3",
   "dur": 100,
   "script": [
    {

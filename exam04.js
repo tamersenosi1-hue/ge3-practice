@@ -277,7 +277,7 @@ writing: {
 listening: { sections: [
  {
   "intro": "You will hear two students, Aisha and Ben, planning a beach clean-up.",
-  "audio": "audio/e04s1.mp3",
+  "audio": "e04s1.mp3",
   "dur": 122,
   "script": [
    {
@@ -433,7 +433,7 @@ listening: { sections: [
  },
  {
   "intro": "You will hear a woman, Eva, booking a visit to a recycling centre.",
-  "audio": "audio/e04s2.mp3",
+  "audio": "e04s2.mp3",
   "dur": 83,
   "script": [
    {
@@ -544,7 +544,7 @@ listening: { sections: [
  },
  {
   "intro": "You will hear a lecturer talking about microplastics.",
-  "audio": "audio/e04s3.mp3",
+  "audio": "e04s3.mp3",
   "dur": 109,
   "script": [
    {

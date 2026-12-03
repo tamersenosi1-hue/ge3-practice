@@ -55,14 +55,15 @@
     /* ---- listening activity from exam ---- */
     var lq = [];
     e.listening.sections.forEach(function (sec, si) {
-      var blk = { id: 'e' + e.n + 's' + si, intro: 'Section ' + (si + 1) + '. ' + sec.intro, script: sec.script }, any = [];
+      var blk = { id: 'e' + e.n + 's' + si, intro: 'Section ' + (si + 1) + '. ' + sec.intro, script: sec.script, audio: sec.audio }, any = [];
       sec.qs.forEach(function (g) { g.items.forEach(function (it) {
         if (g.type === 'mcq') { any.push({ q: it.t, o: it.o, a: 'ABCD'.indexOf(it.a), blk: blk, T: 15 }); }
+        else if (g.type === 'tf') { any.push({ q: it.t + ' (True / False)', o: ['True', 'False'], a: it.a === 'T' ? 0 : 1, fixed: true, blk: blk, T: 15 }); }
         else if (g.type === 'tfng') { any.push({ q: it.t + ' (True / False / Not given)', o: TF, a: TFK[it.a], fixed: true, blk: blk, T: 15 }); }
       }); });
       lq = lq.concat(any);
     });
-    A.push({ n: 65 + ei, group: 'ls', cat: 'Listening quizzes', icon: '🎧', title: 'Listening: ' + e.title, blurb: 'Exam ' + e.n + ': listen to two recordings (twice each) and answer ' + lq.length + ' questions. Use headphones.', ordered: true, listen: true, qs: lq });
+    A.push({ n: 65 + ei, group: 'ls', cat: 'Listening quizzes', icon: '🎧', title: 'Listening: ' + e.title, blurb: 'Exam ' + e.n + ': listen to the recordings (twice each) and answer ' + lq.length + ' questions. Use headphones.', ordered: true, listen: true, qs: lq });
   });
 
   /* ---- speaking quizzes (static) ---- */

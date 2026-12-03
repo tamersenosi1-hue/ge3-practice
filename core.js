@@ -25,7 +25,7 @@
   G.b64d = function (s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) { s += '='; } return decodeURIComponent(escape(atob(s))); };
 
   /* ---------- question helpers ---------- */
-  G.TYPES = { mh: 'Matching headings', tfng: 'True / False / Not Given', fill: 'Sentence completion', mcq: 'Multiple choice', sa: 'Short answer' };
+  G.TYPES = { mh: 'Matching headings', tfng: 'True / False / Not Given', fill: 'Sentence completion', mcq: 'Multiple choice', tf: 'True / False', sa: 'Short answer' };
   // Flat list of questions: key 'r' (reading) or 'l' (listening)
   G.qlist = function (exam, key) {
     var out = [], n = 0;
@@ -39,14 +39,14 @@
   G.isRight = function (type, given, item) {
     if (given == null || given === '') { return false; }
     if (type === 'mh') { return String(given) === String(item.a); }
-    if (type === 'tfng' || type === 'mcq') { return given === item.a; }
+    if (type === 'tfng' || type === 'tf' || type === 'mcq') { return given === item.a; }
     var g = G.norm(given);
     return item.a.some(function (a) { return G.norm(a) === g; });
   };
   G.keyText = function (q) {
     var it = q.item;
     if (q.type === 'mh') { return 'Heading ' + it.a; }
-    if (q.type === 'tfng') { return { T: 'TRUE', F: 'FALSE', NG: 'NOT GIVEN' }[it.a]; }
+    if (q.type === 'tfng' || q.type === 'tf') { return { T: 'TRUE', F: 'FALSE', NG: 'NOT GIVEN' }[it.a]; }
     if (q.type === 'mcq') { return it.a + '. ' + it.o['ABCD'.indexOf(it.a)]; }
     return it.a[0].toUpperCase();
   };

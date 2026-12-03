@@ -45,9 +45,17 @@
     ask();
   };
   var speakTok = 0;
-  function stopAudio() { speakTok++; try { if (w.speechSynthesis) { w.speechSynthesis.cancel(); } } catch (e) { /* ignore */ } }
+  var aud = null;
+  function stopAudio() { speakTok++; try { if (aud) { aud.onended = null; aud.onerror = null; aud.pause(); } } catch (e0) { /* ignore */ } try { if (w.speechSynthesis) { w.speechSynthesis.cancel(); } } catch (e) { /* ignore */ } }
   function pickVoice(i) { var v = (w.speechSynthesis.getVoices() || []).filter(function (x) { return /^en/i.test(x.lang); }); if (!v.length) { return null; } var gb = v.filter(function (x) { return /en[-_]GB/i.test(x.lang); }), pool = gb.length ? gb : v; return pool[i % pool.length]; }
   function speak(blk, onEnd) {
+    if (blk.audio) {
+      stopAudio(); var tk = ++speakTok, fell = false; aud = new Audio(blk.audio);
+      var fb = function () { if (fell || tk !== speakTok) { return; } fell = true; blk = { id: blk.id, intro: blk.intro, script: blk.script }; speak(blk, onEnd); };
+      aud.onended = function () { if (tk === speakTok && !fell) { onEnd(true); } }; aud.onerror = fb;
+      try { var pr = aud.play(); if (pr && pr.catch) { pr.catch(fb); } } catch (e1) { fb(); }
+      return;
+    }
     if (!w.speechSynthesis) { onEnd(false); return; }
     stopAudio(); var tok = ++speakTok, sp = {}, ns = 0, lines = (blk.intro ? [{ w: '', t: blk.intro, narr: true }] : []).concat(blk.script), i = 0;
     (function next() {

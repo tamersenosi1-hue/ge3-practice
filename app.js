@@ -5,7 +5,7 @@
   var app = $('#app');
   var SK = {
     rw: { name: 'Reading & Writing', icon: '📖', a: 'Reading', b: 'Writing', blurb: 'Read passages, answer 25 questions, then write a graph description and an essay.', ma: 'Reading · 25 questions · 40 min', mb: 'Writing · 2 tasks · 50 min' },
-    ls: { name: 'Listening & Speaking', icon: '🎧', a: 'Listening', b: 'Speaking', blurb: 'Listen to two recordings, answer 12 questions, then record your speaking answers.', ma: 'Listening · 12 questions · 25 min', mb: 'Speaking · 3 parts · 11 min' }
+    ls: { name: 'Listening & Speaking', icon: '🎧', a: 'Listening', b: 'Speaking', blurb: 'Listen to three recordings (each played twice), answer 25 questions in the official exam format, then record your speaking answers.', ma: 'Listening · 25 questions · about 25 min', mb: 'Speaking · 3 parts · 11 min' }
   };
 
   function who() { return G.store.get('who', { nm: '', id: '', cl: '' }); }
@@ -65,7 +65,7 @@
   }
   function practiceStart(k, n, p) {
     var u = who(), e = G.exam(n);
-    var m = U.modal('<h3>Exam ' + n + ': ' + E(e.title) + '</h3><p>' + E(G.partNames(k, p)) + '. The timer starts when you press <b>Start</b>.</p><ul><li>Use the highlighter by selecting text in the passage.</li><li>Flag questions to come back to them.</li><li>' + (k === 'ls' ? 'Use headphones. Each recording plays twice.' : 'You can change the text size and contrast at the top.') + '</li></ul><div class="row"><label>Your name</label><input id="pn" value="' + E(u.nm) + '" placeholder="Optional"></div><div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" id="st">Start exam</button></div>');
+    var m = U.modal('<h3>Exam ' + n + ': ' + E(e.title) + '</h3><p>' + E(G.partNames(k, p)) + '. The timer starts when you press <b>Start</b>.</p><ul><li>Use the highlighter by selecting text in the passage.</li><li>Flag questions to come back to them.</li><li>' + (k === 'ls' ? 'Use headphones. The recordings play automatically, twice each, just like the real exam. You cannot pause them.' : 'You can change the text size and contrast at the top.') + '</li></ul><div class="row"><label>Your name</label><input id="pn" value="' + E(u.nm) + '" placeholder="Optional"></div><div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" id="st">Start exam</button></div>');
     $('#st', m.el).onclick = function () { var v = $('#pn', m.el).value.trim(); u.nm = v; G.store.set('who', u); m.close(); G.startExam({ skill: k, exam: n, parts: p, mode: 'practice', who: u }); };
   }
 

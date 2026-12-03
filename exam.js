@@ -3,15 +3,19 @@
   'use strict';
   var G = w.GE3, U = G.ui, E = G.esc, $ = U.$, $$ = U.$$;
   var S = null, clock = null, recs = {};
-  var MINS = { r: 40, w: 50, l: 25, s: 11 };
+  var MINS = { r: 60, w: 70, l: 45, s: 11 };
 
+  function lMins(ex) {
+    var t = 0, ok = true; ex.listening.sections.forEach(function (s) { if (s.dur) { t += 40 + 5 + 2 * s.dur + 5 + 3; } else { ok = false; } });
+    return ok ? Math.ceil((t + 360) / 60) + 1 : 40;
+  }
   /* ---------- start ---------- */
   G.startExam = function (o) {
     var ex = G.exam(o.exam), sk = o.skill, parts = o.parts;
     var list = [];
     if (sk === 'rw') { if (parts & 1) { list.push({ k: 'r', label: 'Reading' }); } if (parts & 2) { list.push({ k: 'w', label: 'Writing' }); } }
     else { if (parts & 1) { list.push({ k: 'l', label: 'Listening' }); } if (parts & 2) { list.push({ k: 's', label: 'Speaking' }); } }
-    var mins = list.reduce(function (a, p) { return a + MINS[p.k]; }, 0);
+    var mins = list.reduce(function (a, p) { return a + (p.k === 'l' ? lMins(ex) : MINS[p.k]); }, 0);
     S = { o: o, ex: ex, sk: sk, parts: parts, list: list, part: list[0].k, ans: {}, flags: {}, texts: { 1: '', 2: '' }, task: 1, spoke: {}, plays: {},
       t0: Date.now(), endAt: o.endAt || (Date.now() + mins * 60000), who: o.who || { nm: '', id: '', cl: '' }, cur: 1, size: 'm', contrast: 'bow', pass: null, done: false };
     buildShell(); renderPart(); tick(); clock = setInterval(tick, 500);
@@ -65,7 +69,7 @@
     return out;
   }
   function itemHTML(type, it, id, n, g, headings) {
-    var v = S.ans[id], h = '<div class="q' + (type === 'tfng' ? ' tf' : '') + (S.flags[id] ? ' flagged' : '') + '" id="q-' + id + '" data-id="' + id + '"><div class="qt"><span class="qn">' + n + '</span><div>';
+    var v = S.ans[id], h = '<div class="q' + (type === 'tfng' || type === 'tf' ? ' tf' : '') + (S.flags[id] ? ' flagged' : '') + '" id="q-' + id + '" data-id="' + id + '"><div class="qt"><span class="qn">' + n + '</span><div>';
     if (type === 'mh') {
       h += E(it.label) + ' &nbsp;<select name="' + id + '"><option value="">–</option>' + headings.map(function (_, i) { return '<option value="' + (i + 1) + '"' + (String(v) === String(i + 1) ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('') + '</select>';
     } else if (type === 'fill' && /_{3,}/.test(it.t)) {
@@ -74,6 +78,9 @@
       h += E(it.t) + '<br><input type="text" name="' + id + '" autocomplete="off" spellcheck="false" value="' + E(v || '') + '" style="margin-top:5px">';
     } else if (type === 'tfng') {
       h += E(it.t) + '</div></div><div class="opts">' + [['T', 'TRUE'], ['F', 'FALSE'], ['NG', 'NOT GIVEN']].map(function (p) { return '<label class="opt"><input type="radio" name="' + id + '" value="' + p[0] + '"' + (v === p[0] ? ' checked' : '') + '>' + p[1] + '</label>'; }).join('') + '</div>';
+      return h + '</div>';
+    } else if (type === 'tf') {
+      h += E(it.t) + '</div></div><div class="opts">' + [['T', 'TRUE'], ['F', 'FALSE']].map(function (p) { return '<label class="opt"><input type="radio" name="' + id + '" value="' + p[0] + '"' + (v === p[0] ? ' checked' : '') + '>' + p[1] + '</label>'; }).join('') + '</div>';
       return h + '</div>';
     } else if (type === 'mcq') {
       h += E(it.t) + '</div></div><div class="opts">' + it.o.map(function (o, i) { var L = 'ABCD'[i]; return '<label class="opt"><input type="radio" name="' + id + '" value="' + L + '"' + (v === L ? ' checked' : '') + '><span><b>' + L + '</b> &nbsp;' + E(o) + '</span></label>'; }).join('') + '</div>';
@@ -89,7 +96,7 @@
   function renderPart() {
     var p = S.part, main = $('#exMain'), part = $('#exPart'), ex = S.ex, h = '';
     if (p === 'r') {
-      part.innerHTML = '<b>Part 1 · Reading</b><span>You should spend about 40 minutes on Questions 1–25. Read the passage and answer the questions.</span>';
+      part.innerHTML = '<b>Part 1 · Reading</b><span>You should spend about 60 minutes on Questions 1–25. Read the passage and answer the questions.</span>';
       var left = S.pass || ('<div class="passage"><h1>' + E(ex.reading.title) + '</h1>' + ex.reading.paras.map(function (t, i) { return '<p><span class="pl">' + String.fromCharCode(65 + i) + '</span>' + E(t) + '</p>'; }).join('') + '</div>');
       var right = groupsFor('r').map(function (o) {
         var s = '<div class="qgroup">' + groupHead(o.g, o.from, o.to);
@@ -101,22 +108,22 @@
       dividerInit(); hlInit();
     } else if (p === 'w') {
       var t = S.task, T = t === 1 ? ex.writing.task1 : ex.writing.task2, min = t === 1 ? 150 : 250;
-      part.innerHTML = '<b>Part 2 · Writing · Task ' + t + '</b><span>You should spend about ' + (t === 1 ? 20 : 30) + ' minutes on this task. Write at least ' + min + ' words.</span>';
+      part.innerHTML = '<b>Part 2 · Writing · Task ' + t + '</b><span>You should spend about ' + (t === 1 ? 25 : 45) + ' minutes on this task. Write at least ' + min + ' words.</span>';
       var lp = '<div class="passage"><h1>Writing Task ' + t + '</h1><p>' + E(T.prompt) + '</p>' + (t === 1 ? '<div class="qimg">' + U.svgChart(T.chart) + '</div><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>' : '<p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>' + (S.o.mode === 'class' ? '' : '<div class="cue"><b>Ideas (practice mode only)</b><ul>' + T.ideas.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul></div>')) + '</div>';
       main.innerHTML = '<div class="split" id="split"><div class="pane" id="pLeft">' + lp + '</div><div class="divider" id="div"></div><div class="pane"><div class="w-area"><textarea id="wta" spellcheck="false" placeholder="Type your answer here…">' + E(S.texts[t]) + '</textarea><div class="w-count"><span>Minimum ' + min + ' words</span><span id="wcount"></span></div></div></div></div>';
       dividerInit(); wcUpdate();
     } else if (p === 'l') {
-      part.innerHTML = '<b>Part 1 · Listening</b><span>You will hear two recordings. Each recording is played twice. Answer Questions 1–12.</span>';
-      var hh = '<div class="single"><div class="inner">';
+      var nQ = G.qlist(ex, 'l').length;
+      part.innerHTML = '<b>Part 1 · Listening</b><span>There are ' + ex.listening.sections.length + ' sections. Each recording is played twice. Answer Questions 1–' + nQ + '.</span>';
+      var hh = '<div class="single"><div class="inner"><div class="lpanel" id="lpanel"></div>';
       groupsFor('l').forEach(function (o) {
-        hh += '<div class="qgroup" id="sec' + o.si + '"><div class="audio-bar"><span class="dot" id="dot' + o.si + '"></span><button data-play="' + o.si + '" id="pb' + o.si + '">▶ Play recording ' + (o.si + 1) + '</button><button data-stop="' + o.si + '">■ Stop</button><span class="cap" id="cap' + o.si + '">' + (S.plays[o.si] ? 'Played ' + S.plays[o.si] + ' of 2 times' : 'Press play when you are ready. You can listen twice.') + '</span></div><h3 style="margin:0 0 8px">Section ' + (o.si + 1) + '</h3><p>' + E(o.s.intro) + '</p>';
+        var f = o.groups[0].from, t = o.groups[o.groups.length - 1].to;
+        hh += '<div class="qgroup' + (S.seq && S.seq.si === o.si ? ' lp-on' : '') + '" id="sec' + o.si + '"><h3 style="margin:0 0 4px">Section ' + (o.si + 1) + ' · Questions ' + f + '–' + t + '</h3><p>' + E(o.s.intro) + '</p>';
         o.groups.forEach(function (gp) { hh += groupHead(gp.g, gp.from, gp.to); gp.g.items.forEach(function (it, i) { hh += itemHTML(gp.g.type, it, 'l' + (gp.from + i), gp.from + i, gp.g, null); }); });
         hh += '</div>';
       });
       main.innerHTML = hh + '</div></div>';
-      $$('[data-play]').forEach(function (b) { b.onclick = function () { playSection(+b.getAttribute('data-play')); }; });
-      $$('[data-stop]').forEach(function (b) { b.onclick = function () { stopAudio(); }; });
-      if (!('speechSynthesis' in w)) { $('#exMain .inner').insertAdjacentHTML('afterbegin', '<div class="notice warn">Audio is not supported on this device or browser. Please use Chrome or Edge, or ask your teacher to play the recording.</div>'); }
+      lpanelRender();
     } else {
       part.innerHTML = '<b>Part 2 · Speaking</b><span>Record your answers aloud. Tick each question when you have answered it.</span>';
       var sp = ex.speaking, hs = '<div class="single"><div class="inner">';
@@ -153,7 +160,7 @@
   function restoreFlags() { var f = $('#flagCur'); if (f) { f.checked = !!S.flags[curId()]; } }
 
   /* ---------- navigator ---------- */
-  function qCount(k) { return k === 'r' ? 25 : 12; }
+  function qCount(k) { return k === 'r' ? 25 : G.qlist(S.ex, 'l').length; }
   function answered(id) { var v = S.ans[id]; return v != null && String(v).trim() !== ''; }
   function renderNav() {
     var nav = $('#exNav'); if (!nav) { return; }
@@ -229,30 +236,102 @@
     };
   }
 
-  /* ---------- listening audio ---------- */
-  var speakTok = 0;
-  function stopAudio() { speakTok++; try { if (w.speechSynthesis) { w.speechSynthesis.cancel(); } } catch (e) { /* ignore */ } $$('.audio-bar .dot').forEach(function (d) { d.classList.remove('on'); }); }
+  /* ---------- listening audio: official exam procedure ---------- */
+  var speakTok = 0, PREVIEW = 40, NOWLISTEN = 5, GAP2 = 5, TRANSFER = 360;
+  var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+  function stopAudio() {
+    speakTok++;
+    if (S && S.seq) { clearInterval(S.seq.iv); clearTimeout(S.seq.to); S.seq.run = false; }
+    try { if (S && S.aud) { S.aud.onended = null; S.aud.onerror = null; S.aud.pause(); } } catch (e) { /* ignore */ }
+    try { if (w.speechSynthesis) { w.speechSynthesis.cancel(); } } catch (e2) { /* ignore */ }
+  }
   function pickVoice(i) {
     var v = (w.speechSynthesis.getVoices() || []).filter(function (x) { return /^en/i.test(x.lang); });
     if (!v.length) { return null; }
     var gb = v.filter(function (x) { return /en[-_]GB/i.test(x.lang); }); var pool = gb.length ? gb : v;
     return pool[i % pool.length];
   }
-  function playSection(si) {
-    if (!w.speechSynthesis) { return; }
-    if ((S.plays[si] || 0) >= 2) { U.toast('This recording has been played twice.'); return; }
-    stopAudio(); var tok = ++speakTok; S.plays[si] = (S.plays[si] || 0) + 1;
-    var sec = S.ex.listening.sections[si], cap = $('#cap' + si), dot = $('#dot' + si); if (dot) { dot.classList.add('on'); }
-    var speakers = {}, ns = 0, lines = [{ w: '', t: 'Section ' + (si + 1) + '. ' + sec.intro, narr: true }].concat(sec.script);
-    var i = 0;
+  function beep() {
+    try { var AC = w.AudioContext || w.webkitAudioContext, c = new AC(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = 0.15; o.connect(g); g.connect(c.destination); o.start(); setTimeout(function () { o.stop(); c.close(); }, 350); } catch (e) { /* ignore */ }
+  }
+  function lset(msg, big, sub) { S.seq.msg = msg; S.seq.big = big; S.seq.sub = sub || ''; lpanelPaint(); }
+  function lpanelPaint() {
+    var q = S && S.seq, el = $('#lps'); if (!q || !el) { return; }
+    el.innerHTML = '<b>' + E(q.msg) + '</b>' + (q.sub ? '<span>' + E(q.sub) + '</span>' : '');
+    var c = $('#lpc'); if (c) { c.textContent = q.big || ''; }
+  }
+  function lpanelRender() {
+    var el = $('#lpanel'); if (!el) { return; }
+    var q = S.seq;
+    if (!q) {
+      el.innerHTML = '<h3>Listening instructions</h3><ul><li>You will hear ' + S.ex.listening.sections.length + ' recordings. Each recording is played <b>twice</b>.</li><li>Before each recording you have <b>' + PREVIEW + ' seconds</b> to read the questions.</li><li>You cannot pause or replay the recordings.</li><li>At the end you have <b>6 minutes</b> to check your answers.</li><li>Use headphones and check your volume now.</li></ul><button class="btn primary" id="lstart">▶ Start the listening test</button>';
+      $('#lstart').onclick = startSeq; return;
+    }
+    el.innerHTML = '<div class="lp-row"><span class="dot' + (q.playing ? ' on' : '') + '" id="ldot"></span><div id="lps"></div><div class="lp-c" id="lpc"></div></div>';
+    lpanelPaint();
+  }
+  function startSeq() {
+    S.seq = { si: 0, run: true, msg: '', big: '', sub: '' };
+    S.aud = new Audio(SILENT); try { S.aud.play(); } catch (e) { /* ignore */ }
+    lpanelRender(); runSection(0);
+  }
+  function countdown(sec, label, done) {
+    var q = S.seq, end = Date.now() + sec * 1000;
+    clearInterval(q.iv);
+    function t() { var r = Math.max(0, Math.ceil((end - Date.now()) / 1000)); q.big = G.mmss(r); var c = $('#lpc'); if (c) { c.textContent = q.big; } if (r <= 0) { clearInterval(q.iv); done(); } }
+    q.iv = setInterval(t, 250); t();
+  }
+  function showSection(si) {
+    S.seq.si = si; $$('.qgroup').forEach(function (x) { x.classList.remove('lp-on'); });
+    var el = document.getElementById('sec' + si); if (el) { el.classList.add('lp-on'); if (el.scrollIntoView) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  }
+  function runSection(si) {
+    var q = S.seq, secs = groupsFor('l'), o = secs[si], f = o.groups[0].from, t = o.groups[o.groups.length - 1].to;
+    if (!q.run) { return; }
+    showSection(si);
+    lset('Section ' + (si + 1) + ': you have ' + PREVIEW + ' seconds to look at Questions ' + f + '–' + t + '.', '', 'Read the questions now. The recording starts automatically.');
+    countdown(PREVIEW, '', function () {
+      if (!q.run) { return; }
+      beep(); lset('Now listen.', '', 'Section ' + (si + 1) + ', Questions ' + f + '–' + t);
+      q.to = setTimeout(function () { playTwice(si, 1); }, NOWLISTEN * 1000);
+    });
+  }
+  function playTwice(si, n) {
+    var q = S.seq; if (!q.run) { return; }
+    q.playing = true; var d = $('#ldot'); if (d) { d.classList.add('on'); }
+    lset('Section ' + (si + 1) + ' · Recording ' + (n === 1 ? 'first' : 'second') + ' time', '', 'Listen carefully and answer as you listen.');
+    playClip(si, function () {
+      q.playing = false; d = $('#ldot'); if (d) { d.classList.remove('on'); }
+      if (!q.run) { return; }
+      if (n === 1) { lset('Now listen again.', '', ''); q.to = setTimeout(function () { playTwice(si, 2); }, GAP2 * 1000); }
+      else if (si + 1 < S.ex.listening.sections.length) { lset('End of Section ' + (si + 1) + '.', '', 'The next section starts shortly.'); q.to = setTimeout(function () { runSection(si + 1); }, 3000); }
+      else { endSeq(); }
+    });
+  }
+  function endSeq() {
+    var q = S.seq; lset('That is the end of the Listening Part.', '', 'You now have 6 minutes to check your answers. Then submit.');
+    $$('.qgroup').forEach(function (x) { x.classList.remove('lp-on'); });
+    countdown(TRANSFER, '', function () { if (!q.run) { return; } q.run = false; lset('Time for checking is over.', '', 'Please submit your answers.'); askSubmit(); });
+  }
+  function playClip(si, done) {
+    var sec = S.ex.listening.sections[si], tok = ++speakTok, a = S.aud, fell = false;
+    function fallback() { if (fell || tok !== speakTok) { return; } fell = true; speakSection(si, tok, done); }
+    if (!sec.audio) { fallback(); return; }
+    a.onended = function () { if (tok === speakTok && !fell) { done(); } };
+    a.onerror = fallback;
+    a.src = sec.audio; var pr; try { pr = a.play(); } catch (e) { fallback(); return; }
+    if (pr && pr.catch) { pr.catch(fallback); }
+  }
+  function speakSection(si, tok, done) {
+    if (!w.speechSynthesis) { done(); return; }
+    var sec = S.ex.listening.sections[si], speakers = {}, ns = 0, lines = [{ w: '', t: 'Section ' + (si + 1) + '. ' + sec.intro, narr: true }].concat(sec.script), i = 0;
     function next() {
       if (tok !== speakTok) { return; }
-      if (i >= lines.length) { if (dot) { dot.classList.remove('on'); } if (cap) { cap.textContent = 'Finished. Played ' + S.plays[si] + ' of 2 times' + (S.plays[si] < 2 ? ' – you may play it once more.' : '.'); } return; }
+      if (i >= lines.length) { done(); return; }
       var ln = lines[i++], u = new SpeechSynthesisUtterance(ln.t); u.lang = 'en-GB'; u.rate = 0.92;
       if (ln.narr) { u.voice = pickVoice(0); u.pitch = 1; }
       else { if (!(ln.w in speakers)) { speakers[ln.w] = ns++; } var k = speakers[ln.w]; u.voice = pickVoice(k + 1); u.pitch = k % 2 ? 1.2 : 0.85; }
       u.onend = function () { setTimeout(next, ln.narr ? 1500 : 450); }; u.onerror = function () { setTimeout(next, 100); };
-      if (cap) { cap.textContent = ln.narr ? 'Listen to the introduction…' : 'Playing recording ' + (si + 1) + ' (' + Math.min(i - 1, sec.script.length) + '/' + sec.script.length + ')'; }
       w.speechSynthesis.speak(u);
     }
     next();
@@ -288,14 +367,14 @@
 
   /* ---------- submit ---------- */
   function counts() {
-    var o = { r: 0, l: 0 }, i; for (i = 1; i <= 25; i++) { if (answered('r' + i)) { o.r++; } } for (i = 1; i <= 12; i++) { if (answered('l' + i)) { o.l++; } }
+    var o = { r: 0, l: 0 }, i; for (i = 1; i <= 25; i++) { if (answered('r' + i)) { o.r++; } } var nl = G.qlist(S.ex, 'l').length; for (i = 1; i <= nl; i++) { if (answered('l' + i)) { o.l++; } } o.nl = nl;
     o.fl = Object.keys(S.flags).filter(function (k) { return S.flags[k]; }).length; return o;
   }
   function askSubmit() {
     var c = counts(), msg = '';
     S.list.forEach(function (p) {
       if (p.k === 'r') { msg += '<li>Reading: ' + c.r + ' of 25 answered</li>'; }
-      if (p.k === 'l') { msg += '<li>Listening: ' + c.l + ' of 12 answered</li>'; }
+      if (p.k === 'l') { msg += '<li>Listening: ' + c.l + ' of ' + c.nl + ' answered</li>'; }
       if (p.k === 'w') { msg += '<li>Writing: Task 1 ' + U.wc(S.texts[1]) + ' words, Task 2 ' + U.wc(S.texts[2]) + ' words</li>'; }
       if (p.k === 's') { msg += '<li>Speaking: ' + Object.keys(S.spoke).filter(function (k) { return S.spoke[k]; }).length + ' answers ticked</li>'; }
     });
@@ -359,7 +438,7 @@
   function reviewTable(R) {
     var r = R.r, k = r.rd ? 'r' : 'l', b = (r.rd || r.ls).b, ql = G.qlist(R.ex, k), heads = R.ex.reading.headings;
     var rows = ql.map(function (q, i) {
-      var g = R.ans[q.id], ok = b[i] === '1', gt = g == null || g === '' ? '—' : q.type === 'mh' ? 'Heading ' + g : q.type === 'tfng' ? { T: 'TRUE', F: 'FALSE', NG: 'NOT GIVEN' }[g] : q.type === 'mcq' ? g : g;
+      var g = R.ans[q.id], ok = b[i] === '1', gt = g == null || g === '' ? '—' : q.type === 'mh' ? 'Heading ' + g : q.type === 'tfng' || q.type === 'tf' ? { T: 'TRUE', F: 'FALSE', NG: 'NOT GIVEN' }[g] : q.type === 'mcq' ? g : g;
       var qt = q.type === 'mh' ? q.item.label : q.item.t;
       return '<tr><td>' + q.n + '</td><td>' + E(qt) + '</td><td>' + E(gt) + '</td><td><b>' + E(G.keyText(q)) + (q.type === 'mh' ? ' – ' + E(heads[q.item.a - 1]) : '') + '</b></td><td><span class="mk ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓' : '✗') + '</span></td></tr>';
     }).join('');

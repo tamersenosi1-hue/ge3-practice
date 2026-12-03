@@ -53,43 +53,413 @@ writing: {
   }
 },
 listening: { sections: [
-  { intro: 'You will hear a visitor, Hana, talking to a tourist information officer about renting a cottage for a week.',
-    script: [
-      { w: 'Officer', t: 'Good morning. How can I help you?' },
-      { w: 'Hana', t: 'Hi. I am looking for a quiet place to stay for a week next month. I am studying online, so I need good internet.' },
-      { w: 'Officer', t: 'Of course. We have a cottage in the village of Brookdale. That is B, R, O, O, K, D, A, L, E. It costs thirty-five pounds a night, and the internet is free.' },
-      { w: 'Hana', t: 'That sounds fine. How far is it from the train station?' },
-      { w: 'Officer', t: 'About two kilometres. You can walk, or there is a bus every hour. The bus ticket costs two pounds.' },
-      { w: 'Hana', t: 'Great. Is there a shop nearby?' },
-      { w: 'Officer', t: 'There is a small bakery next to the cottage. But the supermarket is further away, in the town of Ashby.' },
-      { w: 'Hana', t: 'And what can I do in the evenings?' },
-      { w: 'Officer', t: 'On Thursdays there is a folk music night at the village hall. And on Sunday morning you can join a free guided walk. It starts at ten o\'clock.' },
-      { w: 'Hana', t: 'Perfect. I would like to book it, please.' }],
-    qs: [
-      { type: 'fill', instr: 'Complete the notes. Write ONE WORD AND/OR A NUMBER.', items: [
-        { t: 'Name of the village: ____', a: ['Brookdale'] },
-        { t: 'Cost of the cottage per night: £ ____', a: ['35', 'thirty-five', 'thirty five'] },
-        { t: 'Bus ticket price: £ ____', a: ['2', 'two'] },
-        { t: 'Guided walk starts at ____ on Sunday morning', a: ['10', 'ten', '10 o\'clock', 'ten o\'clock', '10am', '10 am'] }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'Why does Hana need good internet?', o: ['To study online', 'To watch films', 'To phone her family'], a: 'A' },
-        { t: 'How far is the cottage from the station?', o: ['One kilometre', 'Two kilometres', 'Twelve kilometres'], a: 'B' },
-        { t: 'Where is the supermarket?', o: ['In Brookdale', 'Next to the cottage', 'In Ashby'], a: 'C' }] }] },
-  { intro: 'You will hear a radio presenter giving advice about packing for a long trip.',
-    script: [
-      { w: '', t: 'Welcome to Travel Talk. Today I want to talk about how to pack for a long trip. Many people take too much. A good rule is to take only what you can carry comfortably for ten minutes.' },
-      { w: '', t: 'Experienced travellers say a bag of seven kilograms is enough for a month. Start by choosing clothes in the same colours, so you can mix them. Take three shirts, two pairs of trousers and one warm jacket. You can wash clothes in the sink, and they will dry overnight.' },
-      { w: '', t: 'Shoes are heavy, so wear your heaviest pair on the plane. Next, think about documents. Keep a paper copy of your passport in a separate bag, and save a photo of it on your phone.' },
-      { w: '', t: 'Finally, leave some space in your bag. You will almost certainly buy something on the way, and nobody wants to carry extra things in their arms at the airport.' }],
-    qs: [
-      { type: 'tfng', instr: 'Choose TRUE, FALSE or NOT GIVEN.', items: [
-        { t: 'Experienced travellers say seven kilograms is enough for a month.', a: 'T' },
-        { t: 'A traveller should pack six shirts.', a: 'F' },
-        { t: 'It is cheaper to buy clothes abroad than to pack them.', a: 'NG' }] },
-      { type: 'mcq', instr: 'Choose the correct letter, A, B or C.', items: [
-        { t: 'Where should travellers keep a paper copy of their passport?', o: ['In their pocket', 'In a separate bag', 'At home'], a: 'B' },
-        { t: 'Why should travellers leave space in their bag?', o: ['Airlines require it', 'To carry food', 'To bring back things they buy'], a: 'C' }] }] }
-]},
+ {
+  "intro": "You will hear a radio interview with Daniel Reeves, who runs a cycling holiday company.",
+  "audio": "audio/e01s1.mp3",
+  "dur": 165,
+  "script": [
+   {
+    "w": "Host",
+    "t": "Welcome to Morning Travel. My guest today is Daniel Reeves, who runs a company called Quiet Roads, offering cycling holidays in the countryside. Daniel, welcome."
+   },
+   {
+    "w": "Daniel",
+    "t": "Thank you for inviting me."
+   },
+   {
+    "w": "Host",
+    "t": "Daniel, I understand you used to work with coach tours, not bicycles. How did the idea for Quiet Roads begin?"
+   },
+   {
+    "w": "Daniel",
+    "t": "Well, I managed coach tours for almost ten years. A friend of mine kept telling me to try something different, but I didn't listen to him at first. I also hurt my knee on a walking holiday once, but that was much later. What really changed my mind was a trip in two thousand and sixteen. My passengers were sitting on the coach, tired and bored, while a group of cyclists passed us, laughing and waving. That was the moment I decided to change."
+   },
+   {
+    "w": "Host",
+    "t": "And how big are your groups?"
+   },
+   {
+    "w": "Daniel",
+    "t": "We started with twelve people, which was far too many for the narrow country lanes. Now the maximum is eight, with two guides. Six would be perfect, but the business needs eight to survive."
+   },
+   {
+    "w": "Host",
+    "t": "When do most people come? I imagine summer is the busiest season."
+   },
+   {
+    "w": "Daniel",
+    "t": "That is what everybody expects, but actually it is autumn. The weather is mild, the leaves turn red, and the villages are quiet. Spring comes second, and summer is only third."
+   },
+   {
+    "w": "Host",
+    "t": "What does a typical day look like?"
+   },
+   {
+    "w": "Daniel",
+    "t": "We leave after breakfast, at about nine. We cycle around thirty kilometres, including a long lunch stop. Every guest receives a small cloth bag, and we encourage them to fill it with local food from the markets, such as cheese, bread and fruit. In the afternoon we continue, and every day we finish at a different village inn, where the luggage is already waiting for us."
+   },
+   {
+    "w": "Host",
+    "t": "That sounds lovely. Do your guests take anything home with them?"
+   },
+   {
+    "w": "Daniel",
+    "t": "Yes. On the last evening, each person is given a printed map with their route marked on it. It is a nice souvenir, and many guests frame it."
+   },
+   {
+    "w": "Host",
+    "t": "I haven't ridden a bike since school. Could I join one of your tours?"
+   },
+   {
+    "w": "Daniel",
+    "t": "Of course. Many of our guests are beginners, so we choose flat routes and we ride slowly. And if the hills worry you, we have electric bikes. They cost ten pounds extra per day."
+   },
+   {
+    "w": "Host",
+    "t": "What happens if the weather is bad?"
+   },
+   {
+    "w": "Daniel",
+    "t": "We cycle in light rain, and we provide waterproof jackets. But in heavy rain or storms, it is not safe, so we stay at the inn and run a cooking class instead."
+   },
+   {
+    "w": "Host",
+    "t": "Daniel, thank you very much for talking to us."
+   },
+   {
+    "w": "Daniel",
+    "t": "My pleasure."
+   }
+  ],
+  "qs": [
+   {
+    "type": "mcq",
+    "instr": "Choose the correct letter, A, B or C.",
+    "items": [
+     {
+      "t": "What made Daniel decide to start the cycling tours?",
+      "o": [
+       "An injury on holiday",
+       "Seeing his coach passengers look bored",
+       "Advice from a friend"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "What is the maximum number of people in a group?",
+      "o": [
+       "Six",
+       "Eight",
+       "Twelve"
+      ],
+      "a": "B"
+     },
+     {
+      "t": "Which is the busiest season for Quiet Roads?",
+      "o": [
+       "Spring",
+       "Summer",
+       "Autumn"
+      ],
+      "a": "C"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "items": [
+     {
+      "t": "What do guests put in their cloth bags?",
+      "a": [
+       "local food",
+       "food",
+       "local food from the markets"
+      ]
+     },
+     {
+      "t": "Where do the groups finish each day?",
+      "a": [
+       "village inn",
+       "a village inn",
+       "a different village inn",
+       "at a village inn",
+       "different village inn"
+      ]
+     },
+     {
+      "t": "What is each guest given on the last evening?",
+      "a": [
+       "printed map",
+       "a printed map",
+       "map",
+       "a map",
+       "route map",
+       "a printed route map"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Beginners are not allowed to join the tours.",
+      "a": "F"
+     },
+     {
+      "t": "Guests can hire electric bikes for an extra fee.",
+      "a": "T"
+     },
+     {
+      "t": "The groups continue to cycle in heavy rain.",
+      "a": "F"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a student, Nadia, phoning an outdoor centre about a summer camp.",
+  "audio": "audio/e01s2.mp3",
+  "dur": 109,
+  "script": [
+   {
+    "w": "Clerk",
+    "t": "Good morning, Oakridge Outdoor Centre. How can I help you?"
+   },
+   {
+    "w": "Nadia",
+    "t": "Hello. I would like some information about the summer camp for university students, please."
+   },
+   {
+    "w": "Clerk",
+    "t": "Of course. The camp takes place at our lodge in the hills."
+   },
+   {
+    "w": "Nadia",
+    "t": "Sorry, what is the lodge called exactly?"
+   },
+   {
+    "w": "Clerk",
+    "t": "It is called Oakridge Lodge. That is O, A, K, R, I, D, G, E. The same name as the centre."
+   },
+   {
+    "w": "Nadia",
+    "t": "Thank you. And when does the camp start?"
+   },
+   {
+    "w": "Clerk",
+    "t": "It begins on the fourteenth of August. At first we planned ten days, but now it lasts seven days, so it finishes on the twentieth."
+   },
+   {
+    "w": "Nadia",
+    "t": "I see. And how much does it cost?"
+   },
+   {
+    "w": "Clerk",
+    "t": "The normal price is two hundred and fifty pounds. But there is a student discount, so for you it is two hundred and forty-five pounds, and that includes all meals."
+   },
+   {
+    "w": "Nadia",
+    "t": "That is good. What do I need to bring?"
+   },
+   {
+    "w": "Clerk",
+    "t": "We provide the tents and the sleeping bags. Please bring walking boots, and a torch for the night walk. You do not need an umbrella, because we lend waterproof coats."
+   },
+   {
+    "w": "Nadia",
+    "t": "And what kind of activities will we do?"
+   },
+   {
+    "w": "Clerk",
+    "t": "On the first day we do orienteering, which means finding your way with a map. On the second day we go kayaking on the lake, and on the third day there is rock climbing. Most students say the kayaking is their favourite."
+   },
+   {
+    "w": "Nadia",
+    "t": "It sounds great. How do I book?"
+   },
+   {
+    "w": "Clerk",
+    "t": "You need to send the booking form by Wednesday, but the payment is not due until Friday. After that, we cannot keep your place."
+   },
+   {
+    "w": "Nadia",
+    "t": "Perfect. I will send the form today. Thank you for your help."
+   },
+   {
+    "w": "Clerk",
+    "t": "You are welcome. Goodbye."
+   }
+  ],
+  "qs": [
+   {
+    "type": "fill",
+    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "items": [
+     {
+      "t": "Name of the lodge: ____ Lodge",
+      "a": [
+       "Oakridge"
+      ]
+     },
+     {
+      "t": "Camp finishes on: ____ August",
+      "a": [
+       "20",
+       "20th",
+       "twentieth",
+       "the twentieth",
+       "the 20th"
+      ]
+     },
+     {
+      "t": "Student price: £ ____",
+      "a": [
+       "245",
+       "two hundred and forty-five",
+       "two hundred and forty five"
+      ]
+     },
+     {
+      "t": "Special item to bring for the night walk: a ____",
+      "a": [
+       "torch"
+      ]
+     },
+     {
+      "t": "Activity on the second day: ____",
+      "a": [
+       "kayaking"
+      ]
+     },
+     {
+      "t": "Payment must be made by: ____",
+      "a": [
+       "Friday"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "intro": "You will hear a university lecturer giving a talk about sleep and learning.",
+  "audio": "audio/e01s3.mp3",
+  "dur": 145,
+  "script": [
+   {
+    "w": "",
+    "t": "Good morning, everyone. Today I am going to talk about sleep, and in particular why students who sleep well tend to learn better."
+   },
+   {
+    "w": "",
+    "t": "Let me begin with a common belief, that adults can manage perfectly well on five or six hours of sleep. Research from several universities suggests that this is wrong. Most adults actually need between seven and nine hours each night, and people who regularly sleep less are more likely to make mistakes and forget information."
+   },
+   {
+    "w": "",
+    "t": "In one well-known study, researchers followed two hundred students for a whole semester. Surprisingly, the students who went to bed at the same time every night achieved higher grades than those who slept for longer but at irregular times. So it seems that regular sleep may be more important than long sleep."
+   },
+   {
+    "w": "",
+    "t": "Now, what happens in the brain? During the day, we collect new information in a small area called the hippocampus. You can think of it as a temporary store. Then, at night, especially during deep sleep, this information is moved to another area called the cortex, where it becomes long-term memory. Without enough deep sleep, this transfer does not work properly."
+   },
+   {
+    "w": "",
+    "t": "Some of you may ask about naps. A short nap of about twenty minutes can improve your alertness in the afternoon. However, a long nap can leave you feeling more tired, so I do not recommend it."
+   },
+   {
+    "w": "",
+    "t": "So, what can you do? I would like to give you five practical suggestions. First, keep a regular bedtime, and get up at the same time every day, even at weekends. Second, put away your screens, such as phones and tablets, at least one hour before you sleep, because the light from them keeps the brain awake. Third, avoid drinking coffee after lunch. Caffeine stays in the body for many hours. Fourth, make sure your bedroom is dark and cool. And finally, spend ten minutes in the evening reviewing your most important notes. This simple habit helps the brain to store them while you sleep."
+   },
+   {
+    "w": "",
+    "t": "In the next session, we will look at how stress affects memory. Thank you for listening."
+   }
+  ],
+  "qs": [
+   {
+    "type": "tf",
+    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "items": [
+     {
+      "t": "Most adults can work well on five hours of sleep.",
+      "a": "F"
+     },
+     {
+      "t": "Going to bed at regular times was more helpful than sleeping longer.",
+      "a": "T"
+     },
+     {
+      "t": "The lecturer recommends long naps in the afternoon.",
+      "a": "F"
+     }
+    ]
+   },
+   {
+    "type": "sa",
+    "instr": "Answer the questions. Write ONE WORD ONLY for each answer.",
+    "items": [
+     {
+      "t": "Which part of the brain stores new information during the day?",
+      "a": [
+       "hippocampus",
+       "the hippocampus"
+      ]
+     },
+     {
+      "t": "Where does information go to become long-term memory?",
+      "a": [
+       "cortex",
+       "the cortex"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "fill",
+    "instr": "Complete the summary. Write ONE WORD ONLY for each answer.",
+    "items": [
+     {
+      "t": "Students should keep a ____ bedtime, even at weekends.",
+      "a": [
+       "regular"
+      ]
+     },
+     {
+      "t": "They should put away ____ one hour before sleeping.",
+      "a": [
+       "screens",
+       "phones",
+       "tablets"
+      ]
+     },
+     {
+      "t": "They should avoid drinking ____ after lunch.",
+      "a": [
+       "coffee",
+       "caffeine"
+      ]
+     },
+     {
+      "t": "Their bedroom should be dark and ____.",
+      "a": [
+       "cool"
+      ]
+     },
+     {
+      "t": "They should review their notes in the ____.",
+      "a": [
+       "evening"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+] },
 speaking: {
   part1: ['Where do you live, and what do you like about it?', 'Do you enjoy travelling? Why or why not?', 'Tell me about the last trip you took.', 'Do you prefer to travel with family or with friends?'],
   part2: { topic: 'Describe a place you visited that you would like to visit again.', bullets: ['where the place is', 'when you went there', 'what you did there', 'why you would like to go again'], end: 'And explain why this place was special for you.' },

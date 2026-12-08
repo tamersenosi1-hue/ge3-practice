@@ -431,3 +431,4 @@ mark.hl{background:var(--e-hl);color:var(--e-hl-ink);cursor:pointer;padding:0}
 [data-contrast=wob] .lbar{background:#000;color:#fff;border-color:#fff}[data-contrast=yob] .lbar{background:#000;color:#ff0;border-color:#ff0}
 @media(max-width:700px){.lbar{padding:5px 8px}.lbar .lone .btn{padding:4px 8px}.lt{padding:4px 6px}}
 .ex-part.off{padding:0;border:0;height:0;overflow:hidden}
+.lwrap .split{height:auto;flex:1;min-height:0}.lwrap .pane{padding-top:14px}

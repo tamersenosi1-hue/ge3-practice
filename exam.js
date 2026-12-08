@@ -102,17 +102,19 @@
       groupsFor('r').forEach(function (o) { if ((o.g.p || 0) === rs) { if (!lo.f) { lo.f = o.from; } lo.t = o.to; } });
       var tabs = '';
       if (ps.length > 1) {
-        tabs = '<div class="rtabs">' + ps.map(function (x, i) { var f = 99, t = 0; groupsFor('r').forEach(function (o) { if ((o.g.p || 0) === i) { f = Math.min(f, o.from); t = o.to; } }); return '<button class="rtab' + (i === rs ? ' on' : '') + '" data-rs="' + i + '">Section ' + (i + 1) + ' · Q' + f + '–' + t + '</button>'; }).join('') + '</div>';
+        tabs = '<span class="lt-w">' + ps.map(function (x, i) { var f = 99, t = 0; groupsFor('r').forEach(function (o) { if ((o.g.p || 0) === i) { f = Math.min(f, o.from); t = o.to; } }); return '<button class="lt' + (i === rs ? ' on' : '') + '" data-rs="' + i + '">Section ' + (i + 1) + ' · Q' + f + '–' + t + '</button>'; }).join('') + '</span>';
       }
+      var rbar = '<div class="lbar"><div class="lb-row"><div id="lps"><b>Reading · Section ' + (rs + 1) + ' of ' + ps.length + '</b><span>Read the passage and answer Questions ' + lo.f + '–' + lo.t + '. About 60 minutes for Questions 1–25.</span></div>' + tabs + '<button class="btn small" id="lfull" title="Full screen">⛶</button></div></div>';
       var left = S.pass || ('<div class="passage"><h1>' + E(pp.title) + '</h1>' + pp.paras.map(function (t, i) { return '<p>' + (pp.lettered ? '<span class="pl">' + String.fromCharCode(65 + i) + '</span>' : '') + E(t) + '</p>'; }).join('') + '</div>');
-      var right = tabs + groupsFor('r').filter(function (o) { return (o.g.p || 0) === rs; }).map(function (o) {
+      var right = groupsFor('r').filter(function (o) { return (o.g.p || 0) === rs; }).map(function (o) {
         var s = '<div class="qgroup">' + groupHead(o.g, o.from, o.to);
         if (o.g.type === 'mh') { s += '<div class="hbox"><b>List of headings</b><ol>' + pp.headings.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ol>' + (o.g.example ? '<p class="ex"><b>Example:</b> ' + E(o.g.example.label.replace('Paragraph ', '')) + ' = ' + o.g.example.a + '</p>' : '') + '</div>'; }
         if (o.g.box) { s += '<div class="hbox wbox"><b>Words</b><div class="wb">' + o.g.box.map(function (x) { return '<span>' + E(x) + '</span>'; }).join('') + '</div></div>'; }
         o.g.items.forEach(function (it, i) { s += itemHTML(o.g.type, it, 'r' + (o.from + i), o.from + i, o.g, pp.headings); });
         return s + '</div>';
-      }).join('') + (ps.length > 1 ? '<div class="rnav">' + (rs > 0 ? '<button class="btn" data-rs="' + (rs - 1) + '">← Reading Section ' + rs + '</button>' : '') + (rs < ps.length - 1 ? '<button class="btn primary" data-rs="' + (rs + 1) + '">Reading Section ' + (rs + 2) + ' →</button>' : '') + '</div>' : '');
-      main.innerHTML = '<div class="split" id="split"><div class="pane" id="pLeft">' + left + '</div><div class="divider" id="div"></div><div class="pane" id="pRight">' + right + '</div></div>';
+      }).join('');
+      main.innerHTML = '<div class="lwrap">' + rbar + '<div class="split" id="split"><div class="pane" id="pLeft">' + left + '</div><div class="divider" id="div"></div><div class="pane" id="pRight">' + right + '</div></div></div>';
+      part.classList.add('off'); var rf = $('#lfull'); if (rf) { rf.onclick = lfull; }
       $$('[data-rs]').forEach(function (bt) { bt.onclick = function () { S.rsec = +bt.getAttribute('data-rs'); renderPart(); }; });
       dividerInit(); hlInit();
     } else if (p === 'w') {

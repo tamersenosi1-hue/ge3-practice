@@ -7,7 +7,7 @@
 
   function lMins(ex) {
     var t = 0, ok = true; ex.listening.sections.forEach(function (s) { if (s.dur) { t += 40 + 5 + 2 * s.dur + 5 + 3; } else { ok = false; } });
-    return ok ? Math.ceil((t + 360) / 60) + 1 : 40;
+    return ok ? Math.ceil((t + 420) / 60) + 1 : 40;
   }
   /* ---------- start ---------- */
   G.startExam = function (o) {
@@ -89,7 +89,35 @@
     return h + '</div></div></div>';
   }
   function groupHead(g, from, to) {
-    return '<div class="gh"><b>Question' + (to > from ? 's ' + from + '–' + to : ' ' + from) + '</b>' + E(g.instr) + '</div>';
+    return '<div class="gh"><b>Question' + (to > from ? 's ' + from + '–' + to : ' ' + from) + '</b>' + E(g.instr).split('|').join('<br>') + '</div>';
+  }
+  function exampleHTML(g) {
+    var e = g.example; if (!e) { return ''; }
+    if (g.table) { return ''; }
+    return '<div class="exbox"><b><i>Example</i></b><p>' + E(e.t) + '</p>' + e.o.map(function (o, i) { var L = 'ABCD'[i], on = L === e.a; return '<div class="exo' + (on ? ' ok' : '') + '"><b>' + L + '</b> ' + E(o) + '</div>'; }).join('') + '</div>';
+  }
+  function splitRow(t) {
+    var k = t.search(/_{3,}/), c = t.indexOf(':');
+    if (c > -1 && c < k) { return [t.slice(0, c), t.slice(c + 1).trim()]; }
+    return [t.slice(0, k).trim(), t.slice(k)];
+  }
+  function blankIn(txt, id, v) { return E(txt).replace(/_{3,}/, '<input type="text" name="' + id + '" autocomplete="off" spellcheck="false" value="' + E(v || '') + '">'); }
+  function tableHTML(gp) {
+    var g = gp.g, h = '<table class="ltbl"><tbody>';
+    if (g.example) { h += '<tr class="exr"><td><b><i>Example:</i></b><br>' + E(g.example.l) + '</td><td><u>' + E(g.example.t) + '</u></td></tr>'; }
+    g.items.forEach(function (it, i) {
+      var n = gp.from + i, id = 'l' + n, v = S.ans[id], r = splitRow(it.t);
+      h += '<tr class="q' + (S.flags[id] ? ' flagged' : '') + '" id="q-' + id + '" data-id="' + id + '"><td><b>' + E(r[0]) + '</b></td><td><b class="qn2">' + n + ')</b> ' + blankIn(r[1], id, v) + '</td></tr>';
+    });
+    return h + '</tbody></table>';
+  }
+  function notesHTML(gp) {
+    var g = gp.g, h = '<div class="nbox">';
+    g.items.forEach(function (it, i) {
+      var n = gp.from + i, id = 'l' + n, v = S.ans[id];
+      h += '<p class="q' + (S.flags[id] ? ' flagged' : '') + '" id="q-' + id + '" data-id="' + id + '">' + blankIn(it.t.replace(/_{3,}/, '(' + n + ') ____'), id, v) + '</p>';
+    });
+    return h + '</div>';
   }
 
   /* ---------- render parts ---------- */
@@ -104,7 +132,7 @@
       if (ps.length > 1) {
         tabs = '<span class="lt-w">' + ps.map(function (x, i) { var f = 99, t = 0; groupsFor('r').forEach(function (o) { if ((o.g.p || 0) === i) { f = Math.min(f, o.from); t = o.to; } }); return '<button class="lt' + (i === rs ? ' on' : '') + '" data-rs="' + i + '">Section ' + (i + 1) + ' · Q' + f + '–' + t + '</button>'; }).join('') + '</span>';
       }
-      var rbar = '<div class="lbar"><div class="lb-row"><div id="lps"><b>Reading · Section ' + (rs + 1) + ' of ' + ps.length + '</b><span>Read the passage and answer Questions ' + lo.f + '–' + lo.t + '. About 60 minutes for Questions 1–25.</span></div>' + tabs + '<button class="btn small" id="lfull" title="Full screen">⛶</button></div></div>';
+      var rbar = '<div class="lbar"><div class="lb-row"><div id="lps"><b>Reading · Section ' + (rs + 1) + ' of ' + ps.length + '</b><span>Answer Questions ' + lo.f + '–' + lo.t + '. You have 60 minutes for all 25 questions. No extra time is given at the end.</span></div>' + tabs + '<button class="btn small" id="lfull" title="Full screen">⛶</button></div></div>';
       var left = S.pass || ('<div class="passage"><h1>' + E(pp.title) + '</h1>' + pp.paras.map(function (t, i) { return '<p>' + (pp.lettered ? '<span class="pl">' + String.fromCharCode(65 + i) + '</span>' : '') + E(t) + '</p>'; }).join('') + '</div>');
       var right = groupsFor('r').filter(function (o) { return (o.g.p || 0) === rs; }).map(function (o) {
         var s = '<div class="qgroup">' + groupHead(o.g, o.from, o.to);
@@ -119,8 +147,8 @@
       dividerInit(); hlInit();
     } else if (p === 'w') {
       var t = S.task, T = t === 1 ? ex.writing.task1 : ex.writing.task2, min = t === 1 ? 150 : 250;
-      part.innerHTML = '<b>Part 2 · Writing · Task ' + t + '</b><span>You should spend about ' + (t === 1 ? 25 : 45) + ' minutes on this task. Write at least ' + min + ' words.</span>';
-      var lp = '<div class="passage"><h1>Writing Task ' + t + '</h1><p>' + E(T.prompt) + '</p>' + (t === 1 ? '<div class="qimg">' + U.svgChart(T.chart) + '</div><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>' : '<p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>' + (S.o.mode === 'class' ? '' : '<div class="cue"><b>Ideas (practice mode only)</b><ul>' + T.ideas.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul></div>')) + '</div>';
+      part.innerHTML = '<b>Part 2 · Writing · Task ' + t + '</b><span>Task ' + t + ' of 2 · about ' + (t === 1 ? 25 : 45) + ' minutes · at least ' + min + ' words</span>';
+      var lp = '<div class="passage"><h1>Writing Task ' + t + '</h1><p><i>You should spend about ' + (t === 1 ? 25 : 45) + ' minutes on this task.</i></p>' + (t === 2 ? '<p>Write about the following topic:</p>' : '') + '<p>' + E(T.prompt) + '</p>' + (t === 1 ? '<div class="qimg">' + U.svgChart(T.chart) + '</div><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p><b>Write at least 150 words.</b></p>' : '<p>Give reasons for your answer and include any relevant examples from your own experience.</p><p><b>Write at least 250 words.</b></p>' + (S.o.mode === 'class' ? '' : '<div class="cue"><b>Ideas (practice mode only)</b><ul>' + T.ideas.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul></div>')) + '</div>';
       main.innerHTML = '<div class="split" id="split"><div class="pane" id="pLeft">' + lp + '</div><div class="divider" id="div"></div><div class="pane"><div class="w-area"><textarea id="wta" spellcheck="false" placeholder="Type your answer here…">' + E(S.texts[t]) + '</textarea><div class="w-count"><span>Minimum ' + min + ' words</span><span id="wcount"></span></div></div></div></div>';
       dividerInit(); wcUpdate();
     } else if (p === 'l') {
@@ -131,7 +159,7 @@
       groupsFor('l').forEach(function (o) {
         var f = o.groups[0].from, t = o.groups[o.groups.length - 1].to;
         hh += '<div class="qgroup lsec" data-lsec="' + o.si + '" id="sec' + o.si + '"><h3 style="margin:0 0 4px">Section ' + (o.si + 1) + ' · Questions ' + f + '–' + t + '</h3><p>' + E(o.s.intro) + '</p>';
-        o.groups.forEach(function (gp) { hh += groupHead(gp.g, gp.from, gp.to); gp.g.items.forEach(function (it, i) { hh += itemHTML(gp.g.type, it, 'l' + (gp.from + i), gp.from + i, gp.g, null); }); });
+        o.groups.forEach(function (gp) { hh += groupHead(gp.g, gp.from, gp.to) + exampleHTML(gp.g); if (gp.g.table) { hh += tableHTML(gp); } else if (gp.g.notes) { hh += notesHTML(gp); } else { gp.g.items.forEach(function (it, i) { hh += itemHTML(gp.g.type, it, 'l' + (gp.from + i), gp.from + i, gp.g, null); }); } });
         hh += '</div>';
       });
       main.innerHTML = hh + '</div></div></div>';
@@ -252,7 +280,7 @@
   }
 
   /* ---------- listening audio: official exam procedure ---------- */
-  var speakTok = 0, PREVIEW = 40, NOWLISTEN = 5, GAP2 = 5, TRANSFER = 360;
+  var speakTok = 0, PREVIEW = 40, NOWLISTEN = 5, GAP2 = 5, TRANSFER = 420;
   var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
   function stopAudio() {
     speakTok++;
@@ -295,7 +323,7 @@
     var el = $('#linfo'); if (!el) { return; }
     if (S.seq || !S.linfo) { el.style.display = 'none'; el.innerHTML = ''; return; }
     el.style.display = '';
-    el.innerHTML = '<h3>Listening instructions</h3><ul><li>You will hear ' + S.ex.listening.sections.length + ' recordings. Each recording is played <b>twice</b>.</li><li>Before each recording you have <b>' + PREVIEW + ' seconds</b> to read the questions.</li><li>You cannot pause or replay the recordings.</li><li>At the end you have <b>6 minutes</b> to check your answers.</li><li>Use headphones and check your volume now.</li></ul>' + (S.lnote ? '<p class="lnote">' + E(S.lnote) + '</p>' : '');
+    el.innerHTML = '<h3>Listening instructions</h3><ul><li>You will hear ' + S.ex.listening.sections.length + ' recordings. Each recording is played <b>twice</b>.</li><li>Before each recording you have <b>' + PREVIEW + ' seconds</b> to read the questions.</li><li>You cannot pause or replay the recordings.</li><li>At the end you have <b>7 minutes</b> to transfer your answers.</li><li>Use headphones and check your volume now.</li></ul>' + (S.lnote ? '<p class="lnote">' + E(S.lnote) + '</p>' : '');
   }
   function lpanelPaint() {
     var q = S && S.seq, el = $('#lps'); if (!q || !el) { return; }
@@ -364,7 +392,7 @@
     });
   }
   function endSeq() {
-    var q = S.seq; lset('That is the end of the Listening Part.', '', 'You now have 6 minutes to check your answers. Then submit.');
+    var q = S.seq; lset('That is the end of the Listening Part.', '', 'You now have 7 minutes to transfer your answers onto the answer sheet. Then submit.');
     countdown(TRANSFER, 'Finish and submit now', function () { if (!q.run) { return; } q.run = false; lset('Time for checking is over.', '', 'Please submit your answers.'); askSubmit(); });
   }
   function playClip(si, done) {

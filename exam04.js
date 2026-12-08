@@ -52,7 +52,7 @@ reading: {
   {
    "type": "mh",
    "p": 0,
-   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the following headings 1–5 choose a suitable title for each paragraph. Write the correct number on your answer sheet. The first one has been done for you. (WRITE ONLY THE CORRECT NUMBER)",
    "example": {
     "label": "Paragraph E",
     "a": 2
@@ -79,7 +79,7 @@ reading: {
   {
    "type": "tfng",
    "p": 0,
-   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "instr": "Do the following statements agree with the information given in the Reading Passage?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information|NOT GIVEN (NG) if there is no information on this",
    "items": [
     {
      "t": "Plastic production has grown a great deal since the 1950s.",
@@ -119,7 +119,7 @@ reading: {
     "strong",
     "turtles"
    ],
-   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "instr": "Complete the text below with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words. Write the words in the correct space on your answer sheet.",
    "items": [
     {
      "t": "Plastic is cheap, light and ____.",
@@ -156,7 +156,7 @@ reading: {
   {
    "type": "mcq",
    "p": 1,
-   "instr": "Choose the correct letter, A, B or C.",
+   "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
    "items": [
     {
      "t": "Where did most of the plastic on the shore come from?",
@@ -208,7 +208,7 @@ reading: {
   {
    "type": "fill",
    "p": 1,
-   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "instr": "Complete the sentence below with a word taken from Reading Section 2.|Use ONE word for your answer. Write the word in the correct space on your answer sheet.",
    "items": [
     {
      "t": "Many people used their cheap \"reusable\" plastic bags only ____.",
@@ -221,7 +221,7 @@ reading: {
   {
    "type": "sa",
    "p": 1,
-   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer. Write the answer in the correct space on your answer sheet.",
    "items": [
     {
      "t": "How many shops had joined the campaign after a year?",
@@ -276,7 +276,7 @@ writing: {
 },
 listening: { sections: [
  {
-  "intro": "You will hear two students, Aisha and Ben, planning a beach clean-up.",
+  "intro": "Listen to the conversation between two students, Aisha and Ben, and as you listen answer questions 1–9. You will hear the conversation twice. At the end of the listening test, you will have 7 minutes to transfer your answers onto the answer sheet.",
   "audio": "e04s1.mp3",
   "dur": 106,
   "script": [
@@ -348,7 +348,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "mcq",
-    "instr": "Choose the correct letter, A, B or C.",
+    "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
     "items": [
      {
       "t": "Where will the clean-up take place?",
@@ -377,11 +377,20 @@ listening: { sections: [
       ],
       "a": "B"
      }
-    ]
+    ],
+    "example": {
+     "t": "Aisha and Ben are planning to clean a",
+     "o": [
+      "park",
+      "beach",
+      "river"
+     ],
+     "a": "B"
+    }
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "What will the cafe provide for the volunteers?",
@@ -393,11 +402,7 @@ listening: { sections: [
      {
       "t": "Where will everyone meet?",
       "a": [
-       "car park",
-       "the car park",
-       "in the car park",
-       "cafe car park",
-       "the cafe car park"
+       "car park"
       ]
      },
      {
@@ -413,7 +418,7 @@ listening: { sections: [
    },
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "Ben has already contacted the council.",
@@ -432,7 +437,7 @@ listening: { sections: [
   ]
  },
  {
-  "intro": "You will hear a woman, Eva, booking a visit to a recycling centre.",
+  "intro": "Listen to the recording and answer questions 10–15.",
   "audio": "e04s2.mp3",
   "dur": 72,
   "script": [
@@ -496,14 +501,12 @@ listening: { sections: [
   "qs": [
    {
     "type": "fill",
-    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "instr": "Complete the table below. Write NO MORE THAN ONE WORD AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Length of the tour: ____ minutes",
       "a": [
-       "45",
-       "forty-five",
-       "forty five"
+       "45"
       ]
      },
      {
@@ -534,16 +537,20 @@ listening: { sections: [
      {
       "t": "Every visitor receives a free ____",
       "a": [
-       "bottle",
-       "reusable bottle"
+       "bottle"
       ]
      }
-    ]
+    ],
+    "table": true,
+    "example": {
+     "l": "Eva wants to bring her class on a tour of a",
+     "t": "recycling centre"
+    }
    }
   ]
  },
  {
-  "intro": "You will hear a lecturer talking about microplastics.",
+  "intro": "Listen to a lecturer speaking about microplastics and answer questions 16–25.",
   "audio": "e04s3.mp3",
   "dur": 103,
   "script": [
@@ -575,7 +582,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "Microplastics are plastic pieces smaller than five millimetres.",
@@ -593,14 +600,13 @@ listening: { sections: [
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN TWO WORDS for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Which household machine is a big source of microplastics?",
       "a": [
        "washing machine",
-       "washing machines",
-       "the washing machine"
+       "washing machines"
       ]
      },
      {
@@ -614,7 +620,7 @@ listening: { sections: [
    },
    {
     "type": "fill",
-    "instr": "Complete the advice. Write ONE WORD ONLY for each answer.",
+    "instr": "Complete the notes below. Write NO MORE THAN ONE WORD for each answer.",
     "items": [
      {
       "t": "Wash clothes less often and at lower ____.",
@@ -647,7 +653,8 @@ listening: { sections: [
        "packaging"
       ]
      }
-    ]
+    ],
+    "notes": true
    }
   ]
  }

@@ -52,7 +52,7 @@ reading: {
   {
    "type": "mh",
    "p": 0,
-   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the following headings 1–5 choose a suitable title for each paragraph. Write the correct number on your answer sheet. The first one has been done for you. (WRITE ONLY THE CORRECT NUMBER)",
    "example": {
     "label": "Paragraph E",
     "a": 4
@@ -79,7 +79,7 @@ reading: {
   {
    "type": "tfng",
    "p": 0,
-   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "instr": "Do the following statements agree with the information given in the Reading Passage?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information|NOT GIVEN (NG) if there is no information on this",
    "items": [
     {
      "t": "Routine tasks are the easiest to automate.",
@@ -119,7 +119,7 @@ reading: {
     "shops",
     "spreadsheets"
    ],
-   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "instr": "Complete the text below with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words. Write the words in the correct space on your answer sheet.",
    "items": [
     {
      "t": "Robots assemble ____ in factories.",
@@ -156,7 +156,7 @@ reading: {
   {
    "type": "mcq",
    "p": 1,
-   "instr": "Choose the correct letter, A, B or C.",
+   "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
    "items": [
     {
      "t": "What percentage of employees worked mainly from home before 2020?",
@@ -208,7 +208,7 @@ reading: {
   {
    "type": "fill",
    "p": 1,
-   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "instr": "Complete the sentence below with a word taken from Reading Section 2.|Use ONE word for your answer. Write the word in the correct space on your answer sheet.",
    "items": [
     {
      "t": "Managers must judge people by their ____, not by the hours they sit at a desk.",
@@ -221,7 +221,7 @@ reading: {
   {
    "type": "sa",
    "p": 1,
-   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer. Write the answer in the correct space on your answer sheet.",
    "items": [
     {
      "t": "How many minutes a day does the average worker save?",
@@ -278,7 +278,7 @@ writing: {
 },
 listening: { sections: [
  {
-  "intro": "You will hear a student, Lucy, talking to a careers adviser, Mr Grant.",
+  "intro": "Listen to the conversation between a student, Lucy, and her careers adviser, Mr Grant, and as you listen answer questions 1–9. You will hear the conversation twice. At the end of the listening test, you will have 7 minutes to transfer your answers onto the answer sheet.",
   "audio": "e06s1.mp3",
   "dur": 96,
   "script": [
@@ -354,7 +354,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "mcq",
-    "instr": "Choose the correct letter, A, B or C.",
+    "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
     "items": [
      {
       "t": "What is Lucy studying?",
@@ -383,11 +383,20 @@ listening: { sections: [
       ],
       "a": "A"
      }
-    ]
+    ],
+    "example": {
+     "t": "Lucy wants advice about finding a",
+     "o": [
+      "house",
+      "course",
+      "job"
+     ],
+     "a": "C"
+    }
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN TWO WORDS for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Which skill do employers want most?",
@@ -398,23 +407,20 @@ listening: { sections: [
      {
       "t": "What should Lucy add to her CV?",
       "a": [
-       "volunteer work",
-       "her volunteer work"
+       "volunteer work"
       ]
      },
      {
       "t": "Where is the careers fair?",
       "a": [
-       "sports hall",
-       "the sports hall",
-       "in the sports hall"
+       "sports hall"
       ]
      }
     ]
    },
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "Lucy has already applied for three jobs.",
@@ -433,7 +439,7 @@ listening: { sections: [
   ]
  },
  {
-  "intro": "You will hear a man phoning a company about a job vacancy.",
+  "intro": "Listen to the recording and answer questions 10–15.",
   "audio": "e06s2.mp3",
   "dur": 58,
   "script": [
@@ -497,7 +503,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "fill",
-    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "instr": "Complete the table below. Write NO MORE THAN ONE WORD AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Closing date: 14th ____",
@@ -522,8 +528,7 @@ listening: { sections: [
      {
       "t": "Interviews on ____",
       "a": [
-       "Thursday",
-       "a Thursday"
+       "Thursday"
       ]
      },
      {
@@ -538,12 +543,17 @@ listening: { sections: [
        "Rahman"
       ]
      }
-    ]
+    ],
+    "table": true,
+    "example": {
+     "l": "The caller is asking about the",
+     "t": "customer service assistant job"
+    }
    }
   ]
  },
  {
-  "intro": "You will hear a lecturer talking about working from home.",
+  "intro": "Listen to a lecturer speaking about working from home and answer questions 16–25.",
   "audio": "e06s3.mp3",
   "dur": 80,
   "script": [
@@ -575,7 +585,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "Working from home became much more common after two thousand and twenty.",
@@ -593,7 +603,7 @@ listening: { sections: [
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "What do remote workers miss most?",
@@ -613,7 +623,7 @@ listening: { sections: [
    },
    {
     "type": "fill",
-    "instr": "Complete the tips. Write ONE WORD ONLY for each answer.",
+    "instr": "Complete the notes below. Write NO MORE THAN ONE WORD for each answer.",
     "items": [
      {
       "t": "Keep regular ____.",
@@ -645,7 +655,8 @@ listening: { sections: [
        "laptop"
       ]
      }
-    ]
+    ],
+    "notes": true
    }
   ]
  }

@@ -52,7 +52,7 @@ reading: {
   {
    "type": "mh",
    "p": 0,
-   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the following headings 1–5 choose a suitable title for each paragraph. Write the correct number on your answer sheet. The first one has been done for you. (WRITE ONLY THE CORRECT NUMBER)",
    "example": {
     "label": "Paragraph E",
     "a": 4
@@ -79,7 +79,7 @@ reading: {
   {
    "type": "tfng",
    "p": 0,
-   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "instr": "Do the following statements agree with the information given in the Reading Passage?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information|NOT GIVEN (NG) if there is no information on this",
    "items": [
     {
      "t": "Fifty years ago, people communicated mainly by letter and telephone, and face to face.",
@@ -119,7 +119,7 @@ reading: {
     "notifications",
     "visual"
    ],
-   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "instr": "Complete the text below with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words. Write the words in the correct space on your answer sheet.",
    "items": [
     {
      "t": "Communication is now faster, cheaper and more ____ than ever before.",
@@ -156,7 +156,7 @@ reading: {
   {
    "type": "mcq",
    "p": 1,
-   "instr": "Choose the correct letter, A, B or C.",
+   "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
    "items": [
     {
      "t": "How many teenagers were followed in the study?",
@@ -208,7 +208,7 @@ reading: {
   {
    "type": "fill",
    "p": 1,
-   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "instr": "Complete the sentence below with a word taken from Reading Section 2.|Use ONE word for your answer. Write the word in the correct space on your answer sheet.",
    "items": [
     {
      "t": "Moderate users were as happy as those who ____ used screens at all.",
@@ -221,7 +221,7 @@ reading: {
   {
    "type": "sa",
    "p": 1,
-   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer. Write the answer in the correct space on your answer sheet.",
    "items": [
     {
      "t": "How long did the study last?",
@@ -277,7 +277,7 @@ writing: {
 },
 listening: { sections: [
  {
-  "intro": "You will hear two students, Nora and Daniel, discussing social media habits.",
+  "intro": "Listen to the conversation between two students, Nora and Daniel, and as you listen answer questions 1–9. You will hear the conversation twice. At the end of the listening test, you will have 7 minutes to transfer your answers onto the answer sheet.",
   "audio": "e09s1.mp3",
   "dur": 89,
   "script": [
@@ -341,7 +341,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "mcq",
-    "instr": "Choose the correct letter, A, B or C.",
+    "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
     "items": [
      {
       "t": "How much time does Daniel really spend on social media each day?",
@@ -370,11 +370,20 @@ listening: { sections: [
       ],
       "a": "A"
      }
-    ]
+    ],
+    "example": {
+     "t": "Nora and Daniel are discussing a",
+     "o": [
+      "survey",
+      "party",
+      "lesson"
+     ],
+     "a": "A"
+    }
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "What should you check to find out if a story is true?",
@@ -403,7 +412,7 @@ listening: { sections: [
    },
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "A study found that false stories travel faster than true ones.",
@@ -422,7 +431,7 @@ listening: { sections: [
   ]
  },
  {
-  "intro": "You will hear a man phoning a company about a social media course.",
+  "intro": "Listen to the recording and answer questions 10–15.",
   "audio": "e09s2.mp3",
   "dur": 76,
   "script": [
@@ -486,16 +495,14 @@ listening: { sections: [
   "qs": [
    {
     "type": "fill",
-    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "instr": "Complete the table below. Write NO MORE THAN ONE WORD AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Course starts on ____ February",
       "a": [
        "3",
        "3rd",
-       "third",
-       "the third",
-       "the 3rd"
+       "third"
       ]
      },
      {
@@ -521,9 +528,7 @@ listening: { sections: [
      {
       "t": "Early booking price: £ ____",
       "a": [
-       "150",
-       "one hundred and fifty",
-       "one hundred fifty"
+       "150"
       ]
      },
      {
@@ -532,12 +537,17 @@ listening: { sections: [
        "Alvarez"
       ]
      }
-    ]
+    ],
+    "table": true,
+    "example": {
+     "l": "The man is interested in a",
+     "t": "social media course"
+    }
    }
   ]
  },
  {
-  "intro": "You will hear a lecturer talking about how social media has changed communication.",
+  "intro": "Listen to a lecturer speaking about how social media has changed communication and answer questions 16–25.",
   "audio": "e09s3.mp3",
   "dur": 129,
   "script": [
@@ -569,7 +579,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "Social media allows news to reach a global audience in seconds.",
@@ -587,7 +597,7 @@ listening: { sections: [
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "What did many students feel they missed during the experiment? They felt left out of ____.",
@@ -606,7 +616,7 @@ listening: { sections: [
    },
    {
     "type": "fill",
-    "instr": "Complete the advice. Write ONE WORD ONLY for each answer.",
+    "instr": "Complete the notes below. Write NO MORE THAN ONE WORD for each answer.",
     "items": [
      {
       "t": "Set a daily time ____.",
@@ -639,7 +649,8 @@ listening: { sections: [
        "Think"
       ]
      }
-    ]
+    ],
+    "notes": true
    }
   ]
  }

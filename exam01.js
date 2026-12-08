@@ -51,7 +51,7 @@ reading: {
   {
    "type": "mh",
    "p": 0,
-   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the following headings 1–5 choose a suitable title for each paragraph. Write the correct number on your answer sheet. The first one has been done for you. (WRITE ONLY THE CORRECT NUMBER)",
    "example": {
     "label": "Paragraph E",
     "a": 1
@@ -78,7 +78,7 @@ reading: {
   {
    "type": "tfng",
    "p": 0,
-   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "instr": "Do the following statements agree with the information given in the Reading Passage?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information|NOT GIVEN (NG) if there is no information on this",
    "items": [
     {
      "t": "Slow travellers usually visit more cities than other tourists.",
@@ -118,7 +118,7 @@ reading: {
     "shallow",
     "trains"
    ],
-   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "instr": "Complete the text below with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words. Write the words in the correct space on your answer sheet.",
    "items": [
     {
      "t": "Slow travellers often choose to walk, cycle or take ____.",
@@ -156,7 +156,7 @@ reading: {
   {
    "type": "mcq",
    "p": 1,
-   "instr": "Choose the correct letter, A, B or C.",
+   "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
    "items": [
     {
      "t": "Why did the number of tourists rise sharply in Alta Vista?",
@@ -208,7 +208,7 @@ reading: {
   {
    "type": "fill",
    "p": 1,
-   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "instr": "Complete the sentence below with a word taken from Reading Section 2.|Use ONE word for your answer. Write the word in the correct space on your answer sheet.",
    "items": [
     {
      "t": "Visitors leave their vehicles in a car park and take a free electric ____.",
@@ -221,7 +221,7 @@ reading: {
   {
    "type": "sa",
    "p": 1,
-   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer. Write the answer in the correct space on your answer sheet.",
    "items": [
     {
      "t": "What is the daily limit on visitors?",
@@ -277,7 +277,7 @@ writing: {
 },
 listening: { sections: [
  {
-  "intro": "You will hear a radio interview with Daniel Reeves, who runs a cycling holiday company.",
+  "intro": "Listen to a radio interview with Daniel Reeves and as you listen answer questions 1–9. You will hear the interview twice. At the end of the listening test, you will have 7 minutes to transfer your answers onto the answer sheet.",
   "audio": "e01s1.mp3",
   "dur": 162,
   "script": [
@@ -357,7 +357,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "mcq",
-    "instr": "Choose the correct letter, A, B or C.",
+    "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
     "items": [
      {
       "t": "What made Daniel decide to start the cycling tours?",
@@ -386,46 +386,48 @@ listening: { sections: [
       ],
       "a": "C"
      }
-    ]
+    ],
+    "example": {
+     "t": "Daniel Reeves runs a company offering",
+     "o": [
+      "walking tours",
+      "cycling holidays",
+      "coach tours"
+     ],
+     "a": "B"
+    }
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "What do guests put in their cloth bags?",
       "a": [
        "local food",
-       "food",
-       "local food from the markets"
+       "food"
       ]
      },
      {
       "t": "Where do the groups finish each day?",
       "a": [
-       "village inn",
-       "a village inn",
-       "a different village inn",
-       "at a village inn",
-       "different village inn"
+       "village inn"
       ]
      },
      {
       "t": "What is each guest given on the last evening?",
       "a": [
        "printed map",
-       "a printed map",
        "map",
        "a map",
-       "route map",
-       "a printed route map"
+       "route map"
       ]
      }
     ]
    },
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "Beginners are not allowed to join the tours.",
@@ -444,7 +446,7 @@ listening: { sections: [
   ]
  },
  {
-  "intro": "You will hear a student, Nadia, phoning an outdoor centre about a summer camp.",
+  "intro": "Listen to the recording and answer questions 10–15.",
   "audio": "e01s2.mp3",
   "dur": 108,
   "script": [
@@ -520,7 +522,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "fill",
-    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "instr": "Complete the table below. Write NO MORE THAN ONE WORD AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Name of the lodge: ____ Lodge",
@@ -533,17 +535,13 @@ listening: { sections: [
       "a": [
        "20",
        "20th",
-       "twentieth",
-       "the twentieth",
-       "the 20th"
+       "twentieth"
       ]
      },
      {
       "t": "Student price: £ ____",
       "a": [
-       "245",
-       "two hundred and forty-five",
-       "two hundred and forty five"
+       "245"
       ]
      },
      {
@@ -564,12 +562,17 @@ listening: { sections: [
        "Friday"
       ]
      }
-    ]
+    ],
+    "table": true,
+    "example": {
+     "l": "Nadia is phoning about",
+     "t": "a summer camp for university students"
+    }
    }
   ]
  },
  {
-  "intro": "You will hear a university lecturer giving a talk about sleep and learning.",
+  "intro": "Listen to a lecturer speaking about sleep and learning and answer questions 16–25.",
   "audio": "e01s3.mp3",
   "dur": 132,
   "script": [
@@ -605,7 +608,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "Most adults can work well on five hours of sleep.",
@@ -623,7 +626,7 @@ listening: { sections: [
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write ONE WORD ONLY for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Which part of the brain stores new information during the day?",
@@ -643,7 +646,7 @@ listening: { sections: [
    },
    {
     "type": "fill",
-    "instr": "Complete the summary. Write ONE WORD ONLY for each answer.",
+    "instr": "Complete the notes below. Write NO MORE THAN ONE WORD for each answer.",
     "items": [
      {
       "t": "Students should keep a ____ bedtime, even at weekends.",
@@ -678,7 +681,8 @@ listening: { sections: [
        "evening"
       ]
      }
-    ]
+    ],
+    "notes": true
    }
   ]
  }

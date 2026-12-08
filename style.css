@@ -432,3 +432,15 @@ mark.hl{background:var(--e-hl);color:var(--e-hl-ink);cursor:pointer;padding:0}
 @media(max-width:700px){.lbar{padding:5px 8px}.lbar .lone .btn{padding:4px 8px}.lt{padding:4px 6px}}
 .ex-part.off{padding:0;border:0;height:0;overflow:hidden}
 .lwrap .split{height:auto;flex:1;min-height:0}.lwrap .pane{padding-top:14px}
+/* model-exam look: example box, table, notes */
+.exbox{border:1px solid var(--e-ink,#222);padding:8px 14px 10px;margin:8px 0 18px;max-width:640px}
+.exbox p{margin:6px 0}.exbox .exo{padding:1px 0}.exbox .exo.ok{text-decoration:underline;font-weight:700}
+.gh{line-height:1.5}
+.ltbl{width:100%;max-width:760px;border-collapse:collapse;margin:8px 0 18px}
+.ltbl td{border:1px solid var(--e-ink,#222);padding:10px 12px;vertical-align:top;width:50%}
+.ltbl tr.q{display:table-row;padding:0;margin:0}
+.ltbl .exr td{font-style:italic}.ltbl .qn2{margin-right:4px}
+.ltbl input[type=text]{min-width:180px;border:0;border-bottom:1.5px solid var(--e-ink,#222);border-radius:0;background:transparent;padding:2px 4px}
+.nbox{border:1px solid var(--e-ink,#222);padding:10px 16px;margin:8px 0 18px;max-width:820px;line-height:2}
+.nbox p.q{display:block;margin:0 0 8px;padding:0}
+.nbox input[type=text]{min-width:130px;border:0;border-bottom:1.5px solid var(--e-ink,#222);border-radius:0;background:transparent;padding:0 4px}

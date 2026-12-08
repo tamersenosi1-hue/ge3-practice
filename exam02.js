@@ -52,7 +52,7 @@ reading: {
   {
    "type": "mh",
    "p": 0,
-   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the following headings 1–5 choose a suitable title for each paragraph. Write the correct number on your answer sheet. The first one has been done for you. (WRITE ONLY THE CORRECT NUMBER)",
    "example": {
     "label": "Paragraph E",
     "a": 1
@@ -79,7 +79,7 @@ reading: {
   {
    "type": "tfng",
    "p": 0,
-   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "instr": "Do the following statements agree with the information given in the Reading Passage?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information|NOT GIVEN (NG) if there is no information on this",
    "items": [
     {
      "t": "Many universities have noticed that students use AI tools regularly.",
@@ -119,7 +119,7 @@ reading: {
     "tutor",
     "universities"
    ],
-   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "instr": "Complete the text below with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words. Write the words in the correct space on your answer sheet.",
    "items": [
     {
      "t": "Chatbots can explain difficult ideas, ____ texts and suggest improvements to essays.",
@@ -156,7 +156,7 @@ reading: {
   {
    "type": "mcq",
    "p": 1,
-   "instr": "Choose the correct letter, A, B or C.",
+   "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
    "items": [
     {
      "t": "How many students took part in the trial?",
@@ -208,7 +208,7 @@ reading: {
   {
    "type": "fill",
    "p": 1,
-   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "instr": "Complete the sentence below with a word taken from Reading Section 2.|Use ONE word for your answer. Write the word in the correct space on your answer sheet.",
    "items": [
     {
      "t": "Students must explain in a short ____ which changes they accepted.",
@@ -221,7 +221,7 @@ reading: {
   {
    "type": "sa",
    "p": 1,
-   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer. Write the answer in the correct space on your answer sheet.",
    "items": [
     {
      "t": "By how much did average writing scores rise?",
@@ -278,7 +278,7 @@ writing: {
 },
 listening: { sections: [
  {
-  "intro": "You will hear two university students, Sara and Tom, discussing a project about artificial intelligence.",
+  "intro": "Listen to the conversation between two university students, Sara and Tom, and as you listen answer questions 1–9. You will hear the conversation twice. At the end of the listening test, you will have 7 minutes to transfer your answers onto the answer sheet.",
   "audio": "e02s1.mp3",
   "dur": 105,
   "script": [
@@ -342,7 +342,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "mcq",
-    "instr": "Choose the correct letter, A, B or C.",
+    "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
     "items": [
      {
       "t": "Why did Sara choose the topic of AI tutors?",
@@ -371,18 +371,26 @@ listening: { sections: [
       ],
       "a": "B"
      }
-    ]
+    ],
+    "example": {
+     "t": "Sara and Tom are planning a",
+     "o": [
+      "holiday",
+      "project",
+      "party"
+     ],
+     "a": "B"
+    }
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Where will they give out the questionnaire?",
       "a": [
        "library",
-       "the library",
-       "in the library"
+       "the library"
       ]
      },
      {
@@ -405,7 +413,7 @@ listening: { sections: [
    },
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "Sara thinks AI tutors will replace teachers.",
@@ -424,7 +432,7 @@ listening: { sections: [
   ]
  },
  {
-  "intro": "You will hear a student, Omar, phoning a university help desk about a workshop.",
+  "intro": "Listen to the recording and answer questions 10–15.",
   "audio": "e02s2.mp3",
   "dur": 73,
   "script": [
@@ -488,7 +496,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "fill",
-    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "instr": "Complete the table below. Write NO MORE THAN ONE WORD AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Day of the workshop: ____",
@@ -503,25 +511,19 @@ listening: { sections: [
        "four",
        "4pm",
        "4 pm",
-       "4:00",
-       "4 o'clock",
-       "four o'clock"
+       "4:00"
       ]
      },
      {
       "t": "Room number: ____",
       "a": [
-       "204",
-       "two hundred and four",
-       "two hundred four"
+       "204"
       ]
      },
      {
       "t": "Number of places: ____",
       "a": [
-       "25",
-       "twenty-five",
-       "twenty five"
+       "25"
       ]
      },
      {
@@ -536,12 +538,17 @@ listening: { sections: [
        "Kowalski"
       ]
      }
-    ]
+    ],
+    "table": true,
+    "example": {
+     "l": "Omar wants to book a place at a",
+     "t": "workshop on AI tools"
+    }
    }
   ]
  },
  {
-  "intro": "You will hear a lecturer talking about automated feedback on student writing.",
+  "intro": "Listen to a lecturer speaking about automated feedback on student writing and answer questions 16–25.",
   "audio": "e02s3.mp3",
   "dur": 109,
   "script": [
@@ -573,7 +580,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "Essay scoring programs were already used in the nineteen sixties.",
@@ -591,7 +598,7 @@ listening: { sections: [
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Which quality do modern tools find hard to judge?",
@@ -612,7 +619,7 @@ listening: { sections: [
    },
    {
     "type": "fill",
-    "instr": "Complete the summary. Write ONE WORD ONLY for each answer.",
+    "instr": "Complete the notes below. Write NO MORE THAN ONE WORD for each answer.",
     "items": [
      {
       "t": "Treat the tool as a ____ and not a replacement for your thinking.",
@@ -645,7 +652,8 @@ listening: { sections: [
        "generated"
       ]
      }
-    ]
+    ],
+    "notes": true
    }
   ]
  }

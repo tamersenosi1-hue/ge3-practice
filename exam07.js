@@ -52,7 +52,7 @@ reading: {
   {
    "type": "mh",
    "p": 0,
-   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the following headings 1–5 choose a suitable title for each paragraph. Write the correct number on your answer sheet. The first one has been done for you. (WRITE ONLY THE CORRECT NUMBER)",
    "example": {
     "label": "Paragraph E",
     "a": 2
@@ -79,7 +79,7 @@ reading: {
   {
    "type": "tfng",
    "p": 0,
-   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "instr": "Do the following statements agree with the information given in the Reading Passage?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information|NOT GIVEN (NG) if there is no information on this",
    "items": [
     {
      "t": "Governments invest in sport to build national pride.",
@@ -119,7 +119,7 @@ reading: {
     "self-discipline",
     "tennis"
    ],
-   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "instr": "Complete the text below with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words. Write the words in the correct space on your answer sheet.",
    "items": [
     {
      "t": "Sport brings people together across languages and ____.",
@@ -158,7 +158,7 @@ reading: {
   {
    "type": "mcq",
    "p": 1,
-   "instr": "Choose the correct letter, A, B or C.",
+   "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
    "items": [
     {
      "t": "How long could Tom Barker run ten years ago?",
@@ -210,7 +210,7 @@ reading: {
   {
    "type": "fill",
    "p": 1,
-   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "instr": "Complete the sentence below with a word taken from Reading Section 2.|Use ONE word for your answer. Write the word in the correct space on your answer sheet.",
    "items": [
     {
      "t": "Group runs are usually timed over five ____.",
@@ -225,7 +225,7 @@ reading: {
   {
    "type": "sa",
    "p": 1,
-   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer. Write the answer in the correct space on your answer sheet.",
    "items": [
     {
      "t": "In which year was Park Together started?",
@@ -273,7 +273,7 @@ writing: {
 },
 listening: { sections: [
  {
-  "intro": "You will hear a radio interview with a sports coach, Rachel Moore, about youth sport.",
+  "intro": "Listen to a radio interview with Rachel Moore and as you listen answer questions 1–9. You will hear the interview twice. At the end of the listening test, you will have 7 minutes to transfer your answers onto the answer sheet.",
   "audio": "e07s1.mp3",
   "dur": 113,
   "script": [
@@ -345,7 +345,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "mcq",
-    "instr": "Choose the correct letter, A, B or C.",
+    "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
     "items": [
      {
       "t": "How long has Rachel been a coach?",
@@ -374,11 +374,20 @@ listening: { sections: [
       ],
       "a": "A"
      }
-    ]
+    ],
+    "example": {
+     "t": "Rachel Moore coaches",
+     "o": [
+      "young athletes",
+      "adults",
+      "teachers"
+     ],
+     "a": "A"
+    }
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "What does each player receive after every match?",
@@ -397,18 +406,14 @@ listening: { sections: [
      {
       "t": "Where does the club train in winter?",
       "a": [
-       "sports hall",
-       "the sports hall",
-       "school sports hall",
-       "the school sports hall",
-       "in the school sports hall"
+       "sports hall"
       ]
      }
     ]
    },
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "Rachel thinks winning is the main goal for young players.",
@@ -427,7 +432,7 @@ listening: { sections: [
   ]
  },
  {
-  "intro": "You will hear a man, Sam, booking a court at a sports centre.",
+  "intro": "Listen to the recording and answer questions 10–15.",
   "audio": "e07s2.mp3",
   "dur": 62,
   "script": [
@@ -487,13 +492,12 @@ listening: { sections: [
   "qs": [
    {
     "type": "fill",
-    "instr": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "instr": "Complete the table below. Write NO MORE THAN ONE WORD AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Day: ____",
       "a": [
-       "Tuesday",
-       "next Tuesday"
+       "Tuesday"
       ]
      },
      {
@@ -503,9 +507,7 @@ listening: { sections: [
        "seven",
        "7pm",
        "7 pm",
-       "7:00",
-       "7 o'clock",
-       "seven o'clock"
+       "7:00"
       ]
      },
      {
@@ -536,12 +538,17 @@ listening: { sections: [
        "55031"
       ]
      }
-    ]
+    ],
+    "table": true,
+    "example": {
+     "l": "Sam wants to book a",
+     "t": "badminton court"
+    }
    }
   ]
  },
  {
-  "intro": "You will hear a lecturer talking about the effects of hosting major sporting events.",
+  "intro": "Listen to a lecturer speaking about the effects of hosting major sporting events and answer questions 16–25.",
   "audio": "e07s3.mp3",
   "dur": 88,
   "script": [
@@ -569,7 +576,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "The modern Olympic Games began in eighteen ninety-six.",
@@ -587,7 +594,7 @@ listening: { sections: [
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "What do cities often improve as well as sports facilities?",
@@ -606,7 +613,7 @@ listening: { sections: [
    },
    {
     "type": "fill",
-    "instr": "Complete the summary. Write ONE WORD ONLY for each answer.",
+    "instr": "Complete the notes below. Write NO MORE THAN ONE WORD for each answer.",
     "items": [
      {
       "t": "Tourists spend money in local ____.",
@@ -643,7 +650,8 @@ listening: { sections: [
        "venue"
       ]
      }
-    ]
+    ],
+    "notes": true
    }
   ]
  }

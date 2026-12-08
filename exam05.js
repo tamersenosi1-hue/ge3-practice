@@ -52,7 +52,7 @@ reading: {
   {
    "type": "mh",
    "p": 0,
-   "instr": "Reading Section 1 has five paragraphs, A–E. From the headings 1–5, choose a suitable title for each paragraph. Write the correct number. The first one has been done for you.",
+   "instr": "Reading Section 1 has five paragraphs, A–E. From the following headings 1–5 choose a suitable title for each paragraph. Write the correct number on your answer sheet. The first one has been done for you. (WRITE ONLY THE CORRECT NUMBER)",
    "example": {
     "label": "Paragraph E",
     "a": 5
@@ -79,7 +79,7 @@ reading: {
   {
    "type": "tfng",
    "p": 0,
-   "instr": "Do the following statements agree with the information given in Reading Section 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+   "instr": "Do the following statements agree with the information given in the Reading Passage?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information|NOT GIVEN (NG) if there is no information on this",
    "items": [
     {
      "t": "Sharing a meal is often an important way to welcome a guest.",
@@ -119,7 +119,7 @@ reading: {
     "response",
     "values"
    ],
-   "instr": "Complete the sentences with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words.",
+   "instr": "Complete the text below with words from the box. Choose NO MORE THAN ONE WORD from the box for each answer. All the words are from the passage. There are two extra words. Write the words in the correct space on your answer sheet.",
    "items": [
     {
      "t": "A family meal in Oman may include rice, fish and ____.",
@@ -156,7 +156,7 @@ reading: {
   {
    "type": "mcq",
    "p": 1,
-   "instr": "Choose the correct letter, A, B or C.",
+   "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
    "items": [
     {
      "t": "Why are scientists looking for alternatives to cattle?",
@@ -208,7 +208,7 @@ reading: {
   {
    "type": "fill",
    "p": 1,
-   "instr": "Complete the sentence below with a word taken from Reading Section 2. Use ONE word for your answer.",
+   "instr": "Complete the sentence below with a word taken from Reading Section 2.|Use ONE word for your answer. Write the word in the correct space on your answer sheet.",
    "items": [
     {
      "t": "To produce one kilogram of protein, cattle need about ten times more ____ than crickets.",
@@ -221,7 +221,7 @@ reading: {
   {
    "type": "sa",
    "p": 1,
-   "instr": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+   "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer. Write the answer in the correct space on your answer sheet.",
    "items": [
     {
      "t": "How many people eat insects regularly today?",
@@ -276,7 +276,7 @@ writing: {
 },
 listening: { sections: [
  {
-  "intro": "You will hear a radio interview with a chef, Marco Ellis, about street food markets.",
+  "intro": "Listen to a radio interview with Marco Ellis and as you listen answer questions 1–9. You will hear the interview twice. At the end of the listening test, you will have 7 minutes to transfer your answers onto the answer sheet.",
   "audio": "e05s1.mp3",
   "dur": 101,
   "script": [
@@ -348,7 +348,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "mcq",
-    "instr": "Choose the correct letter, A, B or C.",
+    "instr": "Choose the correct letter, A, B or C. Write only the correct letter on your answer sheet.",
     "items": [
      {
       "t": "What inspired Marco to start his stall?",
@@ -377,11 +377,20 @@ listening: { sections: [
       ],
       "a": "B"
      }
-    ]
+    ],
+    "example": {
+     "t": "Marco Ellis runs a street food",
+     "o": [
+      "restaurant",
+      "stall",
+      "van"
+     ],
+     "a": "B"
+    }
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN THREE WORDS for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Which ingredient does Marco import?",
@@ -402,7 +411,6 @@ listening: { sections: [
       "t": "Where does Marco buy his vegetables?",
       "a": [
        "local farms",
-       "from local farms",
        "local farm"
       ]
      }
@@ -410,7 +418,7 @@ listening: { sections: [
    },
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "Customers can choose how spicy their food is.",
@@ -429,7 +437,7 @@ listening: { sections: [
   ]
  },
  {
-  "intro": "You will hear a woman, Zoe, booking a place on a cooking class.",
+  "intro": "Listen to the recording and answer questions 10–15.",
   "audio": "e05s2.mp3",
   "dur": 61,
   "script": [
@@ -493,7 +501,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "fill",
-    "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "instr": "Complete the table below. Write NO MORE THAN ONE WORD AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Day of the class: ____",
@@ -506,8 +514,6 @@ listening: { sections: [
       "a": [
        "6.30",
        "6:30",
-       "half past six",
-       "six thirty",
        "6.30pm",
        "6.30 pm",
        "6:30pm",
@@ -517,9 +523,7 @@ listening: { sections: [
      {
       "t": "Cost: £ ____",
       "a": [
-       "38",
-       "thirty-eight",
-       "thirty eight"
+       "38"
       ]
      },
      {
@@ -540,12 +544,17 @@ listening: { sections: [
        "Bridge"
       ]
      }
-    ]
+    ],
+    "table": true,
+    "example": {
+     "l": "Zoe wants to book a place on an",
+     "t": "Indian cooking class"
+    }
    }
   ]
  },
  {
-  "intro": "You will hear a lecturer talking about food, culture and globalisation.",
+  "intro": "Listen to a lecturer speaking about food, culture and globalisation and answer questions 16–25.",
   "audio": "e05s3.mp3",
   "dur": 87,
   "script": [
@@ -573,7 +582,7 @@ listening: { sections: [
   "qs": [
    {
     "type": "tf",
-    "instr": "Write TRUE if the statement agrees with the information, or FALSE if it does not agree.",
+    "instr": "Do the following statements agree with the information given in the recording?|In the correct space on your answer sheet, write|TRUE (T) if the statement agrees with the information|FALSE (F) if the statement contradicts the information",
     "items": [
      {
       "t": "Food is one of the strongest symbols of cultural identity.",
@@ -591,7 +600,7 @@ listening: { sections: [
    },
    {
     "type": "sa",
-    "instr": "Answer the questions. Write NO MORE THAN ONE WORD for each answer.",
+    "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
       "t": "Which meat does a famous burger chain not sell in India?",
@@ -612,7 +621,7 @@ listening: { sections: [
    },
    {
     "type": "fill",
-    "instr": "Complete the list. Write ONE WORD ONLY for each answer.",
+    "instr": "Complete the notes below. Write NO MORE THAN ONE WORD for each answer.",
     "items": [
      {
       "t": "Record family recipes in a ____.",
@@ -646,7 +655,8 @@ listening: { sections: [
        "origin"
       ]
      }
-    ]
+    ],
+    "notes": true
    }
   ]
  }

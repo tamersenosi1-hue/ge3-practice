@@ -110,7 +110,7 @@
       if (dur < 1 || slot > 287 || !(w.ACTS && w.ACTS.some(function (x) { return x.n === aid; }))) { return null; }
       return { code: s.slice(0, 4) + '-' + s.slice(4), skill: 'rw', exam: 0, parts: 0, showAns: true, ind: false, act: aid, startMs: startMs, endMs: startMs + dur * 300000, durMin: dur * 5, tsec: [0, 15, 30, 60][tIdx] };
     }
-    if (exam < 1 || exam > 10 || parts > 3 || dur < 1 || slot > 287) { return null; }
+    if (exam < 1 || exam > 15 || parts > 3 || dur < 1 || slot > 287) { return null; }
     return { code: s.slice(0, 4) + '-' + s.slice(4), skill: skill, exam: exam, parts: parts, showAns: !!showAns, ind: !!ind, act: 0, startMs: startMs, endMs: startMs + dur * 300000, durMin: dur * 5 };
   };
   /* personal student codes: session code + 4 characters (seat 1-1023 + check) */

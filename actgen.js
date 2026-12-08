@@ -1,4 +1,4 @@
-/* Builds the reading, writing-graph and listening activities from the 10 exams, plus speaking quizzes */
+/* Builds the reading, writing-graph and listening activities from the 15 exams, plus speaking quizzes */
 (function (w) {
   'use strict';
   var A = w.ACTS = w.ACTS || [], X = w.EXAMS || [];
@@ -31,7 +31,7 @@
         else if (g.type === 'mcq') { qs.push({ q: it.t, o: it.o, a: 'ABCD'.indexOf(it.a), T: 25 }); }
       });
     });
-    A.push({ n: 8 + ei, group: 'rw', cat: 'Reading quizzes', icon: '📖', title: 'Reading: ' + e.title, blurb: 'Exam ' + e.n + ' passage "' + r.title + '": ' + qs.length + ' questions like the exam (headings, True/False/Not given, multiple choice) from two passages, as in the exam.', ordered: true, T: 25,
+    A.push({ n: ei < 10 ? 8 + ei : 50 + ei, group: 'rw', cat: 'Reading quizzes', icon: '📖', title: 'Reading: ' + e.title, blurb: 'Exam ' + e.n + ' passage "' + r.title + '": ' + qs.length + ' questions like the exam (headings, True/False/Not given, multiple choice) from two passages, as in the exam.', ordered: true, T: 25,
       passage: (r.passages || [{ title: r.title, paras: r.paras, lettered: true }]).map(function (ps, si) { return '<b>Reading Section ' + (si + 1) + ': ' + ps.title + '</b>' + ps.paras.map(function (p, i) { return '<p>' + (ps.lettered ? '<b>' + String.fromCharCode(65 + i) + '</b> ' : '') + p + '</p>'; }).join(''); }).join('<hr>'), qs: qs });
 
     /* ---- graph quiz from exam ---- */
@@ -50,7 +50,7 @@
     var s0 = S[0], mx = Math.max.apply(null, s0.data); if (s0.data.filter(function (x) { return x === mx; }).length === 1) { var lab = sh(L.filter(function (_, i) { return i !== s0.data.indexOf(mx); })).slice(0, 3), oo = sh([L[s0.data.indexOf(mx)]].concat(lab)); gq.push({ q: (timey ? 'In which year' : 'In which group') + ' was "' + s0.name + '" highest?', o: oo, a: oo.indexOf(L[s0.data.indexOf(mx)]) }); }
     var others = X.filter(function (x) { return x.n !== e.n; }).map(function (x) { return x.writing.task1.chart.title; }), ot = sh(others).slice(0, 3), ao = sh([c.title].concat(ot)); gq.push({ q: 'What does this graph show?', o: ao, a: ao.indexOf(c.title) });
     var seen = {}; gq = gq.filter(function (q) { if (seen[q.q]) { return false; } seen[q.q] = 1; return true; }); gq.forEach(function (q) { q.chart = c; q.T = 20; });
-    A.push({ n: 18 + ei, group: 'rw', cat: 'Writing quizzes', icon: '📊', title: 'Task 1 Graph: ' + e.title, blurb: 'Read the Exam ' + e.n + ' Task 1 graph quickly and answer ' + gq.length + ' questions, the skill behind a good description.', qs: gq });
+    A.push({ n: ei < 10 ? 18 + ei : 96 + ei, group: 'rw', cat: 'Writing quizzes', icon: '📊', title: 'Task 1 Graph: ' + e.title, blurb: 'Read the Exam ' + e.n + ' Task 1 graph quickly and answer ' + gq.length + ' questions, the skill behind a good description.', qs: gq });
 
     /* ---- listening activity from exam ---- */
     var lq = [];
@@ -63,7 +63,7 @@
       }); });
       lq = lq.concat(any);
     });
-    A.push({ n: 65 + ei, group: 'ls', cat: 'Listening quizzes', icon: '🎧', title: 'Listening: ' + e.title, blurb: 'Exam ' + e.n + ': listen to the recordings (twice each) and answer ' + lq.length + ' questions. Use headphones.', ordered: true, listen: true, qs: lq });
+    A.push({ n: ei < 10 ? 65 + ei : 101 + ei, group: 'ls', cat: 'Listening quizzes', icon: '🎧', title: 'Listening: ' + e.title, blurb: 'Exam ' + e.n + ': listen to the recordings (twice each) and answer ' + lq.length + ' questions. Use headphones.', ordered: true, listen: true, qs: lq });
   });
 
   /* ---- speaking quizzes (static) ---- */

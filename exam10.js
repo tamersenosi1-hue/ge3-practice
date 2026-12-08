@@ -605,8 +605,7 @@ listening: { sections: [
      {
       "t": "What does the world have a shortage of? Skilled ____.",
       "a": [
-       "workers",
-       "engineers"
+       "workers"
       ]
      }
     ]

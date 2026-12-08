@@ -646,9 +646,7 @@ listening: { sections: [
      },
      {
       "t": "Give passengers ____ information.",
-      "a": [
-       "realtime"
-      ]
+      "a": ["real-time", "realtime"]
      }
     ],
     "notes": true

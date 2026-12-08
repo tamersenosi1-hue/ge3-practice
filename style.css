@@ -444,3 +444,4 @@ mark.hl{background:var(--e-hl);color:var(--e-hl-ink);cursor:pointer;padding:0}
 .nbox{border:1px solid var(--e-ink,#222);padding:10px 16px;margin:8px 0 18px;max-width:820px;line-height:2}
 .nbox p.q{display:block;margin:0 0 8px;padding:0}
 .nbox input[type=text]{min-width:130px;border:0;border-bottom:1.5px solid var(--e-ink,#222);border-radius:0;background:transparent;padding:0 4px}
+.nbox p{margin:0 0 10px}.nbox span.q{display:inline;padding:0;margin:0}

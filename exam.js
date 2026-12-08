@@ -112,10 +112,11 @@
     return h + '</tbody></table>';
   }
   function notesHTML(gp) {
-    var g = gp.g, h = '<div class="nbox">';
+    var g = gp.g, h = '<div class="nbox">', cuts = [2, 4], buf = '';
     g.items.forEach(function (it, i) {
       var n = gp.from + i, id = 'l' + n, v = S.ans[id];
-      h += '<p class="q' + (S.flags[id] ? ' flagged' : '') + '" id="q-' + id + '" data-id="' + id + '">' + blankIn(it.t.replace(/_{3,}/, '(' + n + ') ____'), id, v) + '</p>';
+      buf += '<span class="q' + (S.flags[id] ? ' flagged' : '') + '" id="q-' + id + '" data-id="' + id + '">' + blankIn(it.t.replace(/_{3,}/, '(' + n + ') ____'), id, v) + '</span> ';
+      if (cuts.indexOf(i + 1) > -1 || i === g.items.length - 1) { h += '<p>' + buf + '</p>'; buf = ''; }
     });
     return h + '</div>';
   }

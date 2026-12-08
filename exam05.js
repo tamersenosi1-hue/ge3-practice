@@ -393,6 +393,13 @@ listening: { sections: [
     "instr": "Write no more than TWO WORDS AND/OR A NUMBER for each answer.",
     "items": [
      {
+      "t": "Where does Marco buy his vegetables?",
+      "a": [
+       "local farms",
+       "local farm"
+      ]
+     },
+     {
       "t": "Which ingredient does Marco import?",
       "a": [
        "saffron"
@@ -405,13 +412,6 @@ listening: { sections: [
        "bamboo",
        "plates",
        "bamboo plate"
-      ]
-     },
-     {
-      "t": "Where does Marco buy his vegetables?",
-      "a": [
-       "local farms",
-       "local farm"
       ]
      }
     ]

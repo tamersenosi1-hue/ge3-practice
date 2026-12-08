@@ -86,7 +86,7 @@ reading: {
      "a": "T"
     },
     {
-     "t": "Video calls are more expensive than letters.",
+     "t": "Today a message takes several days to reach a friend on the other side of the world.",
      "a": "F"
     },
     {

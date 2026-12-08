@@ -250,14 +250,8 @@ reading: {
      ]
     },
     {
-     "t": "How many days a week do staff work from home in this model?",
-     "a": [
-      "two or three",
-      "2 or 3",
-      "two to three",
-      "2 to 3",
-      "2-3"
-     ]
+     "t": "Who argues that business success depends on trust?",
+     "a": ["Rina Kapoor", "Kapoor", "Dr Kapoor"]
     }
    ]
   }

@@ -280,7 +280,7 @@ listening: { sections: [
  {
   "intro": "You will hear a student, Lucy, talking to a careers adviser, Mr Grant.",
   "audio": "e06s1.mp3",
-  "dur": 111,
+  "dur": 96,
   "script": [
    {
     "w": "Grant",
@@ -435,7 +435,7 @@ listening: { sections: [
  {
   "intro": "You will hear a man phoning a company about a job vacancy.",
   "audio": "e06s2.mp3",
-  "dur": 68,
+  "dur": 58,
   "script": [
    {
     "w": "Clerk",
@@ -545,7 +545,7 @@ listening: { sections: [
  {
   "intro": "You will hear a lecturer talking about working from home.",
   "audio": "e06s3.mp3",
-  "dur": 86,
+  "dur": 80,
   "script": [
    {
     "w": "",

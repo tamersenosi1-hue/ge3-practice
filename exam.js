@@ -95,6 +95,7 @@
   /* ---------- render parts ---------- */
   function renderPart() {
     var p = S.part, main = $('#exMain'), part = $('#exPart'), ex = S.ex, h = '';
+    part.classList.remove('off');
     if (p === 'r') {
       part.innerHTML = '<b>Part 1 · Reading</b><span>You should spend about 60 minutes on Questions 1–25. Read the two passages and answer the questions.</span>';
       var rs = S.rsec || 0, rd = ex.reading, ps = rd.passages || [{ title: rd.title, paras: rd.paras, lettered: true, headings: rd.headings }], pp = ps[rs] || ps[0], firstN = 1, lastN = 0, lo = {};
@@ -123,15 +124,17 @@
     } else if (p === 'l') {
       var nQ = G.qlist(ex, 'l').length;
       part.innerHTML = '<b>Part 1 · Listening</b><span>There are ' + ex.listening.sections.length + ' sections. Each recording is played twice. Answer Questions 1–' + nQ + '.</span>';
-      var hh = '<div class="single"><div class="inner"><div class="lpanel" id="lpanel"></div>';
+      var hh = '<div class="lwrap"><div class="lbar" id="lpanel"></div><div class="single lsingle" id="lscroll"><div class="inner">';
+      hh += '<div class="linfo" id="linfo"></div>';
       groupsFor('l').forEach(function (o) {
         var f = o.groups[0].from, t = o.groups[o.groups.length - 1].to;
-        hh += '<div class="qgroup' + (S.seq && S.seq.si === o.si ? ' lp-on' : '') + '" id="sec' + o.si + '"><h3 style="margin:0 0 4px">Section ' + (o.si + 1) + ' · Questions ' + f + '–' + t + '</h3><p>' + E(o.s.intro) + '</p>';
+        hh += '<div class="qgroup lsec" data-lsec="' + o.si + '" id="sec' + o.si + '"><h3 style="margin:0 0 4px">Section ' + (o.si + 1) + ' · Questions ' + f + '–' + t + '</h3><p>' + E(o.s.intro) + '</p>';
         o.groups.forEach(function (gp) { hh += groupHead(gp.g, gp.from, gp.to); gp.g.items.forEach(function (it, i) { hh += itemHTML(gp.g.type, it, 'l' + (gp.from + i), gp.from + i, gp.g, null); }); });
         hh += '</div>';
       });
-      main.innerHTML = hh + '</div></div>';
-      lpanelRender();
+      main.innerHTML = hh + '</div></div></div>';
+      part.classList.add('off'); if (S.linfo === undefined) { S.linfo = true; }
+      lpanelRender(); lshow(S.lsec || 0, true);
     } else {
       part.innerHTML = '<b>Part 2 · Speaking</b><span>Record your answers aloud. Tick each question when you have answered it.</span>';
       var sp = ex.speaking, hs = '<div class="single"><div class="inner">';
@@ -207,6 +210,7 @@
   }
   function goQ(i) {
     if (S.part === 'r') { var qq = G.qlist(S.ex, 'r')[i - 1]; if (qq && (qq.sec || 0) !== (S.rsec || 0)) { S.rsec = qq.sec || 0; S.cur = i; renderPart(); } }
+    if (S.part === 'l') { var ql = G.qlist(S.ex, 'l')[i - 1]; if (ql && ql.sec !== undefined && (ql.sec || 0) !== (S.lsec || 0)) { lshow(ql.sec || 0, true); } }
     S.cur = i; renderNav();
     var q = document.getElementById('q-' + S.part + i); if (q) { q.scrollIntoView({ behavior: 'smooth', block: 'center' }); var inp = $('input,select', q); if (inp && inp.type !== 'radio') { inp.focus({ preventScroll: true }); } }
     $$('.q.cur').forEach(function (x) { x.classList.remove('cur'); }); if (q) { q.classList.add('cur'); }
@@ -264,24 +268,54 @@
     try { var AC = w.AudioContext || w.webkitAudioContext, c = new AC(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = 0.15; o.connect(g); g.connect(c.destination); o.start(); setTimeout(function () { o.stop(); c.close(); }, 350); } catch (e) { /* ignore */ }
   }
   function lset(msg, big, sub) { S.seq.msg = msg; S.seq.big = big; S.seq.sub = sub || ''; lpanelPaint(); }
+  function lfull() {
+    var d = document, el = d.documentElement;
+    try { if (d.fullscreenElement) { d.exitFullscreen(); } else if (el.requestFullscreen) { el.requestFullscreen(); } } catch (e) { /* ignore */ }
+  }
+  function lshow(si, quiet) {
+    S.lsec = si;
+    $$('.lsec').forEach(function (x) { x.style.display = (+x.getAttribute('data-lsec') === si) ? '' : 'none'; });
+    $$('[data-lt]').forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-lt') === si); });
+    var sc = $('#lscroll'); if (sc && !quiet) { sc.scrollTop = 0; }
+  }
+  function lbarHTML(q) {
+    var n = S.ex.listening.sections.length, i, tabs = '<span class="lt-w">';
+    for (i = 0; i < n; i++) { tabs += '<button class="lt' + (i === (S.lsec || 0) ? ' on' : '') + (q && q.si === i && q.playing ? ' pl' : '') + '" data-lt="' + i + '">Section ' + (i + 1) + '</button>'; }
+    tabs += '</span>';
+    return tabs;
+  }
+  function lbind() {
+    $$('[data-lt]').forEach(function (bt) { bt.onclick = function () { lshow(+bt.getAttribute('data-lt')); }; });
+    var f = $('#lfull'); if (f) { f.onclick = lfull; }
+    var inf = $('#linfob'); if (inf) { inf.onclick = function () { S.linfo = !S.linfo; linfoPaint(); }; }
+  }
+  function linfoPaint() {
+    var el = $('#linfo'); if (!el) { return; }
+    if (S.seq || !S.linfo) { el.style.display = 'none'; el.innerHTML = ''; return; }
+    el.style.display = '';
+    el.innerHTML = '<h3>Listening instructions</h3><ul><li>You will hear ' + S.ex.listening.sections.length + ' recordings. Each recording is played <b>twice</b>.</li><li>Before each recording you have <b>' + PREVIEW + ' seconds</b> to read the questions.</li><li>You cannot pause or replay the recordings.</li><li>At the end you have <b>6 minutes</b> to check your answers.</li><li>Use headphones and check your volume now.</li></ul>' + (S.lnote ? '<p class="lnote">' + E(S.lnote) + '</p>' : '');
+  }
   function lpanelPaint() {
     var q = S && S.seq, el = $('#lps'); if (!q || !el) { return; }
-    el.innerHTML = '<b>' + E(q.msg) + '</b>' + (q.sub ? '<span>' + E(q.sub) + '</span>' : '') + (q.go ? '<button class="btn small" id="lgo">' + E(q.goLabel) + '</button>' : '');
-    if (q.only !== null && q.only !== undefined && !$('#lstop')) { var sb = document.createElement('button'); sb.className = 'btn small'; sb.id = 'lstop'; sb.textContent = '■ Stop and choose another section'; sb.onclick = function () { stopOne(''); }; el.appendChild(sb); }
+    el.innerHTML = '<b>' + E(q.msg) + '</b>' + (q.sub ? '<span>' + E(q.sub) + '</span>' : '');
+    var g = $('#lgoW'); if (g) { g.innerHTML = q.go ? '<button class="btn small primary" id="lgo">' + E(q.goLabel) + '</button>' : ''; }
     var gb = $('#lgo'); if (gb) { gb.onclick = function () { var f = q.go; q.go = null; if (f) { f(); } }; }
     var c = $('#lpc'); if (c) { c.textContent = q.big || ''; }
+    var tw = $('.lt-w'); if (tw) { tw.outerHTML = lbarHTML(q); lbind(); }
   }
   function lpanelRender() {
     var el = $('#lpanel'); if (!el) { return; }
     var q = S.seq;
     if (!q) {
-      el.innerHTML = '<h3>Listening instructions</h3><ul><li>You will hear ' + S.ex.listening.sections.length + ' recordings. Each recording is played <b>twice</b>.</li><li>Before each recording you have <b>' + PREVIEW + ' seconds</b> to read the questions.</li><li>You cannot pause or replay the recordings.</li><li>At the end you have <b>6 minutes</b> to check your answers.</li><li>Use headphones and check your volume now.</li></ul>' + (S.lnote ? '<p class="lnote">' + E(S.lnote) + '</p>' : '') + '<button class="btn primary" id="lstart">▶ Start the full listening test</button><div class="lone"><span>Or practise one section on its own:</span>' + S.ex.listening.sections.map(function (x, i) { return '<button class="btn" data-one="' + i + '">▶ Section ' + (i + 1) + ' only</button>'; }).join('') + '</div>';
-      $('#lstart').onclick = function () { S.lnote = ''; startSeq(); };
-      $$('[data-one]').forEach(function (bt) { bt.onclick = function () { S.lnote = ''; startSeq(+bt.getAttribute('data-one')); }; });
+      el.innerHTML = '<div class="lb-row"><button class="btn primary small" id="lstart">▶ Start full test</button><span class="lone">' + S.ex.listening.sections.map(function (x, i) { return '<button class="btn small" data-one="' + i + '">▶ Section ' + (i + 1) + ' only</button>'; }).join('') + '</span><span class="lb-sp"></span>' + lbarHTML(null) + '<button class="btn small" id="linfob" title="Instructions">ⓘ</button><button class="btn small" id="lfull" title="Full screen">⛶</button></div>';
+      $('#lstart').onclick = function () { S.lnote = ''; S.linfo = false; startSeq(); };
+      $$('[data-one]').forEach(function (bt) { bt.onclick = function () { S.lnote = ''; S.linfo = false; startSeq(+bt.getAttribute('data-one')); }; });
+      lbind(); linfoPaint();
       return;
     }
-    el.innerHTML = '<div class="lp-row"><span class="dot' + (q.playing ? ' on' : '') + '" id="ldot"></span><div id="lps"></div><div class="lp-c" id="lpc"></div></div>';
-    lpanelPaint();
+    el.innerHTML = '<div class="lb-row"><span class="dot' + (q.playing ? ' on' : '') + '" id="ldot"></span><div id="lps"></div><span id="lgoW"></span><div class="lp-c" id="lpc"></div>' + lbarHTML(q) + (q.only !== null && q.only !== undefined ? '<button class="btn small" id="lstop">■ Stop</button>' : '') + '<button class="btn small" id="lfull" title="Full screen">⛶</button></div>';
+    var st = $('#lstop'); if (st) { st.onclick = function () { stopOne(''); }; }
+    lbind(); lpanelPaint(); linfoPaint();
   }
   function startSeq(only) {
     var one = typeof only === 'number';
@@ -289,7 +323,7 @@
     S.aud = new Audio(SILENT); try { S.aud.play(); } catch (e) { /* ignore */ }
     lpanelRender(); runSection(one ? only : 0);
   }
-  function stopOne(note) { stopAudio(); S.seq = null; S.lnote = note || ''; $$('.qgroup').forEach(function (x) { x.classList.remove('lp-on'); }); lpanelRender(); }
+  function stopOne(note) { stopAudio(); S.seq = null; S.lnote = note || ''; S.linfo = !!note; lpanelRender(); }
   function countdown(sec, goLabel, done) {
     var q = S.seq, end = Date.now() + sec * 1000;
     clearInterval(q.iv);
@@ -297,10 +331,7 @@
     function t() { var r = Math.max(0, Math.ceil((end - Date.now()) / 1000)); q.big = G.mmss(r); var c = $('#lpc'); if (c) { c.textContent = q.big; } if (r <= 0) { clearInterval(q.iv); q.go = null; done(); } }
     q.iv = setInterval(t, 250); t();
   }
-  function showSection(si) {
-    S.seq.si = si; $$('.qgroup').forEach(function (x) { x.classList.remove('lp-on'); });
-    var el = document.getElementById('sec' + si); if (el) { el.classList.add('lp-on'); if (el.scrollIntoView) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
-  }
+  function showSection(si) { S.seq.si = si; lshow(si); }
   function after(sec, label, fn) {
     var q = S.seq; clearTimeout(q.to);
     q.goLabel = label; q.go = label ? function () { clearTimeout(q.to); fn(); } : null;
@@ -332,7 +363,6 @@
   }
   function endSeq() {
     var q = S.seq; lset('That is the end of the Listening Part.', '', 'You now have 6 minutes to check your answers. Then submit.');
-    $$('.qgroup').forEach(function (x) { x.classList.remove('lp-on'); });
     countdown(TRANSFER, 'Finish and submit now', function () { if (!q.run) { return; } q.run = false; lset('Time for checking is over.', '', 'Please submit your answers.'); askSubmit(); });
   }
   function playClip(si, done) {

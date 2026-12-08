@@ -407,3 +407,27 @@ mark.hl{background:var(--e-hl);color:var(--e-hl-ink);cursor:pointer;padding:0}
 .wbox .wb{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.wbox .wb span{border:1px solid #999;border-radius:6px;padding:3px 10px;background:#fff;font-weight:600}
 .hbox .ex{margin:8px 0 0}.rnav{display:flex;gap:10px;justify-content:space-between;margin:18px 0 30px}
 .lone{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.lone span{font-weight:600}.lnote{font-weight:700;color:#0d6b6e}#lstop{margin-left:8px}
+/* listening: slim top bar + one full-screen section at a time */
+.lwrap{display:flex;flex-direction:column;height:100%;min-height:0}
+.lbar{flex:none;background:var(--surface,#fff);border-bottom:2px solid #0d6b6e;padding:6px 14px;z-index:5}
+.lb-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
+.lb-sp{flex:1}
+.lbar #lps{flex:1;min-width:140px;display:flex;flex-direction:column;gap:0;line-height:1.2}
+.lbar #lps b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbar #lps span{font-size:.76rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbar .lp-c{font:700 1.25rem/1 ui-monospace,Menlo,Consolas,monospace;min-width:3.6ch;text-align:right}
+.lbar .btn.small{margin:0;padding:5px 11px;font-size:.84rem;white-space:nowrap}
+.lbar .lone{display:flex;gap:6px;flex-wrap:wrap;margin:0}
+.lbar .lone span{display:none}
+.lt-w{display:inline-flex;gap:3px;background:var(--surface-2,#f1f3f6);border-radius:8px;padding:2px}
+.lt{border:0;background:transparent;font:600 .8rem var(--ui);padding:4px 9px;border-radius:6px;cursor:pointer;color:inherit}
+.lt.on{background:#0d6b6e;color:#fff}
+.lt.pl::after{content:" ●";color:#ffb3b3}
+.lwrap .single{height:auto;flex:1;min-height:0;padding:12px 22px 40px}
+.lwrap .single>.inner{max-width:1100px}
+.linfo{border:1px solid var(--line,#dcdfe6);border-radius:10px;padding:10px 16px;margin:0 0 14px;background:var(--surface-2,#f6f7fa)}
+.linfo h3{margin:0 0 4px}.linfo ul{margin:0 0 4px 18px;padding:0}
+.lsec{outline:none!important}
+[data-contrast=wob] .lbar{background:#000;color:#fff;border-color:#fff}[data-contrast=yob] .lbar{background:#000;color:#ff0;border-color:#ff0}
+@media(max-width:700px){.lbar{padding:5px 8px}.lbar .lone .btn{padding:4px 8px}.lt{padding:4px 6px}}
+.ex-part.off{padding:0;border:0;height:0;overflow:hidden}

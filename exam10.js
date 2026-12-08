@@ -275,7 +275,7 @@ listening: { sections: [
  {
   "intro": "You will hear a radio interview with an engineer, Dr Collins, about solar energy.",
   "audio": "e10s1.mp3",
-  "dur": 114,
+  "dur": 101,
   "script": [
    {
     "w": "Host",
@@ -420,7 +420,7 @@ listening: { sections: [
  {
   "intro": "You will hear a man, Adam, asking about a home energy check.",
   "audio": "e10s2.mp3",
-  "dur": 77,
+  "dur": 67,
   "script": [
    {
     "w": "Clerk",
@@ -535,7 +535,7 @@ listening: { sections: [
  {
   "intro": "You will hear a lecturer talking about the future of energy.",
   "audio": "e10s3.mp3",
-  "dur": 105,
+  "dur": 99,
   "script": [
    {
     "w": "",

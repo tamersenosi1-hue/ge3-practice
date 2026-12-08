@@ -278,7 +278,7 @@ listening: { sections: [
  {
   "intro": "You will hear a radio interview with a chef, Marco Ellis, about street food markets.",
   "audio": "e05s1.mp3",
-  "dur": 115,
+  "dur": 101,
   "script": [
    {
     "w": "Host",
@@ -431,7 +431,7 @@ listening: { sections: [
  {
   "intro": "You will hear a woman, Zoe, booking a place on a cooking class.",
   "audio": "e05s2.mp3",
-  "dur": 70,
+  "dur": 61,
   "script": [
    {
     "w": "Staff",
@@ -547,7 +547,7 @@ listening: { sections: [
  {
   "intro": "You will hear a lecturer talking about food, culture and globalisation.",
   "audio": "e05s3.mp3",
-  "dur": 93,
+  "dur": 87,
   "script": [
    {
     "w": "",

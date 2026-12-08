@@ -276,7 +276,7 @@ listening: { sections: [
  {
   "intro": "You will hear a radio interview with a city planner, Priya Shah, about improving public transport.",
   "audio": "e08s1.mp3",
-  "dur": 98,
+  "dur": 88,
   "script": [
    {
     "w": "Host",
@@ -423,7 +423,7 @@ listening: { sections: [
  {
   "intro": "You will hear a woman, Mia, asking about an annual bus pass.",
   "audio": "e08s2.mp3",
-  "dur": 74,
+  "dur": 64,
   "script": [
    {
     "w": "Clerk",
@@ -539,7 +539,7 @@ listening: { sections: [
  {
   "intro": "You will hear a lecturer talking about the future of urban transport.",
   "audio": "e08s3.mp3",
-  "dur": 104,
+  "dur": 97,
   "script": [
    {
     "w": "",

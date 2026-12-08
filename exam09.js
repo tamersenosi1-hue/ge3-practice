@@ -279,7 +279,7 @@ listening: { sections: [
  {
   "intro": "You will hear two students, Nora and Daniel, discussing social media habits.",
   "audio": "e09s1.mp3",
-  "dur": 101,
+  "dur": 89,
   "script": [
    {
     "w": "Nora",
@@ -424,7 +424,7 @@ listening: { sections: [
  {
   "intro": "You will hear a man phoning a company about a social media course.",
   "audio": "e09s2.mp3",
-  "dur": 87,
+  "dur": 76,
   "script": [
    {
     "w": "Clerk",
@@ -539,7 +539,7 @@ listening: { sections: [
  {
   "intro": "You will hear a lecturer talking about how social media has changed communication.",
   "audio": "e09s3.mp3",
-  "dur": 138,
+  "dur": 129,
   "script": [
    {
     "w": "",

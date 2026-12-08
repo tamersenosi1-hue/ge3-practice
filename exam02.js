@@ -280,7 +280,7 @@ listening: { sections: [
  {
   "intro": "You will hear two university students, Sara and Tom, discussing a project about artificial intelligence.",
   "audio": "e02s1.mp3",
-  "dur": 120,
+  "dur": 105,
   "script": [
    {
     "w": "Sara",
@@ -426,7 +426,7 @@ listening: { sections: [
  {
   "intro": "You will hear a student, Omar, phoning a university help desk about a workshop.",
   "audio": "e02s2.mp3",
-  "dur": 84,
+  "dur": 73,
   "script": [
    {
     "w": "Officer",
@@ -543,7 +543,7 @@ listening: { sections: [
  {
   "intro": "You will hear a lecturer talking about automated feedback on student writing.",
   "audio": "e02s3.mp3",
-  "dur": 117,
+  "dur": 109,
   "script": [
    {
     "w": "",

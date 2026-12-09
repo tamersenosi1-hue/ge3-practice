@@ -7,7 +7,7 @@
 
   function lMins(ex) {
     var t = 0, ok = true; ex.listening.sections.forEach(function (s) { if (s.dur) { t += 40 + 5 + 2 * s.dur + 5 + 3; } else { ok = false; } });
-    return ok ? Math.ceil((t + 420) / 60) + 1 : 40;
+    return ok ? Math.ceil((t + 360) / 60) + 1 : 40;
   }
   /* ---------- start ---------- */
   G.startExam = function (o) {
@@ -281,7 +281,7 @@
   }
 
   /* ---------- listening audio: official exam procedure ---------- */
-  var speakTok = 0, PREVIEW = 40, NOWLISTEN = 5, GAP2 = 5, TRANSFER = 420;
+  var speakTok = 0, PREVIEW = 40, NOWLISTEN = 5, GAP2 = 5, TRANSFER = 360;
   var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
   function stopAudio() {
     speakTok++;
@@ -324,7 +324,7 @@
     var el = $('#linfo'); if (!el) { return; }
     if (S.seq || !S.linfo) { el.style.display = 'none'; el.innerHTML = ''; return; }
     el.style.display = '';
-    el.innerHTML = '<h3>Listening instructions</h3><ul><li>You will hear ' + S.ex.listening.sections.length + ' recordings. Each recording is played <b>twice</b>.</li><li>Before each recording you have <b>' + PREVIEW + ' seconds</b> to read the questions.</li><li>You cannot pause or replay the recordings.</li><li>At the end you have <b>7 minutes</b> to transfer your answers.</li><li>Use headphones and check your volume now.</li></ul>' + (S.lnote ? '<p class="lnote">' + E(S.lnote) + '</p>' : '');
+    el.innerHTML = '<h3>Listening instructions</h3><ul><li>You will hear ' + S.ex.listening.sections.length + ' recordings. Each recording is played <b>twice</b>.</li><li>Before each recording you have <b>' + PREVIEW + ' seconds</b> to read the questions.</li><li>You cannot pause or replay the recordings.</li><li>At the end you have <b>6 minutes</b> to transfer your answers.</li><li>Use headphones and check your volume now.</li></ul>' + (S.lnote ? '<p class="lnote">' + E(S.lnote) + '</p>' : '');
   }
   function lpanelPaint() {
     var q = S && S.seq, el = $('#lps'); if (!q || !el) { return; }
@@ -393,7 +393,7 @@
     });
   }
   function endSeq() {
-    var q = S.seq; lset('That is the end of the Listening Part.', '', 'You now have 7 minutes to transfer your answers onto the answer sheet. Then submit.');
+    var q = S.seq; lset('That is the end of the Listening Part.', '', 'You now have 6 minutes to transfer your answers onto the answer sheet. Then submit.');
     countdown(TRANSFER, 'Finish and submit now', function () { if (!q.run) { return; } q.run = false; lset('Time for checking is over.', '', 'Please submit your answers.'); askSubmit(); });
   }
   function playClip(si, done) {

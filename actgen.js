@@ -7,7 +7,7 @@
   var TF = ['True', 'False', 'Not given'], TFK = { T: 0, F: 1, NG: 2 };
 
   /* ---- 7: Task 2 essay skills (static) ---- */
-  A.push({ n: 7, group: 'rw', cat: 'Writing quizzes', icon: '✍️', title: 'Essay Skills', blurb: 'Structure, opinion and style for Writing Task 2.', qs: [
+  A.push({ n: 7, group: 'rw', cat: 'Writing quizzes', icon: '✍️', title: 'Essay Skills (Task 2)', blurb: 'Structure, opinion and style for Writing Task 2.', qs: [
     ['How many paragraphs does a typical Task 2 essay have?', 'Four or five', 'One', 'Ten', 'Two'],
     ['Where should you state your opinion clearly?', 'In the introduction and conclusion', 'Only in the middle', 'Nowhere', 'In the title only'],
     ['A topic sentence…', 'introduces the main idea of a paragraph', 'ends the essay', 'lists all your sources', 'repeats the question'],

@@ -26,7 +26,7 @@ window.ACTS = [
   ['The figure increased ___ 20% to 35%.', 'from', 'of', 'at', 'since'],
   ['Prices ___ for three years before they fell.', 'had risen', 'have rise', 'rised', 'rising'],
   ['Many people prefer travelling by train ___ by car.', 'to', 'than', 'from', 'that']] },
- { n: 3, icon: '📈', title: 'Graph Language', blurb: 'Describe trends like a Task 1 expert: verbs, adverbs and structure.', qs: [
+ { n: 3, icon: '📈', title: 'Graph Language (Task 1)', blurb: 'Describe trends like a Task 1 expert: verbs, adverbs and structure.', qs: [
   ['Sales went from 20 to 80. Which phrase fits best?', 'rose sharply', 'dropped slightly', 'remained steady', 'declined gradually'],
   ['"remained stable at 30%" means the figure…', 'did not change', 'fell', 'doubled', 'disappeared'],
   ['Which word best introduces the main trend?', 'Overall', 'Suddenly', 'Maybe', 'Also'],

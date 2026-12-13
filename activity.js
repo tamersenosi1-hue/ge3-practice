@@ -21,7 +21,7 @@
     var h = '<div class="acts-page"><div class="page-head"><div class="wrap"><span class="eyebrow">Class activities</span><h1>🎮 Quick games for the classroom</h1><p>Kahoot-style quizzes: faster correct answers earn more points. Play alone to practise, or press <b>📡 Live game</b> to run it on the board like Kahoot: students join with a PIN or QR code and you choose the time for each question.</p></div></div><div class="wrap"><div class="tabs" id="gtabs"><button data-g="rw" class="' + (grp === 'rw' ? 'on' : '') + '">📖 Reading &amp; Writing</button><button data-g="ls" class="' + (grp === 'ls' ? 'on' : '') + '">🎧 Listening &amp; Speaking</button></div>';
     cats[grp].forEach(function (cat) {
       var list = G.ACTS.filter(function (a) { return a.group === grp && a.cat === cat; });
-      h += '<h2 style="font-family:var(--display);font-size:24px;margin:20px 0 0">' + cat + '</h2><div class="act-cards">' + list.map(function (a) { return '<div class="acard"><div class="ai">' + a.icon + '</div><h3>' + E(a.title) + '</h3><p class="muted" style="margin:0">' + E(a.blurb) + '</p><div class="meta" style="display:flex;gap:6px"><span class="chip">' + a.qs.length + ' questions</span>' + (a.listen ? '<span class="chip gold">audio</span>' : '') + '</div><div style="display:flex;gap:8px;margin-top:auto"><button class="btn primary" data-play="' + a.n + '" style="flex:1">Play solo</button><button class="btn gold" data-live="' + a.n + '" style="flex:1">📡 Live game</button></div></div>'; }).join('') + '</div>';
+      h += '<h2 style="font-family:var(--display);font-size:24px;margin:20px 0 0">' + cat + '</h2><div class="act-cards">' + list.map(function (a) { return '<div class="acard"><div class="ai">' + a.icon + '</div><h3>' + E(a.title) + '</h3><p class="muted" style="margin:0">' + E(a.blurb) + '</p><div class="meta" style="display:flex;gap:6px"><span class="chip">' + a.qs.length + ' questions</span>' + (a.listen ? '<span class="chip gold">audio</span>' : '') + '</div><div style="display:flex;gap:8px;margin-top:auto;flex-wrap:wrap"><button class="btn primary" data-play="' + a.n + '" style="flex:1 1 120px">Play solo</button><button class="btn gold" data-live="' + a.n + '" style="flex:1 1 120px">📡 Live game</button>' + (a.listen ? '' : '<button class="btn" data-page="' + a.n + '" style="flex:1 1 100%;border:2px solid var(--line);background:#fff" title="Answer all the questions on one page, like the listening activities">📄 Full page (all questions)</button>') + '</div></div>'; }).join('') + '</div>';
     });
     var st = +G.store.get('solot', 0);
     h = h.replace('<div class="wrap"><div class="tabs" id="gtabs">', '<div class="wrap"><div class="notice" style="margin:16px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>Time for each question:</b> <select id="solot" style="padding:6px 10px;border-radius:8px">' + [[0, 'Automatic'], [10, '10 seconds'], [15, '15 seconds'], [20, '20 seconds'], [30, '30 seconds'], [45, '45 seconds'], [60, '60 seconds'], [90, '90 seconds']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === st ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div><div class="tabs" id="gtabs">');
@@ -29,13 +29,14 @@
     $('#solot').onchange = function () { G.store.set('solot', +this.value); };
     $$('#gtabs button').forEach(function (b) { b.onclick = function () { grp = b.getAttribute('data-g'); G.pages.act(app); }; });
     $$('[data-live]').forEach(function (b) { b.onclick = function () { if (G.live && G.live.host) { G.live.host(+b.getAttribute('data-live'), { T: +(($('#solot') || {}).value || 0) }); } }; });
+    $$('[data-page]').forEach(function (b) { b.onclick = function () { var u = G.store.get('who', { nm: '' }); G.startActivity({ act: +b.getAttribute('data-page'), mode: 'solo', page: true, tsec: 0, who: { nm: u.nm || 'Player' } }); }; });
     $$('[data-play]').forEach(function (b) { b.onclick = function () { var u = G.store.get('who', { nm: '' }); G.startActivity({ act: +b.getAttribute('data-play'), mode: 'solo', tsec: +G.store.get('solot', 0), who: { nm: u.nm || 'Player' } }); }; });
   };
 
   /* ---------- player ---------- */
   G.startActivity = function (o) {
     var act = G.act(o.act);
-    var qs = prepQs(act);
+    var qs = prepQs(o.page ? Object.assign({}, act, { ordered: true }) : act);
     A = { o: o, act: act, qs: qs, blk: null, plays: {}, i: 0, pts: 0, ok: 0, streak: 0, b: '', t0: Date.now(), done: false, locked: false };
     var d = document.createElement('div'); d.className = 'actplay'; d.id = 'actplay'; document.body.appendChild(d); document.body.style.overflow = 'hidden';
     d.innerHTML = '<div class="ap-top"><span>' + act.icon + ' ' + E(act.title.slice(0, 40)) + '</span><span id="apq"></span><span class="pill" id="apw"' + (o.endAt ? '' : ' style="display:none"') + '></span><span class="pill" id="aps">0</span><button class="btn small" id="apx" style="background:#fff;color:#0d0f14">✕ Exit</button></div><div class="ap-body" id="apb"></div>';
@@ -75,6 +76,7 @@
   }
   function ask() {
     var q = A.qs[A.i];
+    if (A.o.page && !q.blk && A.i === 0) { pageScreen(); return; }
     if (q.blk && A.blk !== q.blk.id) { A.blk = q.blk.id; listenScreen(q); return; }
     showQ(q);
   }
@@ -84,6 +86,27 @@
     return '<div style="display:grid;gap:10px;max-width:760px;width:100%;margin:6px auto 0;text-align:left">' + list.map(function (x, n) {
       return '<div style="background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px"><div style="font-weight:700;margin-bottom:6px">' + (A.i + n + 1) + '. ' + E(x.q) + '</div><div style="display:grid;gap:3px;opacity:.95">' + x.o.map(function (o, k) { return '<div><b>' + 'ABCD'.charAt(k) + '.</b> ' + E(o) + '</div>'; }).join('') + '</div></div>';
     }).join('') + '</div>';
+  }
+  function pageScreen() {
+    var L = A.qs, sel = L.map(function () { return -1; }), prev = null; A.locked = true;
+    $('#apq').textContent = L.length + ' questions on one page';
+    var ctx = A.act.passage ? '<div class="ap-pass" style="max-width:760px;width:100%;margin:6px auto 0;max-height:none;text-align:left">' + A.act.passage + '</div>' : '';
+    var qh = L.map(function (x, n) {
+      var ch = ''; if (x.chart && x.chart !== prev) { ch = '<div style="background:#fff;border-radius:12px;padding:6px;margin:0 auto 10px;max-width:560px">' + U.svgChart(x.chart, 560, 250) + '</div>'; } prev = x.chart || null;
+      return '<div style="background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px">' + ch + '<div style="font-weight:700;margin-bottom:8px">' + (n + 1) + '. ' + E(x.q) + '</div><div style="display:grid;gap:6px">' + x.o.map(function (o, k) { return '<button class="lq-o" data-n="' + n + '" data-k="' + k + '" style="text-align:left;padding:10px 12px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font:inherit;cursor:pointer"><b>' + 'ABCD'.charAt(k) + '.</b> ' + E(o) + '</button>'; }).join('') + '</div></div>';
+    }).join('');
+    $('#apb').innerHTML = '<p style="text-align:center;opacity:.9;margin:0">Answer all the questions on this page, in any order. Tap an answer; you can change it until you press Submit.</p>' + ctx + '<div style="display:grid;gap:10px;max-width:760px;width:100%;margin:6px auto 0;text-align:left">' + qh + '</div><div style="text-align:center;margin:12px 0 24px"><button class="btn primary big" id="lsub">Submit my answers</button></div>';
+    $$('.lq-o').forEach(function (bt) { bt.onclick = function () { var n = +bt.getAttribute('data-n'), k = +bt.getAttribute('data-k'); sel[n] = k; $$('.lq-o').forEach(function (x) { if (+x.getAttribute('data-n') === n) { var on = +x.getAttribute('data-k') === k; x.style.background = on ? '#ffc107' : 'rgba(255,255,255,.08)'; x.style.color = on ? '#0d0f14' : ''; x.style.borderColor = on ? '#ffc107' : 'rgba(255,255,255,.25)'; } }); }; });
+    $('#lsub').onclick = function () {
+      var rows = '', got = 0, p0 = A.pts;
+      L.forEach(function (x, n) {
+        var ok = sel[n] === x.a; if (ok) { A.streak++; A.pts += 700 + Math.min(A.streak - 1, 5) * 50; A.ok++; got++; } else { A.streak = 0; } A.b += ok ? '1' : '0';
+        rows += '<div style="background:rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;text-align:left"><b>' + (n + 1) + '. ' + (ok ? '✔' : '✖') + '</b> ' + E(x.q) + '<div style="opacity:.9;margin-top:4px">' + (ok ? 'Your answer: ' : 'Correct answer: ') + '<b>' + E(x.o[x.a]) + '</b>' + (ok || sel[n] < 0 ? '' : ' <span style="opacity:.8">(you chose ' + E(x.o[sel[n]]) + ')</span>') + '</div></div>';
+      });
+      $('#aps').textContent = A.pts; A.i = L.length - 1;
+      $('#apb').innerHTML = '<div class="ap-fb ' + (got === L.length ? 'ok' : 'bad') + '" style="position:static">' + got + ' of ' + L.length + ' correct<small>Points: ' + (A.pts - p0) + '</small></div><div style="display:grid;gap:8px;max-width:760px;width:100%;margin:8px auto">' + rows + '</div><div style="text-align:center;margin:10px 0 24px"><button class="btn gold big" id="apn">See my score</button></div>';
+      $('#apn').onclick = next;
+    };
   }
   function listenScreen(q) {
     var left = 2, blk = q.blk, L = [], k0 = A.i; A.locked = true;

@@ -323,7 +323,7 @@
    {
     "intro": "Listen to a radio interview with Rachel Moore and as you listen answer questions 1–9. You will hear the interview twice. At the end of the listening test, you will have 6 minutes to transfer your answers onto the answer sheet.",
     "audio": "e07s1.mp3",
-    "dur": 233,
+    "dur": 183,
     "script": [
      {
       "w": "Host",

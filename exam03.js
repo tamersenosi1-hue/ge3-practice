@@ -311,7 +311,7 @@
    {
     "intro": "Listen to a radio interview with Dr Karen Hill and as you listen answer questions 1–9. You will hear the interview twice. At the end of the listening test, you will have 6 minutes to transfer your answers onto the answer sheet.",
     "audio": "e03s1.mp3",
-    "dur": 255,
+    "dur": 198,
     "script": [
      {
       "w": "Host",

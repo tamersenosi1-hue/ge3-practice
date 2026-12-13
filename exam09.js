@@ -664,7 +664,7 @@
    {
     "intro": "Listen to a lecturer speaking about how social media has changed communication and answer questions 16–25.",
     "audio": "e09s3.mp3",
-    "dur": 252,
+    "dur": 173,
     "script": [
      {
       "w": "",

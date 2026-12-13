@@ -17,7 +17,7 @@
   G.pages = G.pages || {};
   var grp = 'rw';
   G.pages.act = function (app) {
-    var cats = { rw: ['Vocabulary by unit', 'Reading quizzes', 'Writing quizzes'], ls: ['Vocabulary by unit', 'Listening quizzes', 'Speaking quizzes'] };
+    var cats = { rw: ['Task 1 – Bar Chart games', 'Task 2 – Agree/Disagree games', 'Vocabulary by unit', 'Reading quizzes', 'Writing quizzes'], ls: ['Vocabulary by unit', 'Listening quizzes', 'Speaking quizzes'] };
     var h = '<div class="acts-page"><div class="page-head"><div class="wrap"><span class="eyebrow">Class activities</span><h1>🎮 Quick games for the classroom</h1><p>Kahoot-style quizzes: faster correct answers earn more points. Play alone to practise, or press <b>📡 Live game</b> to run it on the board like Kahoot: students join with a PIN or QR code and you choose the time for each question.</p></div></div><div class="wrap"><div class="tabs" id="gtabs"><button data-g="rw" class="' + (grp === 'rw' ? 'on' : '') + '">📖 Reading &amp; Writing</button><button data-g="ls" class="' + (grp === 'ls' ? 'on' : '') + '">🎧 Listening &amp; Speaking</button></div>';
     cats[grp].forEach(function (cat) {
       var list = G.ACTS.filter(function (a) { return a.group === grp && a.cat === cat; });

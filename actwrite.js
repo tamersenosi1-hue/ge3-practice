@@ -39,7 +39,7 @@
       if (x < y && !keepLow) { var t = a; a = b; b = t; var tv = x; x = y; y = tv; }
       if (x > y && keepLow && out.length === 1) { var t2 = a; a = b; b = t2; var tv2 = x; x = y; y = tv2; }
       var ans, opts;
-      if (x === y) { ans = 'the same as'; opts = STD; } else if (x < y) { ans = 'lower than'; opts = STD; } else if (x === 2 * y) { ans = 'twice as high as'; opts = TWI; } else if (x / y >= 1.6) { ans = 'much higher than'; opts = STD; } else if (x / y <= 1.2) { ans = 'slightly higher than'; opts = STD; } else { continue; }
+      if (x === y) { ans = 'the same as'; opts = STD; } else if (x < y) { ans = 'lower than'; opts = STD; } else if (x === 2 * y) { ans = 'twice as high as'; opts = TWI; } else if (x / y >= 1.5) { ans = 'much higher than'; opts = STD; } else if (x / y <= 1.2) { ans = 'slightly higher than'; opts = STD; } else { continue; }
       used[m] = 1;
       out.push({ q: 'In ' + L[m] + ', the figure for "' + a.name + '" (' + fmt(c, x) + ') was ______ the figure for "' + b.name + '" (' + fmt(c, y) + ').', o: sh(opts), ans: ans, chart: c });
     }
@@ -169,5 +169,5 @@
     ['Which phrase starts the conclusion?', 'To sum up,', 'Meanwhile,', 'For example,', 'In contrast,'],
     ['Which is correct?', 'In my opinion, governments should do more.', 'In my opinion, governments should to do more.', 'In my opinion, the governments should doing more.', 'In my opinion, governments are should do more.'],
     ['Which phrase shows contrast with the previous idea?', 'On the other hand,', 'Similarly,', 'In addition,', 'Likewise,']] });
-  ACT.forEach(function (a) { if (a.n >= 119) { a.T = 25; } a.group = 'rw'; a.cat = 'Writing quizzes'; A.push(a); });
+  ACT.forEach(function (a) { if (a.n >= 119) { a.T = 25; } a.group = 'rw'; a.cat = a.n <= 120 ? 'Task 1 – Bar Chart games' : 'Task 2 – Agree/Disagree games'; A.push(a); });
 })(window);

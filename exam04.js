@@ -313,7 +313,7 @@
    {
     "intro": "Listen to the conversation between two students, Aisha and Ben, and as you listen answer questions 1–9. You will hear the conversation twice. At the end of the listening test, you will have 6 minutes to transfer your answers onto the answer sheet.",
     "audio": "e04s1.mp3",
-    "dur": 193,
+    "dur": 203,
     "script": [
      {
       "w": "Aisha",
@@ -504,7 +504,7 @@
    {
     "intro": "Listen to the recording and answer questions 10–15.",
     "audio": "e04s2.mp3",
-    "dur": 183,
+    "dur": 192,
     "script": [
      {
       "w": "Clerk",

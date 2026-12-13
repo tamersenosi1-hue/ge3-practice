@@ -328,7 +328,7 @@
    {
     "intro": "Listen to the conversation between two students, Hana and Jake, and as you listen answer questions 1–9. You will hear the conversation twice. At the end of the listening test, you will have 6 minutes to transfer your answers onto the answer sheet.",
     "audio": "e15s1.mp3",
-    "dur": 206,
+    "dur": 218,
     "script": [
      {
       "w": "Hana",
@@ -558,7 +558,7 @@
    {
     "intro": "Listen to the recording and answer questions 10–15.",
     "audio": "e15s2.mp3",
-    "dur": 153,
+    "dur": 160,
     "script": [
      {
       "w": "Clerk",

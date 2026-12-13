@@ -316,7 +316,7 @@
    {
     "intro": "Listen to the conversation between a student, Lucy, and her careers adviser, Mr Grant, and as you listen answer questions 1–9. You will hear the conversation twice. At the end of the listening test, you will have 6 minutes to transfer your answers onto the answer sheet.",
     "audio": "e06s1.mp3",
-    "dur": 207,
+    "dur": 217,
     "script": [
      {
       "w": "Grant",
@@ -522,7 +522,7 @@
    {
     "intro": "Listen to the recording and answer questions 10–15.",
     "audio": "e06s2.mp3",
-    "dur": 159,
+    "dur": 167,
     "script": [
      {
       "w": "Clerk",

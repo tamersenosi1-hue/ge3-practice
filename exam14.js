@@ -307,7 +307,7 @@
    {
     "intro": "Listen to a radio interview with Dr Elena Rossi and as you listen answer questions 1–9. You will hear the interview twice. At the end of the listening test, you will have 6 minutes to transfer your answers onto the answer sheet.",
     "audio": "e14s1.mp3",
-    "dur": 257,
+    "dur": 270,
     "script": [
      {
       "w": "Host",
@@ -533,7 +533,7 @@
    {
     "intro": "Listen to the recording and answer questions 10–15.",
     "audio": "e14s2.mp3",
-    "dur": 138,
+    "dur": 145,
     "script": [
      {
       "w": "Clerk",

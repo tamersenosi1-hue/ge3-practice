@@ -318,7 +318,7 @@
    {
     "intro": "Listen to the conversation between two university students, Sara and Tom, and as you listen answer questions 1–9. You will hear the conversation twice. At the end of the listening test, you will have 6 minutes to transfer your answers onto the answer sheet.",
     "audio": "e02s1.mp3",
-    "dur": 193,
+    "dur": 203,
     "script": [
      {
       "w": "Sara",
@@ -504,7 +504,7 @@
    {
     "intro": "Listen to the recording and answer questions 10–15.",
     "audio": "e02s2.mp3",
-    "dur": 165,
+    "dur": 172,
     "script": [
      {
       "w": "Officer",

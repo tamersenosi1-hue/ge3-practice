@@ -324,7 +324,7 @@
    {
     "intro": "Listen to a radio interview with Hannah Cole and as you listen answer questions 1–9. You will hear the interview twice. At the end of the listening test, you will have 6 minutes to transfer your answers onto the answer sheet.",
     "audio": "e11s1.mp3",
-    "dur": 198,
+    "dur": 208,
     "script": [
      {
       "w": "Host",
@@ -510,7 +510,7 @@
    {
     "intro": "Listen to the recording and answer questions 10–15.",
     "audio": "e11s2.mp3",
-    "dur": 173,
+    "dur": 182,
     "script": [
      {
       "w": "Clerk",

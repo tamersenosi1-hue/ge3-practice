@@ -314,7 +314,7 @@
    {
     "intro": "Listen to the conversation between two students, Nora and Daniel, and as you listen answer questions 1–9. You will hear the conversation twice. At the end of the listening test, you will have 6 minutes to transfer your answers onto the answer sheet.",
     "audio": "e09s1.mp3",
-    "dur": 184,
+    "dur": 194,
     "script": [
      {
       "w": "Nora",
@@ -508,7 +508,7 @@
    {
     "intro": "Listen to the recording and answer questions 10–15.",
     "audio": "e09s2.mp3",
-    "dur": 182,
+    "dur": 168,
     "script": [
      {
       "w": "Clerk",

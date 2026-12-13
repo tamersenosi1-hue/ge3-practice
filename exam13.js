@@ -327,7 +327,7 @@
    {
     "intro": "Listen to a radio interview with Julia Ford and as you listen answer questions 1–9. You will hear the interview twice. At the end of the listening test, you will have 6 minutes to transfer your answers onto the answer sheet.",
     "audio": "e13s1.mp3",
-    "dur": 220,
+    "dur": 231,
     "script": [
      {
       "w": "Host",
@@ -546,7 +546,7 @@
    {
     "intro": "Listen to the recording and answer questions 10–15.",
     "audio": "e13s2.mp3",
-    "dur": 131,
+    "dur": 136,
     "script": [
      {
       "w": "Clerk",

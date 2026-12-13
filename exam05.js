@@ -325,7 +325,7 @@
    {
     "intro": "Listen to a radio interview with Marco Ellis and as you listen answer questions 1–9. You will hear the interview twice. At the end of the listening test, you will have 6 minutes to transfer your answers onto the answer sheet.",
     "audio": "e05s1.mp3",
-    "dur": 205,
+    "dur": 216,
     "script": [
      {
       "w": "Host",
@@ -523,7 +523,7 @@
    {
     "intro": "Listen to the recording and answer questions 10–15.",
     "audio": "e05s2.mp3",
-    "dur": 151,
+    "dur": 178,
     "script": [
      {
       "w": "Staff",

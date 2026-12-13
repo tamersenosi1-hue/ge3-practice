@@ -327,7 +327,7 @@
    {
     "intro": "Listen to a radio interview with Daniel Reeves and as you listen answer questions 1–9. You will hear the interview twice. At the end of the listening test, you will have 6 minutes to transfer your answers onto the answer sheet.",
     "audio": "e01s1.mp3",
-    "dur": 235,
+    "dur": 247,
     "script": [
      {
       "w": "Host",
@@ -522,7 +522,7 @@
    {
     "intro": "Listen to the recording and answer questions 10–15.",
     "audio": "e01s2.mp3",
-    "dur": 199,
+    "dur": 209,
     "script": [
      {
       "w": "Clerk",

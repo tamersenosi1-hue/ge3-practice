@@ -486,6 +486,7 @@
     var code = G.packResult(snap.r); snap.code = code;
     var pc = snap.r.rd || snap.r.ls;
     G.addHist({ ex: snap.r.ex, sk: snap.r.sk, t: snap.r.t1, mode: snap.mode, pct: pc ? U.pct(pc.s, pc.n) : null, rd: snap.r.rd, ls: snap.r.ls, cd: snap.r.cd });
+    if (G.cloud) { var rr = snap.r, wc = function (t) { return t ? U.wc(t) : 0; }; G.cloud.report({ ty: 'Exam · ' + G.partNames(snap.sk, snap.parts), ti: 'Exam ' + rr.ex + ': ' + snap.ex.title, sc: pc ? pc.s + '/' + pc.n : '', pc: pc ? U.pct(pc.s, pc.n) : null, mi: Math.round(rr.u / 6) / 10, wr: rr.w1 !== undefined ? 'Task 1: ' + wc(snap.texts[1]) + ' words · Task 2: ' + wc(snap.texts[2]) + ' words' : '', md: snap.mode === 'class' ? 'class' : 'practice' }); }
     if (snap.session) { var sub = G.store.get('sub', {}); sub[snap.session.code + (snap.r.sn ? '|#' + snap.r.sn : '|' + G.norm(snap.r.nm))] = code; G.store.set('sub', sub); }
     G.lastResult = snap; location.hash = 'result'; if (G.route) { G.route(); }
   }

@@ -39,8 +39,9 @@
     var qs = prepQs(o.page ? Object.assign({}, act, { ordered: true }) : act);
     A = { o: o, act: act, qs: qs, blk: null, plays: {}, i: 0, pts: 0, ok: 0, streak: 0, b: '', t0: Date.now(), done: false, locked: false };
     var d = document.createElement('div'); d.className = 'actplay'; d.id = 'actplay'; document.body.appendChild(d); document.body.style.overflow = 'hidden';
-    d.innerHTML = '<div class="ap-top"><span>' + act.icon + ' ' + E(act.title.slice(0, 40)) + '</span><span id="apq"></span><span class="pill" id="apw"' + (o.endAt ? '' : ' style="display:none"') + '></span><span class="pill" id="aps">0</span><button class="btn small" id="apx" style="background:#fff;color:#0d0f14">✕ Exit</button></div><div class="ap-body" id="apb"></div>';
+    d.innerHTML = '<div class="ap-top"><span>' + act.icon + ' ' + E(act.title.slice(0, 40)) + '</span><span id="apq"></span><span class="pill" id="apw"' + (o.endAt ? '' : ' style="display:none"') + '></span><span class="pill" id="aps">0</span>' + (isTeacher() && !o.page && !o.endAt ? '<button class="btn small" id="appause" style="background:#ffc400;color:#0d0f14" title="Teacher only: stop the timer and the automatic move to the next question">⏸ Pause</button>' : '') + '<button class="btn small" id="apx" style="background:#fff;color:#0d0f14">✕ Exit</button></div><div class="ap-body" id="apb"></div>';
     $('#apx', d).onclick = function () { askExit(d); };
+    var pb = $('#appause', d); if (pb) { pb.onclick = togglePause; }
     d.addEventListener('keydown', function (e) { var k = +e.key; if (k >= 1 && k <= 4 && !A.locked && A.qs[A.i] && k <= A.qs[A.i].o.length) { pick(k - 1); } });
     A.win = setInterval(function () { if (!A || A.done) { return; } var w1 = $('#apw'); if (o.endAt) { var rem = o.endAt - Date.now(); if (w1) { w1.textContent = '⏱ ' + G.mmss(rem / 1000); } if (rem <= 0) { end(true); } } else if (w1) { w1.style.display = 'none'; } }, 500);
     ask();
@@ -141,10 +142,10 @@
     var rp = q.blk && A.plays[q.blk.id] == null ? '' : '';
     $('#apb').innerHTML = '<div class="ap-timer"><i id="aptm"></i></div>' + ctxHTML(q) + '<div class="ap-q">' + E(q.q) + '</div><div class="ap-grid">' + q.o.map(function (x, i) { return '<button class="ap-opt c' + (i % 4) + '" data-i="' + i + '"><span class="sh">' + SHAPES[i % 4] + '</span><span>' + E(x) + '</span></button>'; }).join('') + '</div>';
     $$('.ap-opt').forEach(function (b) { b.onclick = function () { pick(+b.getAttribute('data-i')); }; });
-    clearInterval(tm); tm = setInterval(function () { var nw = Date.now(); if (A.paused) { A.qt += nw - (A.pl || nw); A.pl = nw; return; } A.pl = nw; var el = (Date.now() - A.qt) / 1000, f = Math.max(0, 1 - el / A.T), bar = $('#aptm'); if (bar) { bar.style.width = f * 100 + '%'; } SX.watch(A.sx || (A.sx = {}), A.T - el); if (el >= A.T) { SX.timeup(); pick(-1); } }, 100);
+    clearInterval(tm); tm = setInterval(function () { var nw = Date.now(); if (A.paused || A.tp) { A.qt += nw - (A.pl || nw); A.pl = nw; return; } A.pl = nw; var el = (Date.now() - A.qt) / 1000, f = Math.max(0, 1 - el / A.T), bar = $('#aptm'); if (bar) { bar.style.width = f * 100 + '%'; } SX.watch(A.sx || (A.sx = {}), A.T - el); if (el >= A.T) { SX.timeup(); pick(-1); } }, 100);
   }
   function pick(i) {
-    if (A.locked) { return; } A.locked = true; clearInterval(tm);
+    if (A.locked || A.tp) { return; } A.locked = true; clearInterval(tm);
     var q = A.qs[A.i], TT = A.T || T, el = Math.min(TT, (Date.now() - A.qt) / 1000), ok = i === q.a, gain = 0;
     if (ok) { A.streak++; gain = Math.round(1000 * (1 - el / TT / 2)) + Math.min(A.streak - 1, 5) * 50; A.pts += gain; A.ok++; } else { A.streak = 0; }
     A.b += ok ? '1' : '0';
@@ -154,6 +155,28 @@
     fb.innerHTML = (ok ? '✔ Correct! +' + gain : (i < 0 ? '⏱ Time is up' : '✖ Not quite')) + '<small>' + (ok ? (A.streak > 1 ? '🔥 ' + A.streak + ' in a row' : 'Faster answers earn more points') : 'Correct answer: ' + E(q.o[q.a])) + '</small><button class="btn gold" id="apn" style="margin-top:12px">' + (A.i + 1 < A.qs.length ? 'Next question' : 'See my score') + '</button>';
     $('#apb').appendChild(fb); $('#apn').onclick = next; $('#apn').focus();
     A.auto = setTimeout(next, 4500);
+  }
+  /* ---- teacher pause (solo): freezes the timer, the automatic move to the next question and the audio ---- */
+  function isTeacher() { return !!G.store.get('pinh', ''); }
+  function setAudioPaused(on) {
+    try { if (aud) { if (on) { aud.pause(); } else if (aud.paused && !aud.ended && aud.currentTime > 0) { aud.play(); } } } catch (e0) { /* ignore */ }
+    try { if (w.speechSynthesis) { if (on) { w.speechSynthesis.pause(); } else { w.speechSynthesis.resume(); } } } catch (e1) { /* ignore */ }
+  }
+  function togglePause() {
+    if (!A || A.done) { return; }
+    var d = $('#actplay'), b = $('#appause'), bn = $('#appz');
+    if (!A.tp) {
+      A.tp = true; A.pl = Date.now(); clearTimeout(A.auto); A.auto = null; setAudioPaused(true);
+      if (b) { b.textContent = '▶ Resume'; b.style.background = '#2e7d32'; b.style.color = '#fff'; }
+      if (d && !bn) { var z = document.createElement('div'); z.id = 'appz'; z.style.cssText = 'position:absolute;top:56px;left:50%;transform:translateX(-50%);background:#ffc400;color:#0d0f14;font-weight:800;padding:8px 18px;border-radius:999px;z-index:4;box-shadow:0 4px 14px rgba(0,0,0,.4)'; z.textContent = '⏸ Paused – timer and automatic next question are stopped'; d.appendChild(z); }
+      $$('.ap-opt', d).forEach(function (x) { x.style.opacity = '.75'; });
+    } else {
+      A.tp = false; setAudioPaused(false);
+      if (b) { b.textContent = '⏸ Pause'; b.style.background = '#ffc400'; b.style.color = '#0d0f14'; }
+      if (bn) { bn.remove(); }
+      $$('.ap-opt', d).forEach(function (x) { x.style.opacity = ''; });
+      if (A.locked && $('#apn') && !A.paused) { A.auto = setTimeout(next, 3500); }
+    }
   }
   function quitTo(hash) {
     if (!A) { return; }
@@ -168,7 +191,7 @@
     m.innerHTML = '<div style="background:#fff;color:#0d0f14;border-radius:16px;padding:22px;max-width:380px;width:100%;text-align:center"><h3 style="margin:0 0 6px">Leave this activity?</h3><p class="muted" style="margin:0 0 16px">' + (solo ? 'Your score so far will not be saved.' : 'Your score for this activity will not be sent to your teacher.') + '</p><div style="display:grid;gap:8px"><button class="btn primary" id="apk">▶ Keep playing</button><button class="btn" id="apr">↻ Restart this activity</button><button class="btn" id="apm">🎮 Back to all activities</button><button class="btn" id="aph">🏠 Exit to home page</button></div></div>';
     d.appendChild(m);
     A.paused = true; var hadAuto = !!A.auto && A.locked; clearTimeout(A.auto); stopAudio();
-    $('#apk').onclick = function () { A.paused = false; if (A.locked && $('#apn')) { A.auto = setTimeout(next, 3500); } m.remove(); };
+    $('#apk').onclick = function () { A.paused = false; if (A.locked && $('#apn') && !A.tp) { A.auto = setTimeout(next, 3500); } m.remove(); };
     $('#apr').onclick = function () { var o = A.o; quitTo(null); G.startActivity(o); };
     $('#apm').onclick = function () { quitTo('#act'); };
     $('#aph').onclick = function () { quitTo('#home'); };
@@ -179,6 +202,7 @@
     while (A.b.length < A.qs.length) { A.b += '0'; }
     var u = A.o.who, r = { v: 1, sk: 'ac', ex: A.act.n, nm: u.nm || 'Player', id: '', cl: '', cd: A.o.session ? A.o.session.code : '', sn: 0, t0: A.t0, t1: Date.now(), u: Math.round((Date.now() - A.t0) / 1000), pts: A.pts, ok: A.ok, n: A.qs.length, b: A.b };
     stopAudio(); var d = $('#actplay'); if (d) { d.remove(); } document.body.style.overflow = '';
+    if (G.cloud) { G.cloud.report({ ty: 'Class activity', ti: A.act.title, sc: r.ok + '/' + r.n, pc: r.n ? Math.round(100 * r.ok / r.n) : null, mi: Math.round(r.u / 6) / 10, md: A.o.session ? 'class' : 'practice', nm: r.nm }); }
     var code = G.packResult(r); G.lastAct = { r: r, code: code, mode: A.o.mode, act: A.act, auto: auto };
     if (A.o.session) { var sub = G.store.get('sub', {}); sub[A.o.session.code + '|' + G.norm(r.nm)] = code; G.store.set('sub', sub); }
     location.hash = 'actresult'; if (G.route) { G.route(); }

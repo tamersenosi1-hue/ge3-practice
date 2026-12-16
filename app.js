@@ -119,7 +119,7 @@
   /* ---------- my progress ---------- */
   function pageProgress() {
     var hist = G.store.get('hist', []).slice().sort(function (a, b) { return a.t - b.t; }), sc = hist.filter(function (h) { return h.pct != null; });
-    var h = '<div class="page-head"><div class="wrap"><span class="eyebrow">My progress</span><h1>Your practice record</h1><p>Saved on this device only. Your teacher sees your marks when you send a result code.</p></div></div><div class="wrap" style="padding-top:22px">';
+    var h = '<div class="page-head"><div class="wrap"><span class="eyebrow">My progress</span><h1>Your practice record</h1><p>Saved on this device. Your teacher also sees your practice automatically when you are logged in with your personal code (deleted one week after your access ends), or when you send a result code.</p></div></div><div class="wrap" style="padding-top:22px">';
     if (!hist.length) { app.innerHTML = h + '<div class="panel"><h3>No exams yet</h3><p>Finish an exam and your scores will appear here.</p><a class="btn primary" href="#home">Choose an exam</a></div></div>'; return; }
     var avg = sc.length ? Math.round(sc.reduce(function (a, x) { return a + x.pct; }, 0) / sc.length) : 0, top = sc.length ? Math.max.apply(null, sc.map(function (x) { return x.pct; })) : 0;
     h += '<div class="stat-row"><div class="stat"><div class="lbl">Exams taken</div><div class="big">' + hist.length + '</div></div><div class="stat"><div class="lbl">Average score</div><div class="big">' + avg + '%</div></div><div class="stat"><div class="lbl">Best score</div><div class="big">' + top + '%</div></div></div>';

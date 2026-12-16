@@ -6,7 +6,8 @@
    - A row is deleted automatically 7 days after the student's access period ends (checked every day).
    - The website settings (open period, cancelled codes, extended periods) are saved here from the Teacher page. */
 
-var KEY = 0x5A3C96E1B7n;                       // same secret as the website's pass codes
+var SHEET_ID = '';                              // leave empty when the script was opened from the sheet (Extensions > Apps Script)
+var KEY = 0x5A3C96E1B7;                        // same secret as the website's pass codes
 var AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 var DAY = 86400000, OFF = 4 * 3600000, BASE = Date.UTC(2026, 0, 1);
 var KEEP_DAYS = 7;                              // rows are deleted this many days after access ends
@@ -15,16 +16,19 @@ var MAX_ROWS = 30000;
 var PROG = ['Time', 'Student', 'Seat', 'Type', 'Activity / exam', 'Score', 'Percent', 'Minutes', 'Writing', 'Mode', 'Access ends', 'Auto-delete on', 'purgeMs'];
 var STUD = ['Seat', 'Student', 'Group', 'Access from', 'Access until', 'Practices done', 'Last active', 'Average %', 'Status', 'purgeMs'];
 
-/* ---------- pass code check (same maths as the website) ---------- */
-function chk_(v) { return Number(((v ^ (v >> 7n) ^ (v >> 17n)) * 40503n) % 127n) & 127; }
+/* ---------- pass code check (same maths as the website; plain numbers, no BigInt) ---------- */
+var H20 = 1048576;
+function xor_(a, b) { return ((Math.floor(a / H20) ^ Math.floor(b / H20)) >>> 0) * H20 + (((a % H20) ^ (b % H20)) >>> 0); }
+function shr_(a, n) { return Math.floor(a / Math.pow(2, n)); }
+function chk_(v) { return (xor_(xor_(v, shr_(v, 7)), shr_(v, 17)) * 40503) % 127; }
 function startMs_(day) { return BASE + day * DAY - OFF; }
 function parse_(txt) {
-  var s = String(txt || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), x = 0n, i, k;
+  var s = String(txt || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), x = 0, i, k;
   if (s.length !== 8) { return null; }
-  for (i = 0; i < 8; i++) { k = AL.indexOf(s[i]); if (k < 0) { return null; } x = x * 32n + BigInt(k); }
-  x ^= KEY; var c = Number(x & 127n), v = x >> 7n;
-  if (c !== chk_(v) || (v & 3n) !== 1n) { return null; }
-  v >>= 2n; var seat = Number(v & 1023n); v >>= 10n; var days = Number(v & 511n), st = Number(v >> 9n);
+  for (i = 0; i < 8; i++) { k = AL.indexOf(s[i]); if (k < 0) { return null; } x = x * 32 + k; }
+  x = xor_(x, KEY); var c = x % 128, v = Math.floor(x / 128);
+  if (c !== chk_(v) || v % 4 !== 1) { return null; }
+  v = Math.floor(v / 4); var seat = v % 1024; v = Math.floor(v / 1024); var days = v % 512, st = Math.floor(v / 512);
   if (seat < 1 || days < 1 || days > 400) { return null; }
   return { code: s.slice(0, 4) + '-' + s.slice(4), seat: seat, startMs: startMs_(st), endMs: startMs_(st) + days * DAY - 1 };
 }
@@ -46,7 +50,8 @@ function saveCfg_(o) {
 }
 function fmt_(ms) { return Utilities.formatDate(new Date(ms), TZ, 'd MMM yyyy HH:mm'); }
 function day_(ms) { return Utilities.formatDate(new Date(ms), TZ, 'd MMM yyyy'); }
-function sheet_(name) { var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(name); if (!sh) { sh = ss.insertSheet(name); } return sh; }
+function ss_() { return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActive(); }
+function sheet_(name) { var ss = ss_(), sh = ss.getSheetByName(name); if (!sh) { sh = ss.insertSheet(name); } return sh; }
 
 /* ---------- one-time setup ---------- */
 function setup() {
@@ -57,7 +62,7 @@ function setup() {
   saveCfg_(cfg_());
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'purge') { ScriptApp.deleteTrigger(t); } });
   ScriptApp.newTrigger('purge').timeBased().everyDays(1).atHour(3).create();
-  var sp = SpreadsheetApp.getActive().getSheetByName('Sheet1'); if (sp && SpreadsheetApp.getActive().getSheets().length > 1 && sp.getLastRow() === 0) { SpreadsheetApp.getActive().deleteSheet(sp); }
+  var sp = ss_().getSheetByName('Sheet1'); if (sp && ss_().getSheets().length > 1 && sp.getLastRow() === 0) { ss_().deleteSheet(sp); }
   Logger.log('Setup finished. Your teacher key is: ' + P.getProperty('key'));
 }
 
@@ -68,7 +73,7 @@ function doGet(e) {
   var q = (e && e.parameter) || {}, a = q.a || 'cfg', c = cfg_(), keyOk = q.key && q.key === PropertiesService.getScriptProperties().getProperty('key');
   if (a === 'cfg') {
     var o = { ok: true, open: c.open, revoked: c.revoked.map(function (r) { return r.code; }), ext: c.ext };
-    if (keyOk) { o.keyOk = true; o.sheet = SpreadsheetApp.getActive().getUrl(); o.keep = KEEP_DAYS; o.rows = Math.max(0, sheet_('Progress').getLastRow() - 1); }
+    if (keyOk) { o.keyOk = true; o.sheet = ss_().getUrl(); o.keep = KEEP_DAYS; o.rows = Math.max(0, sheet_('Progress').getLastRow() - 1); }
     return out_(o);
   }
   if (!keyOk) { return out_({ ok: false, err: 'key' }); }
@@ -142,7 +147,7 @@ function purge() { var lock = LockService.getScriptLock(); lock.waitLock(30000);
 function purge_() {
   var now = Date.now(), del = 0, names = [['Progress', 13], ['Students', 10]];
   names.forEach(function (x) {
-    var sh = SpreadsheetApp.getActive().getSheetByName(x[0]); if (!sh) { return; }
+    var sh = ss_().getSheetByName(x[0]); if (!sh) { return; }
     var n = sh.getLastRow(); if (n < 2) { return; }
     var v = sh.getRange(2, x[1], n - 1, 1).getValues();
     for (var i = v.length - 1; i >= 0; i--) { var pm = +v[i][0]; if (pm && pm < now) { sh.deleteRow(i + 2); del++; } }

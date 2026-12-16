@@ -128,7 +128,7 @@
     function cloudScriptText() { return w.GE3_SCRIPT || ''; }
     function drawCloud() {
       var el = $('#pgcloud'); if (!el) { return; }
-      if (!w.GE3_SCRIPT && !w._gsLoading) { w._gsLoading = 1; var sc = document.createElement('script'); sc.src = 'cloudscript.js?v=1'; document.head.appendChild(sc); }
+      if (!w.GE3_SCRIPT && !w._gsLoading) { w._gsLoading = 1; var sc = document.createElement('script'); sc.src = 'cloudscript.js?v=2'; document.head.appendChild(sc); }
       var on = G.cloud.on(), ready = G.cloud.ready(), info = G.cloud.info || {}, fromFile = !!(w.GE3_CLOUD && String(w.GE3_CLOUD).trim()), cur = G.cloud.url();
       var h = '<div class="panel" style="border:2px solid #0d6efd"><h3>☁️ Progress sheet and instant settings</h3>';
       if (!on) {
